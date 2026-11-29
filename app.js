@@ -2485,6 +2485,13 @@
       state.welcomeDone = true;
       await saveMeta('welcomeDone', true);
       renderWelcome();
+      showToast('Welcome guide hidden. Tap “👋 Welcome guide” at the bottom of the page to see it again.');
+    });
+    $('welcomeReopen').addEventListener('click', async () => {
+      state.welcomeDone = false;
+      await saveMeta('welcomeDone', false);
+      renderWelcome();
+      $('welcomeCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
     $('wsNameBtn').addEventListener('click', () => { window.scrollTo({ top: 0, behavior: 'smooth' }); openOwnerEditor(); });
     $('wsPlantBtn').addEventListener('click', () => openPlantDialog(null));

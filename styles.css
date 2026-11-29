@@ -566,3 +566,4 @@ details.guide-drawer>summary:focus-visible .guide-btn{outline:3px solid var(--go
 .inapp-text strong{font-size:14px}
 .inapp-actions{display:flex;flex-wrap:wrap;gap:8px}
 .inapp-actions .btn{text-decoration:none}
+.terms-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}

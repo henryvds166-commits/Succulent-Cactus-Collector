@@ -106,6 +106,8 @@
     'terms & conditions': 'bepalings en voorwaardes',
     '⚖ Terms & conditions': '⚖ Bepalings en voorwaardes',
     '⚖ Read the terms': '⚖ Lees die bepalings',
+    '👋 Welcome guide': '👋 Welkomgids',
+    'Welcome guide hidden. Tap “👋 Welcome guide” at the bottom of the page to see it again.': 'Welkomgids versteek. Tik op “👋 Welkomgids” onder aan die blad om dit weer te sien.',
     'By using the app you agree to the terms & conditions.': 'Deur die toep te gebruik, stem jy in tot die bepalings en voorwaardes.',
     'By using the app you agree to the': 'Deur die toep te gebruik, stem jy in tot die',
     '© 2026 Henry van der Schyff. All rights reserved. ·': '© 2026 Henry van der Schyff. Alle regte voorbehou. ·',
