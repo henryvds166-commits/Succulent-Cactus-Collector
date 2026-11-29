@@ -19,6 +19,9 @@ An offline collection manager for succulents and cacti, focused on southern Afri
 
 - **Demo copy and R50 licence.** The app is fully working but shows a DEMO COPY bar and a demo note on printed labels and the Word plant list. After an R50 EFT you make an unlock code with the private Code Maker (not part of this folder) and send the buyer a link or code. Once unlocked, the bar disappears and the app shows "Licensed to [name]" in the footer and on the Word list. The licence is saved in backups, so restoring on a new phone keeps it. **Fill in your EFT details and contact in `config.js` → `licence`.**
 
+- **Free reference book:** a card under the growing guide links to the free PDF of *Succulents of Southern Africa* by Frandsen (hosted by Cactuspro), with a note that it is a very large file best downloaded on a PC or laptop.
+- **One licence, all your devices:** buyers open the app on their laptop or PC and enter the same code, or restore a backup (the licence travels with it). This is stated in the terms and on the licence screen.
+
 ## Bringing plants over from Stapeliad Collector
 In Stapeliad Collector tap **Back up now**, then in this app tap **Restore from a backup** and choose that file. Plants, photos, flowering logs and treatments come across; the old app is not changed.
 

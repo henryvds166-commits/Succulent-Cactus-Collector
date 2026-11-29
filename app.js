@@ -3104,7 +3104,7 @@
     $('licenceUnlock').classList.toggle('hidden', Boolean(lic));
     $('licenceCode').closest('label').classList.toggle('hidden', Boolean(lic));
     if (lic) $('licenceDoneText').textContent = `Licensed to ${lic.name}`;
-    $('licenceIntro').textContent = `The demo copy works fully. A once-off licence of ${licPrice()} removes the demo label from the app and your printouts, and shows “Licensed to” with your name.`;
+    $('licenceIntro').textContent = `The demo copy works fully. A once-off licence of ${licPrice()} removes the demo label from the app and your printouts, and shows “Licensed to” with your name. One licence covers all your own devices: phone, tablet, laptop and PC.`;
     $('licenceStep1').textContent = `Pay ${licPrice()} by EFT`;
     const rows = [['Bank', LIC.bankName], ['Account name', LIC.accountName], ['Account number', LIC.accountNumber],
       ['Branch code', LIC.branchCode], ['Account type', LIC.accountType]].filter(([, v]) => v);

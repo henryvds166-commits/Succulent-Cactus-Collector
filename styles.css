@@ -538,3 +538,11 @@ html[lang=af] .hero.hero-cover.collapsed::before{content:"VETPLANT- & KAKTUSVERS
 .licence-bank .copybtn{margin-left:6px;padding:2px 8px;font-size:11px;vertical-align:middle}
 .licence-proof{margin:8px 0 0;display:flex;flex-wrap:wrap;gap:8px}
 .licence-proof a.btn{text-decoration:none}
+/* ---- free reference book ---- */
+.resource-card{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:14px;padding:16px 18px;margin:0 0 20px}
+.resource-icon{font-size:30px;line-height:1}
+.resource-text h3{margin:2px 0 6px;font:600 19px Georgia,serif;color:var(--green)}
+.resource-text p{margin:0 0 8px;font-size:14px;line-height:1.5}
+.resource-note{background:#fff8e6;border:1px solid #ecd28c;border-radius:10px;padding:8px 10px;color:#5c4510}
+.resource-text .btn{display:inline-block;text-decoration:none;margin:2px 0 6px}
+.resource-src{display:block;color:var(--muted);font-size:11px}
