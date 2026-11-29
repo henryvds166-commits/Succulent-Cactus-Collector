@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'succulent-cactus-collector-';
-const CACHE_NAME = CACHE_PREFIX + 'v1.0.0';
+const CACHE_NAME = CACHE_PREFIX + 'v1.0.1'; // bump this whenever files change so phones update
 const APP_SHELL = [
   './',
   './index.html',

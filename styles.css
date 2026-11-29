@@ -560,3 +560,9 @@ details.guide-drawer>summary:focus-visible .guide-btn{outline:3px solid var(--go
 .resource-actions{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 8px}
 .resource-actions .btn{margin:0}
 @media(max-width:600px){.guide-badge.guide-btn{white-space:normal;text-align:center}}
+/* ---- opened inside Facebook etc. ---- */
+.inapp-bar{background:#fdecea;border-color:#f1b9b3;color:#6d2118;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.inapp-text{display:flex;flex-direction:column;gap:4px;flex:1 1 260px;font-size:13px;line-height:1.45}
+.inapp-text strong{font-size:14px}
+.inapp-actions{display:flex;flex-wrap:wrap;gap:8px}
+.inapp-actions .btn{text-decoration:none}

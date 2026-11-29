@@ -3082,6 +3082,54 @@
     el.classList.add(d > (CFG.backupReminderDays || 14) ? 'warn' : 'ok');
   }
 
+  // ---------- opened inside Facebook / Instagram / Messenger? ----------
+  function inAppBrowser() {
+    const ua = navigator.userAgent || '';
+    if (/Instagram/i.test(ua)) return 'Instagram';
+    if (/FBAN\/Messenger|MessengerForiOS|FB_IAB\/Orca|\bOrca-Android/i.test(ua)) return 'Messenger';
+    if (/FBAN|FBAV|FB_IAB|FBIOS|FB4A/i.test(ua)) return 'Facebook';
+    if (/\bLine\//i.test(ua)) return 'LINE';
+    if (/TikTok|musical_ly|BytedanceWebview/i.test(ua)) return 'TikTok';
+    return '';
+  }
+
+  function checkInAppBrowser() {
+    const app = inAppBrowser();
+    if (!app) return;
+    const ua = navigator.userAgent || '';
+    const android = /Android/i.test(ua);
+    const ios = /iPhone|iPad|iPod/i.test(ua);
+    const url = location.href.replace(/#.*$/, '');
+    $('inAppTitle').textContent = `You're viewing this inside ${app}.`;
+    $('inAppBar').classList.remove('hidden');
+    if (android) {
+      const u = new URL(url);
+      // If Chrome is missing, Android falls back to this page with ?inapp=1, so we never loop.
+      const fallback = new URL(url);
+      fallback.searchParams.set('inapp', '1');
+      const intent = `intent://${u.host}${u.pathname}${u.search}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(fallback.toString())};end`;
+      $('inAppOpen').href = intent;
+      $('inAppOpen').classList.remove('hidden');
+      $('inAppAndroidHelp').classList.remove('hidden');
+      // Try once, automatically, to hand the page over to Chrome.
+      let tried = false;
+      try { tried = sessionStorage.getItem('scc-inapp-tried') === '1'; sessionStorage.setItem('scc-inapp-tried', '1'); } catch (_) { /* ignore */ }
+      if (!tried && u.searchParams.get('inapp') !== '1') {
+        window.__inAppAuto = intent;
+        setTimeout(() => { window.location.href = intent; }, 700);
+      }
+    }
+    if (ios) $('inAppIos').classList.remove('hidden');
+    $('inAppCopy').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(url); } catch (_) {
+        const ta = document.createElement('textarea'); ta.value = url; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (__) { /* ignore */ }
+        ta.remove();
+      }
+      $('inAppCopy').textContent = window.t ? window.t('Link copied — paste it in Chrome') : 'Link copied — paste it in Chrome';
+    });
+  }
+
   // ---------- demo copy / full licence ----------
   const LIC = CFG.licence || {};
   const licPrice = () => LIC.price || 'R50';
@@ -3396,6 +3444,7 @@
 
     wireEvents();
     wireLicence();
+    checkInAppBrowser();
     renderLicence();
     // Terms & conditions
     const terms = $('termsDialog');

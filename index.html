@@ -39,6 +39,18 @@
 <main>
   <div id="updateBar" class="notice hidden">A new version is available. <button id="updateNow" class="smallbtn">Reload to update</button></div>
   <div id="demoBar" class="notice demo-bar hidden"><span data-i18n="demo"><strong>DEMO VERSION</strong> — this is a sample collection. Try anything: add plants, take photos, log flowering, print labels. Nothing here affects a real collection.</span> <button id="demoReset" class="smallbtn">Reset demo</button></div>
+  <div id="inAppBar" class="notice inapp-bar hidden" role="alert">
+    <div class="inapp-text">
+      <strong id="inAppTitle"></strong>
+      <span>Plants you save here can be lost, and the app can't be installed. Please open it in your phone's own browser.</span>
+      <span id="inAppIos" class="hidden" data-i18n="inAppIos">On iPhone: tap <b>•••</b> (bottom right or top right), then <b>Open in external browser</b>.</span>
+      <span id="inAppAndroidHelp" class="hidden" data-i18n="inAppAndroid">If the button doesn't work: tap <b>⋮</b> at the top right, then <b>Open in Chrome</b> or <b>Open in browser</b>.</span>
+    </div>
+    <div class="inapp-actions">
+      <a id="inAppOpen" class="btn primary hidden" href="#">Open in Chrome</a>
+      <button type="button" id="inAppCopy" class="btn secondary">Copy link</button>
+    </div>
+  </div>
   <div id="licenceBar" class="notice licence-bar hidden"><span><strong>DEMO COPY</strong> <span id="licenceBarText"></span></span> <button type="button" id="licenceOpen" class="smallbtn" data-open-licence>Get full licence</button></div>
   <div id="migrateBar" class="notice hidden"><span>Found plant records from an earlier version on this device.</span> <button id="migrateNow" class="smallbtn">Copy my data</button> <button id="migrateDismiss" class="smallbtn">Not now</button></div>
   <div id="backupBanner" class="notice hidden"><span id="backupText"></span> <button id="backupNow" class="smallbtn">Back up now</button> <button id="backupLater" class="smallbtn">Later</button></div>
