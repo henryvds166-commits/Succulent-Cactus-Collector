@@ -53,7 +53,7 @@
       <li id="wsPlant"><span class="ws-tick">2</span><div><strong>Add your first plant</strong><small>Choose the genus and species from the list, then take a photo.</small></div><button type="button" class="btn primary" id="wsPlantBtn">＋ Add plant</button></li>
       <li id="wsHome"><span class="ws-tick">3</span><div><strong>Add the app to your Home Screen</strong><small>It then opens like a normal app, and your phone keeps your records safe.</small></div><button type="button" class="btn secondary" id="wsHomeBtn">How?</button></li>
     </ol>
-    <p class="welcome-terms">By using the app you agree to the <button type="button" class="terms-link" data-open-terms>terms &amp; conditions</button>.</p>
+    <p class="welcome-terms"><span>By using the app you agree to the terms &amp; conditions.</span> <button type="button" class="terms-btn small" data-open-terms>⚖ Read the terms</button></p>
     <div id="homeHelp" class="home-help hidden">
       <p data-i18n="homeIphone"><strong>iPhone (Safari):</strong> tap the Share button <span aria-hidden="true">⎋</span> at the bottom, then <em>Add to Home Screen</em>.</p>
       <p data-i18n="homeAndroid"><strong>Android (Chrome):</strong> tap the ⋮ menu at the top right, then <em>Add to Home screen</em> or <em>Install app</em>.</p>
@@ -142,7 +142,7 @@
         <p class="eyebrow">CULTIVATION REFERENCE</p>
         <h2>Growing medium &amp; watering guide</h2>
       </div>
-      <span class="guide-badge">Tap to read / collapse</span>
+      <span class="guide-badge guide-btn">🌱 Tap to read / collapse</span>
     </summary>
     <section class="about">
       <p class="about-intro" data-i18n="guideIntro">There is no one perfect mix for succulents and cacti, but every good mix starts with <strong>drainage</strong>. Most plants are lost to water standing around the roots in cool weather, not to too little water. Water when the plant is growing, keep it drier when it is resting, and adjust the mix to your climate, your pots and the kind of plant.</p>
@@ -179,11 +179,14 @@
     <div class="resource-icon" aria-hidden="true">📖</div>
     <div class="resource-text">
       <p class="eyebrow">FREE REFERENCE BOOK</p>
-      <h3><em>Succulents of Southern Africa</em> by Frandsen</h3>
-      <p>A reference book on the succulents of southern Africa, available worldwide as a free PDF download, with no obligations.</p>
+      <h3><em>Succulents of Southern Africa</em> by Robin Frandsen</h3>
+      <p>540 pages with about 2,700 colour photos, mostly taken in the wild, covering 16 families, 133 genera and 1,117 species. It focuses on how the plants grow and where they occur. Free to download worldwide, with no obligations.</p>
       <p class="resource-note" data-i18n="bookNote"><strong>Please note:</strong> this is a very large file. Download it on a PC or laptop rather than a phone, as it takes a few minutes. Save it to your desktop so it is always at hand, and open it with Adobe Acrobat Reader for the best results.</p>
-      <a class="btn secondary" href="https://www.cactuspro.com/biblio_fichiers/pdf/Frandsen/Frandsen_Succulents.pdf" target="_blank" rel="noopener">⬇ Download the free PDF</a>
-      <small class="resource-src">Hosted by Cactuspro (cactuspro.com). This book is not part of the app.</small>
+      <div class="resource-actions">
+        <a class="btn primary" href="https://www.cactuspro.com/biblio/en:frandsen" target="_blank" rel="noopener">📖 Open the free book page</a>
+        <a class="btn secondary" href="https://www.cactuspro.com/biblio_fichiers/pdf/Frandsen/Frandsen_Succulents.pdf" target="_blank" rel="noopener">⬇ Direct PDF download</a>
+      </div>
+      <small class="resource-src">Hosted by Cactuspro (cactuspro.com). This book is not part of the app. To thank the author, see the donation details on page 1 of the PDF.</small>
     </div>
   </section>
 
@@ -285,7 +288,8 @@
 
   <footer><span id="footerName"></span><span id="footerNote"></span></footer>
   <p class="copyright licence-line" id="licenceLine"></p>
-  <p class="copyright">© 2026 Henry van der Schyff. All rights reserved. · <button type="button" class="terms-link" data-open-terms>Terms &amp; conditions</button></p>
+  <p class="terms-row"><button type="button" class="terms-btn" data-open-terms>⚖ Terms &amp; conditions</button></p>
+  <p class="copyright">© 2026 Henry van der Schyff. All rights reserved.</p>
   <p class="copyright">The built-in plant list is a starter checklist. CITES and invasive-species warnings are reminders only; always check the current lists.</p>
 </main>
 

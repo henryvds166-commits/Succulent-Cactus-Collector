@@ -546,3 +546,17 @@ html[lang=af] .hero.hero-cover.collapsed::before{content:"VETPLANT- & KAKTUSVERS
 .resource-note{background:#fff8e6;border:1px solid #ecd28c;border-radius:10px;padding:8px 10px;color:#5c4510}
 .resource-text .btn{display:inline-block;text-decoration:none;margin:2px 0 6px}
 .resource-src{display:block;color:var(--muted);font-size:11px}
+/* ---- green terms buttons ---- */
+.terms-row{text-align:center;margin:14px 0 4px}
+.terms-btn{background:var(--green);color:#fff;border:0;border-radius:999px;padding:11px 20px;min-height:44px;font:650 14px Inter,sans-serif;cursor:pointer;box-shadow:0 2px 8px #183d3233}
+.terms-btn:hover{background:var(--green2)}
+.terms-btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.terms-btn.small{padding:8px 14px;min-height:36px;font-size:13px;margin-left:4px}
+.welcome-terms{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+/* ---- green growing-guide button ---- */
+.guide-badge.guide-btn{background:var(--green);color:#fff;border-radius:999px;padding:10px 18px;font:650 13px Inter,sans-serif;white-space:nowrap;box-shadow:0 2px 8px #183d3233;cursor:pointer}
+details.guide-drawer>summary:hover .guide-btn{background:var(--green2)}
+details.guide-drawer>summary:focus-visible .guide-btn{outline:3px solid var(--gold);outline-offset:2px}
+.resource-actions{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 8px}
+.resource-actions .btn{margin:0}
+@media(max-width:600px){.guide-badge.guide-btn{white-space:normal;text-align:center}}
