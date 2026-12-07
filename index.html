@@ -77,6 +77,22 @@
     <img src="cover.jpg" data-src-af="cover-af.jpg" alt="Succulent &amp; Cactus Collector — cover artwork of aloes, cacti, living stones and other succulents (illustrative, not a scientific photograph)">
     <button type="button" id="toggleHero" class="cover-toggle" aria-expanded="true">Hide cover</button>
   </section>
+  <div id="installBar" class="notice install-bar hidden">
+    <svg class="inst-icon" aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#e6c98e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"></rect><path d="M12 7v7M9 11l3 3 3-3M10 19h4"></path></svg>
+    <div class="inst-text">
+      <span data-inst="inapp" data-i18n="instInApp"><strong>You are inside Facebook.</strong> To put the app on your phone, tap <b>⋮</b> or <b>⋯</b> at the top and choose <b>Open in Chrome</b> (iPhone: <b>Open in browser</b>).</span>
+      <span data-inst="prompt" data-i18n="instPrompt"><strong>Put Succulent &amp; Cactus Collector on your phone</strong> so it opens like a normal app, even without internet.</span>
+      <span data-inst="android" data-i18n="instAndroid"><strong>Put the app on your phone:</strong> tap <b>⋮</b> at the top right, then <b>Add to Home screen</b>, then <b>Add</b>.</span>
+      <span data-inst="ios" data-i18n="instIos"><strong>Put the app on your iPhone:</strong> tap the Share button <b>⬆</b> at the bottom, then <b>Add to Home Screen</b>, then <b>Add</b>.</span>
+      <span data-inst="pc" data-i18n="instPc"><strong>Put the app on this laptop or PC:</strong> click the small install icon at the right end of the address bar, then <b>Install</b>. No icon? <b>Chrome:</b> ⋮ → <b>Cast, save and share</b> → <b>Install page as app</b>. <b>Edge:</b> ⋯ → <b>Apps</b> → <b>Install this site as an app</b>.</span>
+      <span data-inst="mac" data-i18n="instMac"><strong>Put the app on this Mac:</strong> in Safari, open the <b>File</b> menu at the top and choose <b>Add to Dock</b>. In Chrome, click the install icon at the right end of the address bar, then <b>Install</b>.</span>
+    </div>
+    <div class="inst-actions">
+      <button type="button" id="installNowBar" class="btn install-go hidden">Install app</button>
+      <button type="button" id="installDismiss" class="smallbtn">Not now</button>
+    </div>
+  </div>
+  <button type="button" id="installChip" class="install-chip hidden"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"></rect><path d="M12 7v7M9 11l3 3 3-3"></path></svg><span>Put the app on my phone or computer</span></button>
 
   <section class="toolbar" aria-label="Search and filters">
     <label class="searchbox"><span>⌕</span><input id="search" type="search" placeholder="Search your plants" autocomplete="off" spellcheck="false"></label>
@@ -213,6 +229,7 @@
   </section>
 
   <div id="notice" class="notice hidden"></div>
+  <div id="exampleNote" class="notice example-note hidden"><span>This is an example plant to show what a record looks like.</span> <button type="button" id="removeExample" class="smallbtn">Remove example</button></div>
   <section id="plantGrid" class="plant-groups" aria-live="polite"></section>
 
   <section class="sectionhead toolshead"><div><p class="eyebrow">KEEP YOUR RECORDS SAFE</p><h2>Backup &amp; sharing</h2></div></section>
@@ -225,18 +242,61 @@
         <p class="last-backup" id="lastBackupText">No backup made yet.</p>
         <div class="btn-row">
           <button type="button" id="exportData" class="btn primary">💾 Back up now</button>
-          <label class="btn secondary filebutton">↺ Restore from a backup<input id="restoreFile" type="file" accept=".json,application/json"></label>
+          <button type="button" id="sendWhatsApp" class="btn wa-btn"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"></path></svg><span>Send backup to WhatsApp</span></button>
+          <label class="btn secondary filebutton">↺ Restore from a backup<input id="restoreFile" type="file"></label>
         </div>
         <details class="backup-help">
-          <summary>How do I get my backup onto my PC?</summary>
+          <summary>How do I move my backup between my phone and PC? (WhatsApp)</summary>
+          <div data-i18n="backupHelpWa"><p class="wa-tip">Use WhatsApp’s <strong>Message yourself</strong> chat — the one with your own name at the top of your chat list.</p>
+          <p class="wa-head">📱 ➜ 💻 Phone to PC</p>
           <ol>
-            <li data-i18n="backupStep1">Tap <strong>Back up now</strong>. On most phones a share menu opens: choose <em>Email</em>, <em>WhatsApp</em>, <em>Google Drive</em> or <em>OneDrive</em> and send it to yourself. If no menu opens, the file is saved in your phone’s <em>Downloads</em>.</li>
-            <li data-i18n="backupStep2">On your PC, save the file (it is called <code>succulent-cactus-collector-backup-…json</code>) in a folder such as <em>Documents › Succulent backups</em>. Keep the latest few.</li>
-            <li data-i18n="backupStep3">To restore on a new phone or on your PC, open the app, tap <strong>Restore from a backup</strong> and choose the file. Restoring adds and updates plants; it never deletes anything.</li>
+            <li>Tap <strong>Send backup to WhatsApp</strong>. In the menu, choose <strong>WhatsApp</strong>, then <strong>Message yourself</strong>, and send.</li>
+            <li>On the PC, open WhatsApp, open <strong>Message yourself</strong> and click the file to download it. Keep it in a folder such as <em>Documents › Succulent backups</em>.</li>
           </ol>
+          <p class="wa-head">💻 ➜ 📱 PC to phone</p>
+          <ol>
+            <li>In the app on the PC, click <strong>Send backup to WhatsApp</strong>. Choose WhatsApp if a menu opens; otherwise the file is saved to <em>Downloads</em> and WhatsApp opens for you.</li>
+            <li>In WhatsApp, open <strong>Message yourself</strong>, click 📎 › <strong>Document</strong>, choose the backup file and send (skip this if you already sent it from the menu).</li>
+            <li>On the phone, open WhatsApp and tap the file once so it downloads. <em>iPhone:</em> then tap <strong>Share › Save to Files</strong>.</li>
+            <li>In the app, tap <strong>↺ Restore from a backup</strong> and choose the file (Android: <em>Recent</em> or <em>WhatsApp Documents</em>; iPhone: <em>Files</em>).</li>
+          </ol>
+          <p class="wa-tip">Restoring only adds and updates plants — it never deletes anything. Big backups with many photos are fine: WhatsApp takes documents up to 2 GB.</p></div>
         </details>
         <button type="button" id="exportCsv" class="linkbtn">Download a plant table for Excel (.csv)</button>
         <span class="storage-label" id="storageInfo">Stored on this device</span>
+      </div>
+    </article>
+    <article class="manage-card import-card">
+      <div class="manage-icon">📥</div>
+      <div>
+        <h3>Import my plant list</h3>
+        <p>Already keep your plants in Excel? Choose the file and the app adds them for you. You can check every plant before anything is saved.</p>
+        <label class="btn secondary filebutton">📥 Choose Excel or CSV file<input id="listFile" type="file" accept=".xlsx,.csv,.txt,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv"></label>
+        <small class="field-hint">Works with Excel (.xlsx) and CSV files. Put each plant on its own row, with headings such as Name, Number, Colour and Locality in the first row.</small>
+      </div>
+    </article>
+    <article class="manage-card help-card">
+      <div class="manage-icon">❓</div>
+      <div>
+        <h3>Quick help</h3>
+        <details class="help-item">
+          <summary>Same plant in different colours?</summary>
+          <div data-i18n="helpColours"><p>For example a <strong>plain green</strong> and a <strong>variegated</strong> <em>Haworthiopsis attenuata</em>. Add each colour as its own plant:</p>
+          <ol>
+            <li>Tap <strong>Add plant</strong> and choose the plant from the list.</li>
+            <li>Under <strong>Colour variation / form</strong>, type or pick the colour, e.g. <em>Typical colour</em>. Tap <strong>Save record</strong>.</li>
+            <li>Tap <strong>Add plant</strong> again, choose the same plant, and this time pick <em>Variegated</em>.</li>
+          </ol>
+          <p>Each colour then gets its own photos, flowering dates, locality, notes and label code (for example HAW-ATT-0001 and HAW-ATT-0002), and the colour shows on its card with 🎨.</p></div>
+        </details>
+        <details class="help-item">
+          <summary>More than one pot of the same plant?</summary>
+          <div data-i18n="helpPots"><p>If the pots are the same plant and the same colour, keep <strong>one record</strong> and fill in <strong>How many plants of this one?</strong> — the card shows 🪴 ×3 and the Plants count on the home screen adds them up. Use a separate record only when you want to keep separate photos, notes or labels for a pot.</p></div>
+        </details>
+        <details class="help-item">
+          <summary>Move my plants between phone and PC?</summary>
+          <div><p data-i18n="helpWaShort">Make a backup and send it to yourself on WhatsApp (<strong>Message yourself</strong>), then restore it on the other device. Step-by-step: <strong>Backup &amp; restore › How do I move my backup between my phone and PC?</strong></p></div>
+        </details>
       </div>
     </article>
     <article class="manage-card share-card">
@@ -246,6 +306,108 @@
         <p data-i18n="shareIntro">A Word document with <strong>only genus and species names</strong>, grouped by genus — for other collectors or trading lists. No plant codes, localities, notes, permits or photos are included.</p>
         <label class="checkbox-row"><input type="checkbox" id="shareCollectionOnly" checked> Only plants in my collection (skip wishlist and losses)</label>
         <button type="button" id="exportShare" class="btn secondary">Export plant list (Word)</button>
+        <div class="sale-export">
+          <p data-i18n="saleExportIntro"><strong>🛒 Plants for sale</strong> — a Word document with only the plants you marked <em>For sale</em>, how many of each, and their colour form.</p>
+          <p class="sale-count" id="saleCount"></p>
+          <div class="btn-row">
+            <button type="button" id="sendSaleWa" class="btn wa-btn"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"></path></svg><span>Send sale list to WhatsApp</span></button>
+            <button type="button" id="exportSale" class="btn secondary">Export plants for sale (Word)</button>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="manage-card resources-card">
+      <div class="manage-icon">📚</div>
+      <div>
+        <h3>Resources</h3>
+        <p>Websites, societies and books for succulent and cactus collectors.</p>
+        <button type="button" id="resourcesToggle" class="btn secondary resources-toggle" aria-expanded="false" aria-controls="resourcesPanel"><span class="when-closed">Show resources</span><span class="when-open">Hide resources</span></button>
+        <div id="resourcesPanel" class="resources-panel" hidden>
+          <ul class="resource-list">
+            <li>
+              <details class="resource-item">
+                <summary><span class="res-title"><strong>LLIFLE — Encyclopedia of Succulents</strong></span><span class="res-tag">Website</span></summary>
+                <div class="resource-body">
+                  <span data-i18n="resLlifleS">A large free online encyclopedia of succulents with accepted names, synonyms, photos and growing notes, including crested and variegated forms.</span>
+                  <a class="res-open" href="https://llifle.com/Encyclopedia/SUCCULENTS/" target="_blank" rel="noopener"><span>Open website</span> ↗</a>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="resource-item">
+                <summary><span class="res-title"><strong>LLIFLE — Encyclopedia of Cacti</strong></span><span class="res-tag">Website</span></summary>
+                <div class="resource-body">
+                  <span data-i18n="resLlifleC">The cactus part of LLIFLE: thousands of cactus names and synonyms, with a description sheet for many species.</span>
+                  <a class="res-open" href="https://www.llifle.com/Encyclopedia/CACTI" target="_blank" rel="noopener"><span>Open website</span> ↗</a>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="resource-item">
+                <summary><span class="res-title"><strong>Johannesburg Succulent Society</strong></span><span class="res-tag">Society</span></summary>
+                <div class="resource-body">
+                  <span data-i18n="resJss">A South African club for succulent growers, with meetings, talks and a yearly show.</span>
+                  <a class="res-open" href="https://www.joburgsucculentsociety.com" target="_blank" rel="noopener"><span>Open website</span> ↗</a>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="resource-item">
+                <summary><span class="res-title"><strong>The Haworthia Society</strong></span><span class="res-tag">Society</span></summary>
+                <div class="resource-body">
+                  <span data-i18n="resHaw">An international society for Haworthia, Gasteria, Aloe and related South African succulents.</span>
+                  <a class="res-open" href="https://www.haworthia.org/" target="_blank" rel="noopener"><span>Open website</span> ↗</a>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="resource-item">
+                <summary><span class="res-title"><strong>British Cactus &amp; Succulent Society (BCSS)</strong></span><span class="res-tag">Society</span></summary>
+                <div class="resource-body">
+                  <span data-i18n="resBcss">Cultivation advice, a forum, the CactusWorld journal and books on popular genera. Open to members worldwide.</span>
+                  <a class="res-open" href="https://www.bcss.org.uk" target="_blank" rel="noopener"><span>Open website</span> ↗</a>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="resource-item">
+                <summary><span class="res-title"><strong>Cactus and Succulent Society of America (CSSA)</strong></span><span class="res-tag">Society</span></summary>
+                <div class="resource-body">
+                  <span data-i18n="resCssa">Publishes the Cactus and Succulent Journal and runs free webinars, some about South African succulents.</span>
+                  <a class="res-open" href="https://cactusandsucculentsociety.org/" target="_blank" rel="noopener"><span>Open website</span> ↗</a>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="resource-item">
+                <summary><span class="res-title"><strong>Botanical Society of South Africa — growing succulents</strong></span><span class="res-tag">Article</span></summary>
+                <div class="resource-body">
+                  <span data-i18n="resBotsoc">A short, practical guide to starting with South African succulents in the garden.</span>
+                  <a class="res-open" href="https://botanicalsociety.org.za/how-to-start-growing-succulents/" target="_blank" rel="noopener"><span>Read the article</span> ↗</a>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="resource-item">
+                <summary><span class="res-title"><strong>A succulent trade (TRAFFIC, 2024)</strong></span><span class="res-tag">Report</span></summary>
+                <div class="resource-body">
+                  <span data-i18n="resTraffic">A report on the legal and illegal trade in South African succulents — useful background on permits and why poached plants must be avoided.</span>
+                  <a class="res-open" href="https://traffic.org/site/assets/files/26240/succulents_report.pdf" target="_blank" rel="noopener"><span>Open the report (PDF)</span> ↗</a>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="resource-item">
+                <summary><span class="res-title"><strong><em>The New Cactus Lexicon</em></strong></span><span class="res-tag">Book</span></summary>
+                <div class="resource-body">
+                  <span data-i18n="resLexicon">David Hunt and co-authors (dh books, 2006): a standard two-volume reference to the cactus family. Out of print; look for second-hand copies.</span>
+                  <a class="res-open" href="https://nhbs.com/the-new-cactus-lexicon-volumes-i-and-ii-book" target="_blank" rel="noopener"><span>More about this book</span> ↗</a>
+                </div>
+              </details>
+            </li>
+          </ul>
+          <span class="storage-label">Links open outside websites (needs internet). Availability and prices change.</span>
+        </div>
       </div>
     </article>
     <article class="manage-card adv">
@@ -357,6 +519,14 @@
         </label>
         <div class="wide legal-hint hidden" id="legalHint" role="note"></div>
 
+        <label>How many plants of this one?<input id="quantity" type="number" min="1" max="999" step="1" inputmode="numeric" value="1"></label>
+        <div class="salebox">
+          <label class="checkline"><span><input type="checkbox" id="forSale"> <strong>🛒 For sale</strong></span><small>Puts this plant on your “Plants for sale” list.</small></label>
+          <label id="saleQtyWrap" class="hidden">How many for sale?<input id="forSaleQty" type="number" min="1" max="999" step="1" inputmode="numeric" value="1"></label>
+        </div>
+        <label class="wide">Colour variation / form <small>(optional)</small><input id="colourForm" list="colourList" placeholder="e.g. variegated, crested, golden spines, pink flowers" autocomplete="off"><datalist id="colourList"></datalist>
+          <small class="field-hint">Many succulents and cacti differ in colour, markings or spines depending on where they come from, and some have variegated or crested forms. Have the same plant in another colour? Save this one, then add the plant again with the other colour.</small>
+        </label>
         <div class="wide lossbox hidden" id="lossBox">
           <div class="subgrid">
             <label>Date lost<input id="lossDate" type="date"></label>
@@ -407,7 +577,11 @@
           </select>
         </label>
         <label>Flowering season<input id="floweringSeason" placeholder="e.g. Late summer to autumn"></label>
-        <label class="wide">Where it grows in the wild (locality)<textarea id="locality" rows="2" placeholder="Provenance, elevation, substrate notes…"></textarea></label>
+        <label class="wide">Where it grows in the wild (country or province)<select id="locality"><option value="">— not sure / not recorded —</option><option value="" disabled>— South Africa (province) —</option><option value="Eastern Cape">Eastern Cape</option><option value="Free State">Free State</option><option value="Gauteng">Gauteng</option><option value="KwaZulu-Natal">KwaZulu-Natal</option><option value="Limpopo">Limpopo</option><option value="Mpumalanga">Mpumalanga</option><option value="North West">North West</option><option value="Northern Cape">Northern Cape</option><option value="Western Cape">Western Cape</option><option value="" disabled>— Africa &amp; nearby islands —</option><option value="Namibia">Namibia</option><option value="Botswana">Botswana</option><option value="Zimbabwe">Zimbabwe</option><option value="Mozambique">Mozambique</option><option value="Eswatini">Eswatini</option><option value="Lesotho">Lesotho</option><option value="Angola">Angola</option><option value="Zambia">Zambia</option><option value="Malawi">Malawi</option><option value="Madagascar">Madagascar</option><option value="Tanzania">Tanzania</option><option value="Kenya">Kenya</option><option value="Ethiopia">Ethiopia</option><option value="Somalia">Somalia</option><option value="Morocco">Morocco</option><option value="Canary Islands">Canary Islands</option><option value="Cape Verde">Cape Verde</option><option value="Yemen">Yemen</option><option value="Socotra">Socotra</option><option value="Oman">Oman</option><option value="Saudi Arabia">Saudi Arabia</option><option value="" disabled>— The Americas (cacti) —</option><option value="Mexico">Mexico</option><option value="USA">USA</option><option value="Cuba">Cuba</option><option value="Caribbean islands">Caribbean islands</option><option value="Colombia">Colombia</option><option value="Venezuela">Venezuela</option><option value="Ecuador">Ecuador</option><option value="Peru">Peru</option><option value="Bolivia">Bolivia</option><option value="Brazil">Brazil</option><option value="Paraguay">Paraguay</option><option value="Uruguay">Uruguay</option><option value="Argentina">Argentina</option><option value="Chile">Chile</option><option value="" disabled>— Elsewhere —</option><option value="India">India</option><option value="Australia">Australia</option><option value="" disabled>——————</option><option value="Cultivated origin">Cultivated origin (not from the wild)</option></select></label>
+        <label class="wide gps-field">Exact place or GPS <small>(optional)</small>
+          <span class="gps-row" id="gpsRow"><input id="gps" placeholder="e.g. -32.35, 22.58 or the farm name" autocomplete="off"><button type="button" id="gpsHere" class="btn secondary">📍 Use where I am</button></span>
+        </label>
+        <label class="checkline wide"><span><input type="checkbox" id="sensitiveLocality"> <strong>Hide the exact place (rare or endangered plant)</strong></span><small>The GPS or place is blurred on screen and left out of the Excel table and shared lists. Your own backup keeps it.</small></label>
         <label class="adv">Family<input id="family" list="familyList" placeholder="Filled in from the genus" autocomplete="off"><datalist id="familyList"></datalist></label>
         <label class="wide adv">Accepted name / synonym<input id="acceptedName" placeholder="e.g. Haworthiopsis attenuata"></label>
         <div class="wide section-divider adv"><span>LEGAL &amp; CONSERVATION</span></div>
@@ -430,7 +604,6 @@
           </select>
           <small id="citesHint" class="namecheck"></small>
         </label>
-        <label class="checkline adv"><span><input type="checkbox" id="sensitiveLocality"> <strong>Sensitive locality</strong></span><small>Locality is withheld when you export a shareable list.</small></label>
           </div>
         </details>
 
@@ -661,6 +834,58 @@
 </dialog>
 
 <!-- ============ PRODUCT LIBRARY ============ -->
+<dialog id="listDialog" class="wide-dialog list-dialog">
+  <div class="dialoghead">
+    <div><p class="eyebrow">IMPORT MY PLANT LIST</p><h2>Check your plants</h2></div>
+    <button type="button" class="close" id="closeList" aria-label="Close">×</button>
+  </div>
+  <div class="list-body">
+    <p id="listSummary" class="list-summary"></p>
+    <details class="list-cols">
+      <summary>Columns the app found (change them if something is wrong)</summary>
+      <div class="formgrid flat list-colgrid" id="listColGrid"></div>
+    </details>
+    <div class="list-tools">
+      <label id="listSheetWrap" class="hidden">Sheet <select id="listSheet"></select></label>
+      <label>Add them as <select id="listStatus"><option value="collection">In my collection</option><option value="reference">Wishlist (I don’t have it yet)</option></select></label>
+      <label id="listPhotosWrap" class="checkbox-row list-photos hidden"><input type="checkbox" id="listPhotos" checked> <span id="listPhotosText">Also add the photos</span></label>
+      <span class="btn-row"><button type="button" id="listFixAll" class="smallbtn hidden">Use all suggested spellings</button><button type="button" id="listAll" class="smallbtn">Tick all</button><button type="button" id="listNone" class="smallbtn">Untick all</button></span>
+    </div>
+    <div id="listRows" class="list-rows"></div>
+  </div>
+  <div class="dialogactions">
+    <span></span>
+    <button type="button" id="cancelList" class="btn secondary">Cancel</button>
+    <button type="button" id="doList" class="btn primary">Add plants</button>
+  </div>
+</dialog>
+<dialog id="saleDialog" class="sale-dialog">
+  <div class="dialoghead">
+    <div><p class="eyebrow">FOR SALE</p><h2 id="saleName">Plant</h2></div>
+    <button type="button" class="close" id="saleClose" aria-label="Close">×</button>
+  </div>
+  <div class="sale-body">
+    <p class="sale-q">Is this plant for sale?</p>
+    <div class="sale-choice">
+      <button type="button" id="saleYes" class="choice-btn" aria-pressed="false">Yes</button>
+      <button type="button" id="saleNo" class="choice-btn" aria-pressed="true">No</button>
+    </div>
+    <div id="saleQtyRow" class="sale-qty hidden">
+      <label for="saleQtyInput">How many for sale?</label>
+      <div class="stepper">
+        <button type="button" id="saleMinus" class="btn secondary" aria-label="One less">−</button>
+        <input id="saleQtyInput" type="number" min="1" max="999" inputmode="numeric" value="1">
+        <button type="button" id="salePlus" class="btn secondary" aria-label="One more">+</button>
+      </div>
+      <small id="saleHave"></small>
+    </div>
+  </div>
+  <div class="dialogactions">
+    <span></span>
+    <button type="button" id="saleCancel" class="btn secondary">Cancel</button>
+    <button type="button" id="saleSave" class="btn primary">Save</button>
+  </div>
+</dialog>
 <dialog id="productDialog" class="wide-dialog">
   <div class="dialoghead">
     <div><p class="eyebrow">TREATMENT PRODUCTS</p><h2>My products</h2></div>

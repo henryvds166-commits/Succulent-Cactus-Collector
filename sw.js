@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'succulent-cactus-collector-';
-const CACHE_NAME = CACHE_PREFIX + 'v1.0.3'; // bump this whenever files change so phones update
+const CACHE_NAME = CACHE_PREFIX + 'v1.1.1'; // bump this whenever files change so phones update
 const APP_SHELL = [
   './',
   './index.html',
@@ -18,7 +18,8 @@ const APP_SHELL = [
   './icon-192.png',
   './icon-512.png',
   './icon-maskable-512.png',
-  './sample-import.json'
+  './sample-import.json',
+  './example-plant.js'
 ];
 
 self.addEventListener('install', (event) => {

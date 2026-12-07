@@ -305,7 +305,7 @@
     if (!h) {
       const text = normText([
         p.plantCode, p.scientificName, p.author, p.acceptedName, p.genus, p.family,
-        p.siNumber, p.fieldNumber, p.tagNumber, p.locality, p.notes,
+        p.siNumber, p.fieldNumber, p.tagNumber, p.locality, p.gps, p.colourForm, p.notes,
         p.acquiredFrom, p.floweringSeason, p.rootstock, p.permitNumber, p.lossCause
       ].join(' '));
       h = { text, tokens: [...new Set(text.split(' ').filter(Boolean))] };
@@ -323,7 +323,7 @@
     p.genus = str(p.genus) || deriveGenus(p.scientificName);
     p.family = str(p.family) || familyFor(p.genus);
     ['author', 'acceptedName', 'siNumber', 'fieldNumber', 'tagNumber', 'propagationType', 'rootstock',
-      'dormancy', 'floweringSeason', 'acquiredDate', 'acquiredFrom', 'locality', 'notes',
+      'dormancy', 'floweringSeason', 'acquiredDate', 'acquiredFrom', 'locality', 'gps', 'colourForm', 'notes',
       'plantCode', 'codeName', 'labelPrintedName', 'labelPrintedCode', 'labelPrintedAt',
       'lossDate', 'lossCause', 'lossNotes', 'permitNumber', 'sourceLegality', 'citesAppendix',
       // legacy v1.1 pollination fields are preserved in JSON backups but no longer shown
@@ -332,6 +332,9 @@
     p.plantCode = p.plantCode.toUpperCase();
     p.favourite = parseBool(p.favourite);
     p.sensitiveLocality = parseBool(p.sensitiveLocality);
+    p.quantity = Math.min(999, Math.max(1, parseInt(p.quantity, 10) || 1));
+    p.forSale = parseBool(p.forSale);
+    p.forSaleQty = Math.min(999, Math.max(1, parseInt(p.forSaleQty, 10) || 1));
 
     if (Array.isArray(p.photos)) {
       p.photos = p.photos
@@ -699,9 +702,12 @@
     $('nameList').innerHTML = names.map((n) => `<option value="${esc(n)}">`).join('');
   }
 
+  const COLOUR_FORMS_EN = ['Typical colour', 'Variegated', 'Cristate (crested)', 'Monstrose', 'Yellow flowers', 'Red / orange flowers', 'Pink / magenta flowers', 'White / cream flowers', 'Golden spines', 'White spines', 'Red / brown spines', 'Blue-grey (glaucous) form', 'Red or purple leaves (stress colour)', 'Heavily spotted / windowed', 'Unusual colour (locality form)'];
+  const COLOUR_FORMS_AF = ['Tipiese kleur', 'Bont (variegated)', 'Kamvorm (cristate)', 'Monstrose vorm', 'Geel blomme', 'Rooi / oranje blomme', 'Pienk / magenta blomme', 'Wit / roomkleurige blomme', 'Goue dorings', 'Wit dorings', 'Rooi / bruin dorings', 'Blougrys vorm', 'Rooi of pers blare (streskleur)', 'Swaar gespikkel / met vensters', 'Ongewone kleur (lokaliteitsvorm)'];
+
   // ---------- rendering ----------
   function renderStats() {
-    const inColl = state.plants.filter(isPot).length;
+    const inColl = state.plants.filter(isPot).reduce((sum, p) => sum + (p.quantity || 1), 0);
     const refs = state.plants.filter((p) => p.status === 'reference').length;
     const genera = new Set(state.plants.filter((p) => p.status !== 'reference').map((p) => p.genus).filter(Boolean)).size;
     const due = state.treatments.filter(isTreatmentDue).length;
@@ -822,12 +828,14 @@
       state.advanced && p.plantCode ? `<span class="si-tag code-tag">${esc(p.plantCode)}</span>` : '',
       `<span class="si-tag status-${esc(p.status)}">${esc(STATUS_LABELS[p.status] || p.status)}</span>`,
       p.dormancy ? `<span class="si-tag ${p.dormancy === 'winter' ? 'winter-tag' : p.dormancy === 'summer' ? 'summer-tag' : ''}">${esc(DORMANCY_LABELS[p.dormancy] || p.dormancy)}</span>` : '',
+      p.quantity > 1 ? `<span class="si-tag qty-tag">🪴 ×${p.quantity}</span>` : '',
+      p.colourForm ? `<span class="si-tag colour-tag">🎨 ${esc(p.colourForm)}</span>` : '',
       p.lastFlowered ? `<span class="si-tag flower-tag">🌸 ${esc(fmtDate(p.lastFlowered))}</span>` : (p.floweringSeason ? `<span class="si-tag flower-tag">${esc(p.floweringSeason)}</span>` : ''),
       p.status === 'deceased' ? `<span class="si-tag status-deceased">✝ ${esc(p.lossCause || 'Cause not recorded')}</span>` : '',
       dueCount ? `<span class="si-tag status-deceased">⚠ ${dueCount} due</span>` : '',
       state.advanced && isPot(p) && ls === 'outdated' ? '<span class="si-tag warn-tag">🏷 Reprint label</span>' : '',
       state.advanced && isPot(p) && (ls === 'unprinted' || ls === 'none') ? '<span class="si-tag warn-tag">🏷 Needs label</span>' : '',
-      state.advanced && p.sensitiveLocality ? '<span class="si-tag lock-tag">🔒 Sensitive</span>' : '',
+      p.sensitiveLocality ? '<span class="si-tag lock-tag">🔒 Place hidden</span>' : '',
       state.advanced && (p.citesAppendix === 'I' || p.citesAppendix === 'II') ? `<span class="si-tag lock-tag">CITES ${esc(p.citesAppendix)}</span>` : '',
       isInvasive(p.scientificName, p.acceptedName) ? '<span class="si-tag invasive-tag" title="Declared invasive in South Africa (NEMBA)">⚠ Invasive (NEMBA)</span>' : ''
     ].filter(Boolean).join('');
@@ -836,7 +844,7 @@
   function renderCard(p) {
     const img = safeImageUrl(p.photos[0]?.dataUrl || '');
     const dueCount = treatmentsForPlant(p).filter(isTreatmentDue).length;
-    const metaParts = [p.locality, p.acquiredFrom].filter(Boolean).map(esc).join(' · ');
+    const metaParts = [p.locality && !p.sensitiveLocality ? (window.t ? window.t(p.locality) : p.locality) : '', p.acquiredFrom].filter(Boolean).map(esc).join(' · ');
 
     return `
       <article class="plant-card">
@@ -856,6 +864,7 @@
             <button type="button" class="smallbtn" data-edit="${esc(p.id)}">Edit</button>
             ${isPot(p) ? `<button type="button" class="smallbtn flowerbtn" data-flower="${esc(p.id)}">🌸 Flowering today</button>` : ''}
             ${p.status === 'reference' ? `<button type="button" class="smallbtn" data-add-bench="${esc(p.id)}">＋ To collection</button>` : ''}
+            ${isPot(p) ? `<button type="button" class="smallbtn salebtn${p.forSale ? ' on' : ''}" data-sale="${esc(p.id)}">🛒 ${p.forSale ? esc(saleLabel(p)) : esc(L('For sale?', 'Te koop?'))}</button>` : ''}
             <button type="button" class="smallbtn star" data-fav="${esc(p.id)}" aria-label="Toggle favourite">${p.favourite ? '★' : '☆'}</button>
           </div>
         </div>
@@ -875,6 +884,7 @@
         <div class="card-actions">
           ${isPot(p) ? `<button type="button" class="smallbtn flowerbtn" data-flower="${esc(p.id)}" aria-label="Flowering today">🌸</button>` : ''}
           ${p.status === 'reference' ? `<button type="button" class="smallbtn" data-add-bench="${esc(p.id)}">＋ Collect</button>` : ''}
+          ${isPot(p) ? `<button type="button" class="smallbtn salebtn${p.forSale ? ' on' : ''}" data-sale="${esc(p.id)}" aria-label="${esc(L('For sale', 'Te koop'))}">🛒${p.forSale ? ` ×${p.forSaleQty}` : ''}</button>` : ''}
           <button type="button" class="smallbtn" data-edit="${esc(p.id)}">Edit</button>
           <button type="button" class="smallbtn star" data-fav="${esc(p.id)}" aria-label="Toggle favourite">${p.favourite ? '★' : '☆'}</button>
         </div>
@@ -886,6 +896,7 @@
     const list = getFilteredPlants().sort((a, b) => a.scientificName.localeCompare(b.scientificName) || a.plantCode.localeCompare(b.plantCode));
     renderSearchHint(list.length);
     const container = $('plantGrid');
+    $('exampleNote').classList.toggle('hidden', CFG.demo || !(state.plants.length && state.plants.every((p) => String(p.id || '').startsWith('demo-'))));
 
     if (!list.length) {
       const hasAny = state.plants.length > 0;
@@ -896,7 +907,7 @@
           : statusVal === 'collection' && !$('search').value.trim() && state.plants.some((p) => p.status === 'reference')
             ? 'No plants in your collection yet. Tap <strong>＋ Add plant</strong> to record your first one.'
             : 'No plants match your current search and filters.'
-      }</div>`;
+      }</div>${!hasAny && !CFG.demo ? '<div class="empty-example"><button type="button" class="btn secondary" id="showExample">Show me an example</button> <button type="button" class="btn secondary" id="emptyImportList">📥 Import my Excel list</button></div>' : ''}`;
       return;
     }
 
@@ -928,6 +939,8 @@
   }
 
   function refreshAll() {
+    if (document.getElementById('saleCount')) renderSaleCount();
+    renderLicence();
     renderWelcome();
     renderLastBackup();
     populateDropdowns();
@@ -1347,7 +1360,21 @@
     $('floweringSeason').value = src?.floweringSeason || '';
     $('acquiredDate').value = cloneFrom || !src ? todayISO() : (src?.acquiredDate || '');
     $('acquiredFrom').value = cloneFrom ? 'Own propagation' : (src?.acquiredFrom || '');
-    $('locality').value = src?.locality || '';
+    $('quantity').value = cloneFrom ? 1 : (src?.quantity || 1);
+    $('colourForm').value = src?.colourForm || '';
+    $('forSale').checked = cloneFrom ? false : Boolean(src?.forSale);
+    $('forSaleQty').value = src?.forSaleQty || 1;
+    $('saleQtyWrap').classList.toggle('hidden', !$('forSale').checked);
+    $('colourList').innerHTML = (isAf() ? COLOUR_FORMS_AF : COLOUR_FORMS_EN).map((c) => `<option value="${esc(c)}">`).join('');
+    {
+      const loc = $('locality'); const v = src?.locality || '';
+      loc.querySelectorAll('option[data-old]').forEach((o) => o.remove());
+      if (v && ![...loc.options].some((o) => o.value === v)) {
+        const o = document.createElement('option'); o.value = v; o.textContent = v; o.dataset.old = '1';
+        loc.insertBefore(o, loc.options[1]);
+      }
+      loc.value = v;
+    }
     $('notes').value = isEdit ? (src?.notes || '') : '';
     $('lossDate').value = isEdit ? (src?.lossDate || '') : '';
     $('lossCause').value = isEdit ? (src?.lossCause || '') : '';
@@ -1356,6 +1383,8 @@
     $('permitNumber').value = src?.permitNumber || '';
     $('citesAppendix').value = src?.citesAppendix || '';
     $('sensitiveLocality').checked = Boolean(src?.sensitiveLocality);
+    $('gps').value = src?.gps || '';
+    $('gpsRow').classList.toggle('blurred', $('sensitiveLocality').checked);
 
     workingPhotos = isEdit ? src.photos.map((ph) => ({ ...ph })) : [];
     workingFlowerLog = isEdit ? src.floweringLog.map((ev) => ({ ...ev })) : [];
@@ -1389,13 +1418,13 @@
     $('photoLightbox').showModal();
   }
 
-  function resizeImage(file, macro = false) {
+  function resizeImage(file, macro = false, maxOverride = 0) {
     return new Promise((resolve, reject) => {
       const url = URL.createObjectURL(file);
       const img = new Image();
       img.onload = () => {
         try {
-          const maxDim = macro ? (CFG.maxMacroDimension || 2400) : (CFG.maxPhotoDimension || 1200);
+          const maxDim = maxOverride || (macro ? (CFG.maxMacroDimension || 2400) : (CFG.maxPhotoDimension || 1200));
           let { width, height } = img;
           if (width > maxDim || height > maxDim) {
             const ratio = Math.min(maxDim / width, maxDim / height);
@@ -1867,7 +1896,7 @@
   const FULL_CSV_COLS = [
     'id', 'plantCode', 'status', 'family', 'genus', 'scientificName', 'author', 'acceptedName',
     'siNumber', 'fieldNumber', 'tagNumber', 'propagationType', 'rootstock', 'dormancy',
-    'floweringSeason', 'lastFlowered', 'acquiredDate', 'acquiredFrom', 'locality', 'notes',
+    'floweringSeason', 'lastFlowered', 'quantity', 'colourForm', 'forSale', 'forSaleQty', 'acquiredDate', 'acquiredFrom', 'locality', 'gps', 'notes',
     'sourceLegality', 'permitNumber', 'citesAppendix', 'sensitiveLocality',
     'lossDate', 'lossCause', 'lossNotes', 'favourite'
   ];
@@ -1992,8 +2021,8 @@
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  async function exportJSON() {
-    const payload = {
+  function backupPayload() {
+    return {
       format: 'succulent-cactus-collector',
       version: 4,
       appVersion: '1.0',
@@ -2005,13 +2034,61 @@
       treatments: state.treatments,
       products: state.products
     };
+  }
+
+  async function backupDone() {
+    await saveMeta('lastBackupAt', Date.now());
+    $('backupBanner').classList.add('hidden');
+    await renderLastBackup();
+  }
+
+  async function sendBackupWhatsApp() {
     const fileName = `succulent-cactus-collector-backup-${todayISO()}.json`;
-    const json = JSON.stringify(payload, null, 2);
+    const json = JSON.stringify(backupPayload());
+    const tw = (en, af) => (window.I18N && window.I18N.lang === 'af' ? af : en);
+    // Chrome only shares certain file types (not .json), so the shared copy is a .txt file.
+    // Restore reads the contents, so the file ending does not matter.
+    const shareName = fileName.replace(/\.json$/, '.txt');
+    let file = null;
+    try { file = new File([json], shareName, { type: 'text/plain' }); } catch (_) { file = null; }
+    if (file && navigator.canShare && navigator.share) {
+      let ok = false;
+      try { ok = navigator.canShare({ files: [file] }); } catch (_) { ok = false; }
+      if (ok) {
+        showNotice(tw('In the menu that opens, choose WhatsApp, then Message yourself, and send.', 'Kies in die lys wat oopmaak WhatsApp, dan Message yourself, en stuur.'));
+        try {
+          await navigator.share({ files: [file], title: 'Succulent & Cactus Collector backup' });
+          await backupDone();
+          showNotice(tw('Backup sent. On your other device, open WhatsApp › Message yourself and download the file. To restore it, tap Restore from a backup.', 'Rugsteun gestuur. Maak WhatsApp › Message yourself op jou ander toestel oop en laai die lêer af. Tik op Herstel uit \'n rugsteun om dit terug te sit.'));
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') {
+            showNotice(tw('Backup not sent. Tap Send backup to WhatsApp again when you are ready.', 'Rugsteun nie gestuur nie. Tik weer op Stuur rugsteun na WhatsApp wanneer jy gereed is.'));
+            return;
+          }
+          // The share menu refused: fall through and save the file instead.
+        }
+      }
+    }
+    // No share menu (most PCs): save the file, then open WhatsApp Web so it can be attached.
+    downloadFile(fileName, json, 'application/json');
+    await backupDone();
+    const phone = window.matchMedia?.('(pointer: coarse)').matches;
+    if (!phone) window.open('https://web.whatsapp.com/', '_blank', 'noopener');
+    showNotice(phone
+      ? tw(`Your backup (${fileName}) was saved to Downloads. Open WhatsApp › Message yourself, tap 📎 › Document and choose the file.`, `Jou rugsteun (${fileName}) is in Downloads gestoor. Maak WhatsApp › Message yourself oop, tik op 📎 › Document en kies die lêer.`)
+      : tw(`Your backup (${fileName}) is in Downloads. In WhatsApp, open Message yourself, click 📎 › Document and choose the file.`, `Jou rugsteun (${fileName}) is in Downloads. Maak in WhatsApp Message yourself oop, klik op 📎 › Document en kies die lêer.`));
+  }
+
+  async function exportJSON() {
+    const payload = backupPayload();
+    const fileName = `succulent-cactus-collector-backup-${todayISO()}.json`;
+    const json = JSON.stringify(payload);
     let done = false;
     const onPhone = window.matchMedia?.('(pointer: coarse)').matches;
     if (onPhone && typeof File === 'function' && navigator.canShare) {
       try {
-        const file = new File([json], fileName, { type: 'application/json' });
+        const file = new File([json], fileName.replace(/\.json$/, '.txt'), { type: 'text/plain' });
         if (navigator.canShare({ files: [file] })) {
           await navigator.share({ files: [file], title: 'Succulent & Cactus Collector backup', text: 'Backup of my succulent and cactus collection — save this file on your PC.' });
           done = true;
@@ -2495,12 +2572,66 @@
     });
     $('wsNameBtn').addEventListener('click', () => { window.scrollTo({ top: 0, behavior: 'smooth' }); openOwnerEditor(); });
     $('wsPlantBtn').addEventListener('click', () => openPlantDialog(null));
-    $('wsHomeBtn').addEventListener('click', () => $('homeHelp').classList.toggle('hidden'));
+    $('sensitiveLocality').addEventListener('change', () => $('gpsRow').classList.toggle('blurred', $('sensitiveLocality').checked));
+    $('gpsHere').addEventListener('click', () => {
+      const tr_ = (m) => (window.t ? window.t(m) : m);
+      if (!navigator.geolocation) { showToast(tr_('Could not get your location. Check that location is switched on and allowed for this app.')); return; }
+      $('gpsHere').disabled = true;
+      navigator.geolocation.getCurrentPosition((pos) => {
+        $('gps').value = `${pos.coords.latitude.toFixed(5)}, ${pos.coords.longitude.toFixed(5)}`;
+        $('gpsHere').disabled = false;
+        showToast(tr_('Location added.'));
+      }, () => {
+        $('gpsHere').disabled = false;
+        showToast(tr_('Could not get your location. Check that location is switched on and allowed for this app.'));
+      }, { enableHighAccuracy: true, timeout: 15000 });
+    });
+    $('wsHomeBtn').addEventListener('click', () => {
+      if (deferredInstall) { $('installBtn').click(); return; }
+      try { localStorage.removeItem(KEYDISMISS); } catch (_) { /* ignore */ }
+      renderInstallBar();
+      $('installBar').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      $('installBar').classList.remove('flash'); void $('installBar').offsetWidth; $('installBar').classList.add('flash');
+    });
+    document.addEventListener('click', async (e) => {
+      if (!e.target.closest) return;
+      if (e.target.closest('#showExample')) {
+        try {
+          if (typeof window.buildExamplePlant !== 'function') {
+            await new Promise((ok, fail) => { const sc = document.createElement('script'); sc.src = 'example-plant.js'; sc.onload = ok; sc.onerror = fail; document.head.appendChild(sc); });
+          }
+          await savePlant(normalizePlant(window.buildExamplePlant(isAf() ? 'af' : 'en')));
+          refreshAll();
+          showToast(tr('Here is an example plant. Tap it to see the full record.'));
+        } catch (_) { showToast(tr('The example could not be loaded.')); }
+      }
+      if (e.target.closest('#removeExample')) {
+        await removeSamplePlants();
+        showToast(tr('Example removed.'));
+      }
+    });
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => document.body.classList.toggle('welcome-in-view', en.isIntersecting && !$('welcomeCard').classList.contains('hidden')));
+      }, { threshold: 0.05 });
+      io.observe($('welcomeCard'));
+    }
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredInstall = e;
       renderWelcome();
     });
+    $('installNowBar').addEventListener('click', () => $('installBtn').click());
+    $('installDismiss').addEventListener('click', () => {
+      try { localStorage.setItem(KEYDISMISS, '1'); } catch (_) { /* ignore */ }
+      renderInstallBar();
+    });
+    $('installChip').addEventListener('click', () => {
+      try { localStorage.removeItem(KEYDISMISS); } catch (_) { /* ignore */ }
+      renderInstallBar();
+      $('installBar').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    window.addEventListener('appinstalled', () => { deferredInstall = null; renderWelcome(); });
     $('installBtn').addEventListener('click', async () => {
       if (!deferredInstall) return;
       deferredInstall.prompt();
@@ -2512,7 +2643,14 @@
       const file = e.target.files?.[0];
       if (!file) return;
       try {
-        await importPayload(await file.text(), file.name);
+        const text = await file.text();
+        let parsed = null;
+        try { parsed = JSON.parse(text); } catch (_) { parsed = null; }
+        if (!parsed || !(Array.isArray(parsed) || Array.isArray(parsed.plants))) {
+          showNotice(tr('That file is not a Succulent & Cactus Collector backup. Choose the file whose name starts with succulent-cactus-collector-backup (for example from WhatsApp Documents or Downloads).'));
+          return;
+        }
+        await importPayload(text, 'backup.json');
         showNotice(`Backup restored from ${file.name}. Plants were added or updated; nothing was deleted.`);
       } catch (err) {
         showNotice(`Could not restore that file: ${err.message}. Choose a succulent-cactus-collector-backup….json file (Stapeliad Collector backups also work).`);
@@ -2739,6 +2877,11 @@
         acquiredDate: $('acquiredDate').value,
         acquiredFrom: $('acquiredFrom').value,
         locality: $('locality').value,
+        gps: $('gps').value,
+        quantity: $('quantity').value,
+        colourForm: $('colourForm').value,
+        forSale: $('forSale').checked,
+        forSaleQty: $('forSaleQty').value,
         notes: $('notes').value,
         lossDate: status === 'deceased' ? $('lossDate').value : '',
         lossCause: status === 'deceased' ? $('lossCause').value : '',
@@ -3006,8 +3149,9 @@
 
     $('cleanupTaxonomy').addEventListener('click', runTaxonomyCleanup);
     $('exportData').addEventListener('click', exportJSON);
+    $('sendWhatsApp').addEventListener('click', sendBackupWhatsApp);
     $('exportCsv').addEventListener('click', () => {
-      downloadFile(`succulent-cactus-collector-plant-table-${todayISO()}.csv`, toCSV(state.plants, FULL_CSV_COLS), 'text/csv;charset=utf-8');
+      downloadFile(`succulent-cactus-collector-plant-table-${todayISO()}.csv`, toCSV(state.plants.map((p) => (p.sensitiveLocality ? { ...p, gps: '' } : p)), FULL_CSV_COLS), 'text/csv;charset=utf-8');
       showNotice('Plant table saved for Excel. It has no photos — use Back up now for a full backup.');
     });
     $('exportShare').addEventListener('click', exportShareList);
@@ -3039,6 +3183,632 @@
     });
   }
 
+
+  // ---------- import my plant list (Excel / CSV) ----------
+  const L = (en, af) => (window.I18N && window.I18N.lang === 'af' ? af : en);
+  const LIST_FIELDS = [
+    ['name', 'Plant name (genus + species)', 'Plantnaam (genus + spesie)'],
+    ['genus', 'Genus (if in its own column)', 'Genus (as dit ’n eie kolom het)'],
+    ['species', 'Species (if in its own column)', 'Spesie (as dit ’n eie kolom het)'],
+    ['quantity', 'Number of plants', 'Aantal plante'],
+    ['colourForm', 'Colour variation / form', 'Kleurvariasie / vorm'],
+    ['locality', 'Where it grows in the wild', 'Waar dit in die natuur groei'],
+    ['acquiredFrom', 'Where you got it', 'Waar jy dit gekry het'],
+    ['notes', 'Notes', 'Notas']
+  ];
+  const LIST_SYNONYMS = {
+    name: ['plant name', 'plantname', 'plantnaam', 'name', 'naam', 'scientific name', 'botanical name', 'species name', 'spesienaam', 'taxon', 'plant', 'plante'],
+    genus: ['genus', 'geslag', 'genera'],
+    species: ['species', 'spesie', 'specie', 'epithet', 'sp'],
+    quantity: ['quantity', 'qty', 'aantal', 'number', 'no of plants', 'number of plants', 'count', 'hoeveel', 'nr', 'no', 'pots', 'potte'],
+    colourForm: ['colour', 'color', 'kleur', 'colour form', 'form', 'vorm', 'variation', 'variasie', 'kleurvorm', 'flower colour', 'blomkleur'],
+    locality: ['locality', 'lokaliteit', 'location', 'origin', 'oorsprong', 'herkoms', 'provenance', 'province', 'provinsie', 'country', 'land', 'area', 'distribution', 'verspreiding'],
+    acquiredFrom: ['source', 'bron', 'from', 'bought from', 'supplier', 'nursery', 'kwekery', 'gekry by', 'where from'],
+    notes: ['notes', 'note', 'notas', 'nota', 'comments', 'comment', 'remarks', 'opmerkings', 'kommentaar']
+  };
+  const PLACE_AF = { 'Eastern Cape': 'Oos-Kaap', 'Free State': 'Vrystaat', 'North West': 'Noordwes', 'Northern Cape': 'Noord-Kaap', 'Western Cape': 'Wes-Kaap', Namibia: 'Namibië', Mozambique: 'Mosambiek', Zambia: 'Zambië', Tanzania: 'Tanzanië', Kenya: 'Kenia', Ethiopia: 'Ethiopië', Somalia: 'Somalië', Madagascar: 'Madagaskar', Yemen: 'Jemen', 'Saudi Arabia': 'Saoedi-Arabië' };
+  const listState = { headers: [], rows: [], map: {}, items: [], fileName: '', zip: null, sheets: [], sheetIdx: 0, withPhotos: true, thumbs: new Map() };
+  const colLetter = (i) => (i < 26 ? String.fromCharCode(65 + i) : String.fromCharCode(64 + Math.floor(i / 26)) + String.fromCharCode(65 + (i % 26)));
+  const looksLikePlant = (v, idx) => Boolean(v) && (idx.has(normText(tidyName(v))) || /^[A-Z][a-z]+ [a-z]/.test(String(v).trim()));
+  function guessNameCol(rows) {
+    const idx = knownNameIndex();
+    const width = Math.max(0, ...rows.map((r) => r.length));
+    let best = 0; let bestScore = -1;
+    for (let c = 0; c < width; c++) {
+      const score = rows.slice(0, 80).filter((r) => looksLikePlant(r[c], idx)).length;
+      if (score > bestScore) { best = c; bestScore = score; }
+    }
+    return best;
+  }
+
+  // Reads an .xlsx (zip) piece by piece from the file, so big files with many photos never load whole into memory.
+  async function openZip(blob) {
+    const tailLen = Math.min(blob.size, 66000);
+    const tail = new DataView(await blob.slice(blob.size - tailLen).arrayBuffer());
+    let eocd = -1;
+    for (let i = tailLen - 22; i >= 0; i--) if (tail.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+    if (eocd < 0) throw new Error('zip');
+    const count = tail.getUint16(eocd + 10, true);
+    const cdSize = tail.getUint32(eocd + 12, true);
+    const cdOff = tail.getUint32(eocd + 16, true);
+    const cdBuf = await blob.slice(cdOff, cdOff + cdSize).arrayBuffer();
+    const cd = new DataView(cdBuf);
+    const u8 = new Uint8Array(cdBuf);
+    const entries = {};
+    let p = 0;
+    for (let n = 0; n < count && p + 46 <= cd.byteLength; n++) {
+      if (cd.getUint32(p, true) !== 0x02014b50) break;
+      const nlen = cd.getUint16(p + 28, true);
+      const elen = cd.getUint16(p + 30, true);
+      const clen = cd.getUint16(p + 32, true);
+      const name = new TextDecoder().decode(u8.subarray(p + 46, p + 46 + nlen));
+      entries[name] = { method: cd.getUint16(p + 10, true), csize: cd.getUint32(p + 20, true), loc: cd.getUint32(p + 42, true) };
+      p += 46 + nlen + elen + clen;
+    }
+    return { blob, entries };
+  }
+  async function zipBlob(zip, name, type = '') {
+    const e = zip.entries[name];
+    if (!e) return null;
+    const head = new DataView(await zip.blob.slice(e.loc, e.loc + 30).arrayBuffer());
+    const start = e.loc + 30 + head.getUint16(26, true) + head.getUint16(28, true);
+    const raw = zip.blob.slice(start, start + e.csize);
+    if (e.method === 0) return new Blob([raw], { type });
+    if (typeof DecompressionStream === 'undefined') throw new Error('nodeflate');
+    const out = await new Response(raw.stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer();
+    return new Blob([out], { type });
+  }
+  async function zipText(zip, name) { const b = await zipBlob(zip, name); return b ? b.text() : ''; }
+  const xmlDoc = (t) => new DOMParser().parseFromString(t, 'application/xml');
+  const byTag = (node, tag) => Array.from(node.getElementsByTagNameNS('*', tag));
+  const REL_NS = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+  function resolvePart(dir, target) {
+    if (target.startsWith('/')) return target.slice(1);
+    const out = [];
+    (dir + target).split('/').forEach((s) => { if (s === '..') out.pop(); else if (s && s !== '.') out.push(s); });
+    return out.join('/');
+  }
+  async function relsOf(zip, partPath) {
+    const dir = partPath.slice(0, partPath.lastIndexOf('/') + 1);
+    const t = await zipText(zip, dir + '_rels/' + partPath.slice(dir.length) + '.rels');
+    const map = {};
+    if (t) byTag(xmlDoc(t), 'Relationship').forEach((r) => { map[r.getAttribute('Id')] = resolvePart(dir, r.getAttribute('Target')); });
+    return map;
+  }
+  async function xlsxSheets(zip) {
+    const wb = xmlDoc(await zipText(zip, 'xl/workbook.xml'));
+    const rels = await relsOf(zip, 'xl/workbook.xml');
+    return byTag(wb, 'sheet').map((s, i) => {
+      const rid = s.getAttributeNS(REL_NS, 'id') || s.getAttribute('r:id');
+      return { name: s.getAttribute('name') || `Sheet ${i + 1}`, path: rels[rid] || `xl/worksheets/sheet${i + 1}.xml` };
+    });
+  }
+  async function readXlsxSheet(zip, sheetPath) {
+    const shared = [];
+    const sst = await zipText(zip, 'xl/sharedStrings.xml');
+    if (sst) byTag(xmlDoc(sst), 'si').forEach((si) => shared.push(byTag(si, 't').map((t) => t.textContent).join('')));
+    // Pictures placed inside cells (newer Excel): cell vm → metadata → rich value → picture.
+    let cellImage = () => null;
+    try {
+      const meta = await zipText(zip, 'xl/metadata.xml');
+      if (meta && zip.entries['xl/richData/rdrichvalue.xml']) {
+        const md = xmlDoc(meta);
+        const fm = byTag(md, 'futureMetadata').find((f) => f.getAttribute('name') === 'XLRICHVALUE');
+        const fut = fm ? byTag(fm, 'rvb').map((b) => Number(b.getAttribute('i'))) : [];
+        const vmb = byTag(md, 'valueMetadata')[0];
+        const vms = vmb ? Array.from(vmb.children).map((bk) => Number(byTag(bk, 'rc')[0]?.getAttribute('v'))) : [];
+        const structs = byTag(xmlDoc(await zipText(zip, 'xl/richData/rdrichvaluestructure.xml')), 's').map((s) => byTag(s, 'k').map((k) => k.getAttribute('n')));
+        const rvs = byTag(xmlDoc(await zipText(zip, 'xl/richData/rdrichvalue.xml')), 'rv').map((rv) => ({ s: Number(rv.getAttribute('s')), v: byTag(rv, 'v').map((v) => v.textContent) }));
+        const relIds = byTag(xmlDoc(await zipText(zip, 'xl/richData/richValueRel.xml')), 'rel').map((r) => r.getAttributeNS(REL_NS, 'id') || r.getAttribute('r:id'));
+        const rrels = await relsOf(zip, 'xl/richData/richValueRel.xml');
+        cellImage = (vm) => {
+          const rv = rvs[fut[vms[vm - 1]]];
+          if (!rv) return null;
+          const keyPos = (structs[rv.s] || []).indexOf('_rvRel:LocalImageIdentifier');
+          return rrels[relIds[Number(rv.v[keyPos >= 0 ? keyPos : 0])]] || null;
+        };
+      }
+    } catch (_) { /* no pictures in cells */ }
+    const sheet = xmlDoc(await zipText(zip, sheetPath));
+    const colIdx = (ref) => { let n = 0; for (const ch of ref.replace(/[0-9]/g, '')) n = n * 26 + (ch.charCodeAt(0) - 64); return n - 1; };
+    const newRow = (rn) => { const row = []; row.rowNum = rn; row.images = []; return row; };
+    const byRow = new Map();
+    byTag(sheet, 'row').forEach((r) => {
+      const rn = Number(r.getAttribute('r'));
+      const row = newRow(rn);
+      byTag(r, 'c').forEach((c, i) => {
+        const ref = c.getAttribute('r');
+        const ci = ref ? colIdx(ref) : i;
+        const type = c.getAttribute('t');
+        const vm = c.getAttribute('vm');
+        if (vm) { const img = cellImage(Number(vm)); if (img) row.images.push(img); }
+        const v = byTag(c, 'v')[0];
+        let val = '';
+        if (type === 's') val = shared[Number(v?.textContent)] ?? '';
+        else if (type === 'inlineStr') val = byTag(c, 't').map((t) => t.textContent).join('');
+        else if (type !== 'e') val = v ? v.textContent : '';
+        row[ci] = String(val).trim();
+      });
+      byRow.set(rn, row);
+    });
+    // Pictures floating over cells: each belongs to the row its top-left corner is on.
+    const srels = await relsOf(zip, sheetPath);
+    for (const target of Object.values(srels)) {
+      if (!/drawings\/[^/]+\.xml$/.test(target)) continue;
+      const dr = xmlDoc(await zipText(zip, target));
+      const drels = await relsOf(zip, target);
+      [...byTag(dr, 'twoCellAnchor'), ...byTag(dr, 'oneCellAnchor')].forEach((anc) => {
+        const from = byTag(anc, 'from')[0];
+        const rn = from ? Number(byTag(from, 'row')[0]?.textContent) + 1 : 0;
+        byTag(anc, 'blip').forEach((b) => {
+          const img = drels[b.getAttributeNS(REL_NS, 'embed') || b.getAttribute('r:embed')];
+          if (!img || !rn) return;
+          if (!byRow.has(rn)) byRow.set(rn, newRow(rn));
+          byRow.get(rn).images.push(img);
+        });
+      });
+    }
+    const rows = [...byRow.values()].sort((a, b) => a.rowNum - b.rowNum);
+    rows.forEach((row) => { for (let i = 0; i < row.length; i++) if (row[i] === undefined) row[i] = ''; });
+    return rows.filter((row) => row.some((x) => x) || row.images.length);
+  }
+  function readDelimited(text) {
+    const clean = text.replace(/^﻿/, '');
+    const firstLine = clean.split(/\r?\n/)[0] || '';
+    const count = (ch) => firstLine.split(ch).length - 1;
+    const delim = [';', '\t', ','].sort((a, b) => count(b) - count(a))[0];
+    const rows = [];
+    let row = [];
+    let cell = '';
+    let q = false;
+    for (let i = 0; i < clean.length; i++) {
+      const ch = clean[i];
+      if (q) {
+        if (ch === '"' && clean[i + 1] === '"') { cell += '"'; i++; } else if (ch === '"') q = false; else cell += ch;
+      } else if (ch === '"') q = true;
+      else if (ch === delim) { row.push(cell.trim()); cell = ''; }
+      else if (ch === '\r' || ch === '\n') {
+        if (ch === '\r' && clean[i + 1] === '\n') i++;
+        row.push(cell.trim()); if (row.some((x) => x)) rows.push(row); row = []; cell = '';
+      } else cell += ch;
+    }
+    row.push(cell.trim()); if (row.some((x) => x)) rows.push(row);
+    return rows;
+  }
+  function headerKey(h) { return String(h || '').toLowerCase().replace(/[^a-zà-ÿ ]+/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function guessMap(headers) {
+    const map = {};
+    const used = new Set();
+    Object.keys(LIST_SYNONYMS).forEach((field) => {
+      const syn = LIST_SYNONYMS[field];
+      let idx = headers.findIndex((h, i) => !used.has(i) && syn.includes(headerKey(h)));
+      if (idx < 0) idx = headers.findIndex((h, i) => !used.has(i) && syn.some((s) => s.length > 3 && headerKey(h).includes(s)));
+      if (idx >= 0) { map[field] = idx; used.add(idx); }
+    });
+    if (map.name === undefined && map.genus === undefined && map.species !== undefined) { map.name = map.species; delete map.species; }
+    return map;
+  }
+  function tidyName(s) {
+    const words = String(s || '').replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
+    if (!words.length) return '';
+    return words.map((w, i) => (i === 0 ? w.charAt(0).toUpperCase() + w.slice(1).toLowerCase() : (i === 1 && /^[A-Za-z-]+$/.test(w) ? w.toLowerCase() : w))).join(' ');
+  }
+  function canonPlace(v) {
+    const k = normText(v);
+    if (!k) return '';
+    for (const o of Array.from($('locality').options)) {
+      if (o.value && !o.disabled && (normText(o.value) === k || normText(o.textContent) === k)) return o.value;
+    }
+    const hit = Object.entries(PLACE_AF).find(([, af]) => normText(af) === k);
+    return hit ? hit[0] : String(v).trim();
+  }
+  function buildListItems() {
+    const { rows, map } = listState;
+    const cell = (r, f) => (map[f] === undefined || map[f] === '' ? '' : String(r[map[f]] ?? '').trim());
+    const idx = knownNameIndex();
+    listState.items = rows.map((r) => {
+      let name = cell(r, 'name');
+      const g = cell(r, 'genus');
+      const sp = cell(r, 'species');
+      if (!name && (g || sp)) name = sp && g && normText(sp).startsWith(normText(g)) ? sp : [g, sp].filter(Boolean).join(' ');
+      else if (name && g && !normText(name).startsWith(normText(g)) && name.split(/\s+/).length === 1) name = `${g} ${name}`;
+      name = tidyName(name);
+      if (!name) return null;
+      const item = {
+        name, use: name, check: true, dupMode: 'skip',
+        quantity: Math.min(999, Math.max(1, parseInt(cell(r, 'quantity'), 10) || 1)),
+        colourForm: cell(r, 'colourForm'), locality: canonPlace(cell(r, 'locality')),
+        acquiredFrom: cell(r, 'acquiredFrom'), notes: cell(r, 'notes'),
+        photos: (r.images || []).slice(0, 4)
+      };
+      const hit = idx.get(normText(name));
+      if (hit) { item.kind = 'ok'; item.use = hit.name; } else {
+        const s = closestNames(name, 1)[0];
+        item.kind = s ? 'fix' : 'new';
+        item.suggest = s || '';
+      }
+      item.dup = state.plants.find((p) => p.status !== 'deceased' && !String(p.id).startsWith('demo-') && normText(p.scientificName) === normText(item.use) && normText(p.colourForm || '') === normText(item.colourForm || '')) || null;
+      if (item.dup) item.check = false;
+      return item;
+    }).filter(Boolean);
+  }
+  function renderListDialog() {
+    const { headers, map, items } = listState;
+    $('listColGrid').innerHTML = LIST_FIELDS.map(([f, en, af]) => `<label>${esc(L(en, af))}<select data-listcol="${f}"><option value="">${esc(L('— not in my list —', '— nie in my lys nie —'))}</option>${headers.map((h, i) => `<option value="${i}"${map[f] === i ? ' selected' : ''}>${esc(h || L(`Column ${i + 1}`, `Kolom ${i + 1}`))}</option>`).join('')}</select></label>`).join('');
+    const nOk = items.filter((i) => i.kind === 'ok').length;
+    const nFix = items.filter((i) => i.kind === 'fix').length;
+    const nNew = items.filter((i) => i.kind === 'new').length;
+    const nDup = items.filter((i) => i.dup).length;
+    const nPhotos = items.reduce((s, i) => s + (i.photos.length ? 1 : 0), 0);
+    $('listSheetWrap').classList.toggle('hidden', listState.sheets.length < 2);
+    $('listSheet').innerHTML = listState.sheets.map((s, i) => `<option value="${i}"${i === listState.sheetIdx ? ' selected' : ''}>${esc(s.name)}</option>`).join('');
+    const nOpenFix = items.filter((i) => i.kind === 'fix' && i.use === i.name).length;
+    $('listFixAll').classList.toggle('hidden', !nOpenFix);
+    $('listFixAll').textContent = L(`Use all suggested spellings (${nOpenFix})`, `Gebruik al die voorgestelde spellings (${nOpenFix})`);
+    $('listPhotosWrap').classList.toggle('hidden', !nPhotos);
+    $('listPhotos').checked = listState.withPhotos;
+    $('listPhotosText').textContent = L(`Also add the photos (${nPhotos} plants have one)`, `Voeg ook die foto’s by (${nPhotos} plante het een)`);
+    $('listSummary').innerHTML = L(
+      `<strong>${items.length} plants</strong> found in <em>${esc(listState.fileName)}</em>: ${nOk} match the plant list, ${nFix} may be misspelt, ${nNew} new names${nDup ? `, ${nDup} already in your app` : ''}.`,
+      `<strong>${items.length} plante</strong> gevind in <em>${esc(listState.fileName)}</em>: ${nOk} pas by die plantlys, ${nFix} is dalk verkeerd gespel, ${nNew} nuwe name${nDup ? `, ${nDup} reeds in jou toep` : ''}.`);
+    $('listRows').innerHTML = items.map((it, i) => {
+      const meta = [it.quantity > 1 ? `🪴 ×${it.quantity}` : '', it.colourForm ? `🎨 ${esc(it.colourForm)}` : '', it.locality ? esc(window.t ? window.t(it.locality) : it.locality) : ''].filter(Boolean).join(' · ');
+      let badge = '';
+      if (it.kind === 'ok') badge = `<span class="lbadge ok">✓ ${esc(L('In the plant list', 'In die plantlys'))}</span>`;
+      else if (it.kind === 'fix') badge = it.use === it.name
+        ? `<span class="lbadge fix">? ${esc(L('Did you mean', 'Bedoel jy'))} <button type="button" class="linkbtn" data-listfix="${i}"><em>${esc(it.suggest)}</em></button></span>`
+        : `<span class="lbadge ok">✓ ${esc(L('Corrected from', 'Reggemaak van'))} “${esc(it.name)}” <button type="button" class="linkbtn" data-listunfix="${i}">${esc(L('undo', 'ontdoen'))}</button></span>`;
+      else badge = `<span class="lbadge new">${esc(L('New name – kept as typed', 'Nuwe naam – gehou soos getik'))}</span>`;
+      const dup = it.dup ? `<label class="ldup">${esc(L('Already in your app:', 'Reeds in jou toep:'))} <select data-listdup="${i}">
+          <option value="skip"${it.dupMode === 'skip' ? ' selected' : ''}>${esc(L('Skip it', 'Slaan oor'))}</option>
+          <option value="add"${it.dupMode === 'add' ? ' selected' : ''}>${esc(L(`Add ${it.quantity} to its number`, `Tel ${it.quantity} by sy aantal`))}</option>
+          <option value="separate"${it.dupMode === 'separate' ? ' selected' : ''}>${esc(L('Add as a separate plant', 'Voeg by as ’n aparte plant'))}</option></select></label>` : '';
+      return `<div class="lrow ${it.dup ? 'is-dup' : ''} ${it.check || (it.dup && it.dupMode !== 'skip') ? '' : 'is-off'}">
+        <label class="lpick">${it.dup ? '' : `<input type="checkbox" data-listcheck="${i}"${it.check ? ' checked' : ''}>`}${it.photos.length && listState.withPhotos ? `<img class="lthumb" data-thumb="${i}" alt="">` : ''}<span class="lname"><em>${esc(it.use)}</em></span></label>
+        <div class="linfo">${badge}${meta ? `<span class="lmeta">${meta}</span>` : ''}${dup}</div></div>`;
+    }).join('') || `<p class="empty">${esc(L('No plant names were found. Check which column has the plant names.', 'Geen plantname is gevind nie. Kyk watter kolom die plantname het.'))}</p>`;
+    updateListCount();
+    loadThumbs();
+  }
+  const mimeOf = (p) => ({ jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', gif: 'image/gif', webp: 'image/webp', bmp: 'image/bmp', tif: 'image/tiff', tiff: 'image/tiff' }[String(p).split('.').pop().toLowerCase()] || '');
+  function loadThumbs() {
+    if (!listState.zip) return;
+    const imgs = Array.from(document.querySelectorAll('#listRows img[data-thumb]'));
+    const show = async (img) => {
+      const it = listState.items[Number(img.dataset.thumb)];
+      const path = it && it.photos[0];
+      if (!path) return;
+      try {
+        if (!listState.thumbs.has(path)) listState.thumbs.set(path, URL.createObjectURL(await zipBlob(listState.zip, path, mimeOf(path))));
+        img.onerror = () => img.classList.add('broken');
+        img.src = listState.thumbs.get(path);
+      } catch (_) { img.classList.add('broken'); }
+    };
+    if (!('IntersectionObserver' in window)) { imgs.forEach(show); return; }
+    if (listState.io) listState.io.disconnect();
+    listState.io = new IntersectionObserver((ents) => ents.forEach((en) => { if (en.isIntersecting) { listState.io.unobserve(en.target); show(en.target); } }), { root: $('listDialog').querySelector('.list-body'), rootMargin: '300px' });
+    imgs.forEach((im) => listState.io.observe(im));
+  }
+  function clearThumbs() {
+    listState.thumbs.forEach((u) => URL.revokeObjectURL(u));
+    listState.thumbs.clear();
+    if (listState.io) listState.io.disconnect();
+  }
+  function setListRows(rows) {
+    const width = Math.max(1, ...rows.map((r) => r.length));
+    rows.forEach((r) => { while (r.length < width) r.push(''); });
+    const idx = knownNameIndex();
+    const first = rows[0] || [];
+    const looksLikeHeader = first.some((h) => Object.values(LIST_SYNONYMS).flat().includes(headerKey(h)))
+      || (!first.some((v) => looksLikePlant(v, idx)) && first.some((v) => v));
+    listState.headers = looksLikeHeader ? first.map(String) : first.map((_, i) => L(`Column ${colLetter(i)}`, `Kolom ${colLetter(i)}`));
+    listState.rows = looksLikeHeader ? rows.slice(1) : rows;
+    listState.map = looksLikeHeader ? guessMap(listState.headers) : {};
+    if (listState.map.name === undefined && listState.map.genus === undefined) listState.map.name = guessNameCol(listState.rows);
+    buildListItems();
+  }
+  function updateListCount() {
+    const n = listState.items.filter((it) => (it.dup ? it.dupMode !== 'skip' : it.check)).length;
+    $('doList').textContent = L(`Add ${n} plant${n === 1 ? '' : 's'}`, `Voeg ${n} ${n === 1 ? 'plant' : 'plante'} by`);
+    $('doList').disabled = n === 0;
+  }
+  async function openListFile(file) {
+    if (!file) return;
+    clearThumbs();
+    try {
+      const head = new Uint8Array(await file.slice(0, 4).arrayBuffer());
+      let rows;
+      if (head[0] === 0x50 && head[1] === 0x4b) {
+        listState.zip = await openZip(file);
+        listState.sheets = await xlsxSheets(listState.zip);
+        listState.sheetIdx = 0;
+        rows = await readXlsxSheet(listState.zip, listState.sheets[0].path);
+      } else {
+        listState.zip = null; listState.sheets = [];
+        const buf = await file.arrayBuffer();
+        let text;
+        try { text = new TextDecoder('utf-8', { fatal: true }).decode(buf); } catch (_) { text = new TextDecoder('windows-1252').decode(buf); }
+        rows = readDelimited(text);
+      }
+      if (!rows.length) throw new Error('empty');
+      listState.fileName = file.name;
+      listState.withPhotos = true;
+      setListRows(rows);
+      renderListDialog();
+      if (!$('listDialog').open) $('listDialog').showModal();
+    } catch (err) {
+      const msg = String(err && err.message) === 'nodeflate'
+        ? L('This browser cannot open Excel files. In Excel, choose File › Save As › CSV, then import the CSV file.', 'Hierdie blaaier kan nie Excel-lêers oopmaak nie. Kies in Excel File › Save As › CSV en voer dan die CSV-lêer in.')
+        : L('That file could not be read. Use an Excel (.xlsx) or CSV file with the plant names in one column.', 'Daardie lêer kon nie gelees word nie. Gebruik ’n Excel- (.xlsx) of CSV-lêer met die plantname in een kolom.');
+      showToast(msg);
+    }
+  }
+  async function listPhotosFor(it) {
+    if (!listState.withPhotos || !listState.zip || !it.photos.length) return { photos: [], failed: 0 };
+    const out = [];
+    let failed = 0;
+    for (const path of it.photos) {
+      try {
+        const blob = await zipBlob(listState.zip, path, mimeOf(path));
+        const dataUrl = await resizeImage(blob, false, CFG.importPhotoDimension || 900);
+        out.push({ id: uuid(), label: '', dataUrl, eventId: '', macro: false, takenAt: todayISO() });
+      } catch (_) { failed++; }
+    }
+    return { photos: out, failed };
+  }
+  async function doListImport() {
+    const status = $('listStatus').value;
+    const work = listState.items.filter((it) => (it.dup ? it.dupMode !== 'skip' : it.check));
+    if (!work.length) return;
+    const btn = $('doList');
+    btn.disabled = true;
+    $('cancelList').disabled = true;
+    let added = 0; let topped = 0; let photoCount = 0; let photoFailed = 0; let done = 0;
+    let batch = [];
+    const flush = async () => {
+      if (!batch.length) return;
+      await dbPutMany('plants', batch);
+      const byId = new Map(state.plants.map((p) => [p.id, p]));
+      batch.forEach((p) => byId.set(p.id, p));
+      state.plants = [...byId.values()];
+      batch = [];
+    };
+    try {
+      for (const it of work) {
+        btn.textContent = L(`Adding… ${done + 1} of ${work.length}`, `Besig… ${done + 1} van ${work.length}`);
+        const { photos, failed } = await listPhotosFor(it);
+        photoCount += photos.length; photoFailed += failed;
+        if (it.dup && it.dupMode === 'add') {
+          const cur = state.plants.find((p) => p.id === it.dup.id) || it.dup;
+          batch.push(normalizePlant({ ...cur, quantity: (cur.quantity || 1) + it.quantity, photos: cur.photos && cur.photos.length ? cur.photos : photos }));
+          topped++;
+        } else {
+          batch.push(normalizePlant({
+            id: uuid(), scientificName: it.use, genus: deriveGenus(it.use), status,
+            quantity: it.quantity, colourForm: it.colourForm, locality: it.locality,
+            acquiredFrom: it.acquiredFrom, notes: it.notes, photos
+          }));
+          added++;
+        }
+        done++;
+        if (batch.length >= 20) await flush();
+      }
+      await flush();
+    } finally {
+      btn.disabled = false;
+      $('cancelList').disabled = false;
+    }
+    clearThumbs();
+    $('listDialog').close();
+    refreshAll();
+    let msg = L(`Added ${added} plant${added === 1 ? '' : 's'} from your list${topped ? `, ${topped} counted in with plants you already had` : ''}.`,
+      `${added} ${added === 1 ? 'plant' : 'plante'} uit jou lys bygevoeg${topped ? `, ${topped} by plante getel wat jy reeds gehad het` : ''}.`);
+    if (photoCount) msg += L(` ${photoCount} photos added.`, ` ${photoCount} foto’s bygevoeg.`);
+    if (photoFailed) msg += L(` ${photoFailed} photo${photoFailed === 1 ? '' : 's'} could not be read (for example TIFF pictures).`, ` ${photoFailed} foto${photoFailed === 1 ? '' : '’s'} kon nie gelees word nie (byvoorbeeld TIFF-prente).`);
+    showToast(msg);
+  }
+  document.addEventListener('change', (e) => {
+    const t = e.target;
+    if (t.id === 'listFile') { openListFile(t.files && t.files[0]); t.value = ''; return; }
+    if (t.id === 'listSheet') {
+      listState.sheetIdx = Number(t.value);
+      clearThumbs();
+      readXlsxSheet(listState.zip, listState.sheets[listState.sheetIdx].path).then((rows) => { setListRows(rows); renderListDialog(); });
+      return;
+    }
+    if (t.id === 'listPhotos') { listState.withPhotos = t.checked; renderListDialog(); return; }
+    if (t.dataset && t.dataset.listcol) {
+      listState.map[t.dataset.listcol] = t.value === '' ? undefined : Number(t.value);
+      buildListItems(); renderListDialog(); return;
+    }
+    if (t.dataset && t.dataset.listcheck !== undefined) {
+      listState.items[Number(t.dataset.listcheck)].check = t.checked;
+      t.closest('.lrow').classList.toggle('is-off', !t.checked); updateListCount(); return;
+    }
+    if (t.dataset && t.dataset.listdup !== undefined) {
+      listState.items[Number(t.dataset.listdup)].dupMode = t.value;
+      t.closest('.lrow').classList.toggle('is-off', t.value === 'skip'); updateListCount();
+    }
+  });
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest && e.target.closest('[data-listfix],[data-listunfix],#listFixAll,#listAll,#listNone,#doList,#cancelList,#closeList,#emptyImportList');
+    if (!t) return;
+    if (t.dataset.listunfix !== undefined) { const it = listState.items[Number(t.dataset.listunfix)]; it.use = it.name; renderListDialog(); return; }
+    if (t.id === 'listFixAll') { listState.items.forEach((it) => { if (it.kind === 'fix' && it.suggest) it.use = it.suggest; }); renderListDialog(); return; }
+    if (t.dataset.listfix !== undefined) { const it = listState.items[Number(t.dataset.listfix)]; it.use = it.suggest; renderListDialog(); return; }
+    if (t.id === 'listAll' || t.id === 'listNone') { listState.items.forEach((it) => { if (!it.dup) it.check = t.id === 'listAll'; }); renderListDialog(); return; }
+    if (t.id === 'doList') { doListImport(); return; }
+    if (t.id === 'cancelList' || t.id === 'closeList') { clearThumbs(); $('listDialog').close(); return; }
+    if (t.id === 'emptyImportList') $('listFile').click();
+  });
+
+  // ---------- plants for sale ----------
+  const saleLabel = (p) => L(`For sale ×${p.forSaleQty}`, `Te koop ×${p.forSaleQty}`);
+  const saleState = { id: null, yes: false };
+  function openSaleDialog(id) {
+    const p = state.plants.find((x) => x.id === id);
+    if (!p) return;
+    saleState.id = id;
+    saleState.yes = p.forSale;
+    $('saleName').textContent = p.scientificName + (p.colourForm ? ` — ${p.colourForm}` : '');
+    $('saleQtyInput').value = p.forSaleQty || 1;
+    $('saleHave').textContent = L(`You have ${p.quantity || 1} of this plant.`, `Jy het ${p.quantity || 1} van hierdie plant.`);
+    renderSaleChoice();
+    $('saleDialog').showModal();
+  }
+  function renderSaleChoice() {
+    $('saleYes').setAttribute('aria-pressed', String(saleState.yes));
+    $('saleNo').setAttribute('aria-pressed', String(!saleState.yes));
+    $('saleQtyRow').classList.toggle('hidden', !saleState.yes);
+  }
+  async function saveSaleDialog() {
+    const p = state.plants.find((x) => x.id === saleState.id);
+    if (!p) return;
+    const qty = Math.min(999, Math.max(1, parseInt($('saleQtyInput').value, 10) || 1));
+    const updated = normalizePlant({ ...p, forSale: saleState.yes, forSaleQty: qty });
+    await savePlant(updated);
+    state.plants = state.plants.map((x) => (x.id === updated.id ? updated : x));
+    $('saleDialog').close();
+    refreshAll();
+    showToast(saleState.yes
+      ? L(`${p.scientificName}: ${qty} for sale.`, `${p.scientificName}: ${qty} te koop.`)
+      : L(`${p.scientificName} is no longer for sale.`, `${p.scientificName} is nie meer te koop nie.`));
+  }
+  function renderSaleCount() {
+    const list = state.plants.filter((p) => p.forSale && p.status !== 'deceased');
+    const n = list.reduce((s, p) => s + (p.forSaleQty || 1), 0);
+    $('saleCount').textContent = list.length
+      ? L(`${list.length} plant${list.length === 1 ? '' : 's'} marked for sale (${n} in total).`, `${list.length} ${list.length === 1 ? 'plant' : 'plante'} gemerk as te koop (${n} altesaam).`)
+      : L('No plants marked for sale yet. Tap 🛒 For sale? on a plant card.', 'Nog geen plante as te koop gemerk nie. Tik op 🛒 Te koop? op ’n plantkaart.');
+    $('exportSale').disabled = !list.length;
+    $('sendSaleWa').disabled = !list.length;
+  }
+  function exportSaleList() {
+    const list = state.plants.filter((p) => p.forSale && p.status !== 'deceased');
+    if (!list.length) { showNotice(L('No plants are marked for sale yet.', 'Nog geen plante is as te koop gemerk nie.')); return; }
+    const af = isAf();
+    const byGenus = new Map();
+    list.forEach((p) => {
+      const g = p.genus || deriveGenus(p.scientificName);
+      if (!byGenus.has(g)) byGenus.set(g, []);
+      byGenus.get(g).push(p);
+    });
+    const groups = [...byGenus.entries()].sort((x, y) => x[0].localeCompare(y[0]));
+    const total = list.reduce((s, p) => s + (p.forSaleQty || 1), 0);
+    const body = [
+      wPara([{ text: af ? 'Plante te koop' : 'Plants for sale', bold: true, size: 40, color: '183D32' }], { spaceAfter: 60 }),
+      wPara([{ text: `${state.ownerName ? (af ? `Van ${state.ownerName} · ` : `From ${state.ownerName} · `) : ''}${af ? `${list.length} ${list.length === 1 ? 'soort' : 'soorte'}, ${total} ${total === 1 ? 'plant' : 'plante'} altesaam` : `${list.length} kind${list.length === 1 ? '' : 's'}, ${total} plant${total === 1 ? '' : 's'} in total`} · ${fmtDate(todayISO())}`, size: 20, color: '68766F' }], { spaceAfter: trialLocked() ? 60 : 240 })
+    ];
+    if (trialLocked()) body.push(wPara([{ text: af ? 'DEMO-KOPIE — gemaak met die demo-weergawe van Vetplant- & Kaktusversamelaar' : 'DEMO COPY — made with the demo version of Succulent & Cactus Collector', bold: true, size: 18, color: '9A7A2A' }], { spaceAfter: 240 }));
+    groups.forEach(([genus, plants]) => {
+      body.push(wPara([{ text: genus, bold: true, italic: true, size: 26, color: '183D32' }], { spaceBefore: 200, spaceAfter: 60, keepNext: true }));
+      plants.sort((x, y) => x.scientificName.localeCompare(y.scientificName) || String(x.colourForm || '').localeCompare(String(y.colourForm || '')))
+        .forEach((p) => {
+          const runs = nameRuns(p.scientificName);
+          if (p.colourForm) runs.push({ text: ` — ${p.colourForm}`, size: 22 });
+          runs.push({ text: `   ${p.forSaleQty || 1} ${af ? 'beskikbaar' : 'available'}`, bold: true, size: 22, color: '183D32' });
+          body.push(wPara(runs, { spaceAfter: 20, indent: 360 }));
+        });
+    });
+    body.push(wPara([{ text: af ? 'Pryse, afhaal en pos: kontak die verkoper.' : 'Prices, collection and postage: please contact the seller.', italic: true, size: 20, color: '68766F' }], { spaceBefore: 360 }));
+    if (state.licence) body.push(wPara([{ text: `${af ? 'Vetplant- & Kaktusversamelaar · Gelisensieer aan' : 'Succulent & Cactus Collector · Licensed to'} ${state.licence.name}`, italic: true, size: 18, color: '68766F' }], { spaceBefore: 120 }));
+    const doc = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body.join('')}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+    const types = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`;
+    const rels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`;
+    const blob = zipStore([{ name: '[Content_Types].xml', data: types }, { name: '_rels/.rels', data: rels }, { name: 'word/document.xml', data: doc }], 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `${af ? 'plante-te-koop' : 'plants-for-sale'}-${todayISO()}.docx`;
+    document.body.appendChild(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showNotice(L(`Plants for sale exported as a Word document: ${list.length} kinds, ${total} plants.`, `Plante te koop as ’n Word-dokument uitgevoer: ${list.length} soorte, ${total} plante.`));
+  }
+  // The sale list as a WhatsApp message (WhatsApp formatting: *bold*, _italic_).
+  function saleListText() {
+    const list = state.plants.filter((p) => p.forSale && p.status !== 'deceased');
+    const af = isAf();
+    const byGenus = new Map();
+    list.forEach((p) => {
+      const g = p.genus || deriveGenus(p.scientificName);
+      if (!byGenus.has(g)) byGenus.set(g, []);
+      byGenus.get(g).push(p);
+    });
+    const total = list.reduce((s, p) => s + (p.forSaleQty || 1), 0);
+    const lines = [];
+    const who = (state.ownerName || '').trim();
+    const possessive = who ? (af ? `${who} se` : (/s$/i.test(who) ? `${who}’` : `${who}’s`)) : '';
+    lines.push(who
+      ? `🌵 *${af ? `Vetplante & kaktusse – ${possessive} plante te koop` : `Succulents & cacti – ${possessive} plants for sale`}*`
+      : `🌵 *${af ? 'Vetplante & kaktusse te koop' : 'Succulents & cacti for sale'}*`);
+    lines.push(`${fmtDate(todayISO())} · ${af ? `${total} ${total === 1 ? 'plant' : 'plante'}` : `${total} plant${total === 1 ? '' : 's'}`}`);
+    [...byGenus.entries()].sort((x, y) => x[0].localeCompare(y[0])).forEach(([genus, plants]) => {
+      lines.push('');
+      lines.push(`*${genus}*`);
+      plants.sort((x, y) => x.scientificName.localeCompare(y.scientificName) || String(x.colourForm || '').localeCompare(String(y.colourForm || '')))
+        .forEach((p) => lines.push(`• _${p.scientificName}_${p.colourForm ? ` – ${p.colourForm}` : ''}: ${p.forSaleQty || 1} ${af ? 'beskikbaar' : 'available'}`));
+    });
+    lines.push('');
+    lines.push(af ? 'Pryse, afhaal en pos: stuur vir my ’n boodskap.' : 'Prices, collection and postage: send me a message.');
+    if (trialLocked()) lines.push(af ? '(Gemaak met die demo van Vetplant- & Kaktusversamelaar)' : '(Made with the demo of Succulent & Cactus Collector)');
+    return { text: lines.join('\n'), count: list.length };
+  }
+  async function sendSaleWhatsApp() {
+    const { text, count } = saleListText();
+    if (!count) { showNotice(L('No plants are marked for sale yet.', 'Nog geen plante is as te koop gemerk nie.')); return; }
+    const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
+    if (url.length <= 7000) {
+      window.open(url, '_blank', 'noopener');
+      showNotice(L('WhatsApp opens with your sale list ready. Choose a chat or group and tap send.', 'WhatsApp maak oop met jou verkooplys gereed. Kies ’n klets of groep en tik op stuur.'));
+      return;
+    }
+    // Very long lists: copy the text, then open WhatsApp so it can be pasted.
+    let copied = false;
+    try { await navigator.clipboard.writeText(text); copied = true; } catch (_) { copied = false; }
+    window.open('https://wa.me/', '_blank', 'noopener');
+    showNotice(copied
+      ? L('Your sale list is long, so it was copied. In WhatsApp, open a chat or group, press and hold in the message box and tap Paste.', 'Jou verkooplys is lank, so dit is gekopieer. Maak in WhatsApp ’n klets of groep oop, druk en hou in die boodskapblokkie en tik op Paste/Plak.')
+      : L('Your sale list is too long to send in one go. Use Export plants for sale (Word) and send the document instead.', 'Jou verkooplys is te lank om in een keer te stuur. Gebruik Voer plante te koop uit (Word) en stuur eerder die dokument.'));
+  }
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest && e.target.closest('[data-sale],#saleYes,#saleNo,#saleMinus,#salePlus,#saleSave,#saleCancel,#saleClose,#exportSale,#sendSaleWa');
+    if (!t) return;
+    if (t.dataset.sale) { openSaleDialog(t.dataset.sale); return; }
+    if (t.id === 'saleYes' || t.id === 'saleNo') { saleState.yes = t.id === 'saleYes'; renderSaleChoice(); return; }
+    if (t.id === 'saleMinus' || t.id === 'salePlus') {
+      const v = (parseInt($('saleQtyInput').value, 10) || 1) + (t.id === 'salePlus' ? 1 : -1);
+      $('saleQtyInput').value = Math.min(999, Math.max(1, v)); return;
+    }
+    if (t.id === 'saleSave') { saveSaleDialog(); return; }
+    if (t.id === 'saleCancel' || t.id === 'saleClose') { $('saleDialog').close(); return; }
+    if (t.id === 'exportSale') exportSaleList();
+    if (t.id === 'sendSaleWa') sendSaleWhatsApp();
+  });
+  document.addEventListener('change', (e) => {
+    if (e.target.id === 'forSale') $('saleQtyWrap').classList.toggle('hidden', !e.target.checked);
+  });
+
+  // ---------- shared helpers for the newer features ----------
+  const isSample = (p) => String(p.id || '').startsWith('demo-');
+  const trialLocked = () => !state.licence;
+  const tr = (s) => (window.t ? window.t(s) : s);
+  const isAf = () => Boolean(window.I18N && window.I18N.lang === 'af');
+  async function removeSamplePlants() {
+    const keepPlants = state.plants.filter((p) => !isSample(p));
+    const removed = state.plants.length - keepPlants.length;
+    state.plants = keepPlants;
+    state.treatments = state.treatments.filter((t) => !String(t.id).startsWith('demo-'));
+    state.products = state.products.filter((p) => !String(p.id).startsWith('demo-'));
+    await dbReplaceAll('plants', state.plants);
+    await dbReplaceAll('treatments', state.treatments);
+    await saveMeta('products', state.products);
+    refreshAll();
+    return removed;
+  }
+
   // ---------- simple / advanced mode ----------
   function applyMode() {
     document.body.classList.toggle('simple', !state.advanced);
@@ -3054,14 +3824,35 @@
   // ---------- first-visit welcome ----------
   let deferredInstall = null;
   const isStandalone = () => window.matchMedia?.('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  const KEYDISMISS = 'succulent-cactus-install-dismissed';
+  const UA = navigator.userAgent || '';
+  const isInApp = /FBAN|FBAV|FB_IAB|FBIOS|Instagram/i.test(UA);
+  const isIOS = /iPhone|iPad|iPod/i.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
+  const isAndroid = /Android/i.test(UA);
+  const isMac = /Macintosh/.test(UA) && !isIOS;
+  function renderInstallBar() {
+    const bar = $('installBar');
+    if (!bar) return;
+    let dismissed = false;
+    try { dismissed = localStorage.getItem(KEYDISMISS) === '1'; } catch (_) { /* ignore */ }
+    // Inside Facebook/Instagram the red "open in your browser" bar takes over, so this bar stays out of the way.
+    const show = !isStandalone() && !inAppBrowser() && (isInApp || !dismissed);
+    bar.classList.toggle('hidden', !show);
+    $('installChip').classList.toggle('hidden', show || isStandalone() || Boolean(inAppBrowser()));
+    if (!show) return;
+    const mode = isInApp ? 'inapp' : deferredInstall ? 'prompt' : isIOS ? 'ios' : isAndroid ? 'android' : isMac ? 'mac' : 'pc';
+    bar.querySelectorAll('[data-inst]').forEach((el) => el.classList.toggle('hidden', el.dataset.inst !== mode));
+    $('installNowBar').classList.toggle('hidden', mode !== 'prompt');
+    $('installDismiss').classList.toggle('hidden', isInApp);
+  }
 
   function renderWelcome() {
     const card = $('welcomeCard');
-    if (state.welcomeDone) { card.classList.add('hidden'); return; }
+    if (state.welcomeDone) { card.classList.add('hidden'); renderInstallBar(); return; }
     card.classList.remove('hidden');
     const steps = [
       ['wsName', Boolean(state.ownerName)],
-      ['wsPlant', state.plants.some(isPot)],
+      ['wsPlant', state.plants.some((p) => isPot(p) && !String(p.id).startsWith('demo-'))],
       ['wsHome', isStandalone()]
     ];
     steps.forEach(([id, done], i) => {
@@ -3069,6 +3860,7 @@
       $(id).querySelector('.ws-tick').textContent = done ? '✓' : String(i + 1);
     });
     $('installBtn').classList.toggle('hidden', !deferredInstall);
+    renderInstallBar();
   }
 
   // ---------- backup ----------
@@ -3139,7 +3931,7 @@
 
   // ---------- demo copy / full licence ----------
   const LIC = CFG.licence || {};
-  const licPrice = () => LIC.price || 'R50';
+  const licPrice = () => LIC.price || 'R149';
 
   function renderLicence() {
     const lic = state.licence;
@@ -3395,7 +4187,7 @@
   async function init() {
     $('brandName').textContent = CFG.brandName || 'SUCCULENT & CACTUS COLLECTOR';
     $('brandTag').textContent = CFG.brandTag || 'MY SUCCULENT & CACTUS COLLECTION';
-    $('footerName').textContent = CFG.footerName || 'Succulent & Cactus Collector v1.0';
+    $('footerName').textContent = CFG.footerName || 'Succulent & Cactus Collector v1.1';
     $('footerNote').textContent = CFG.footerNote || 'Offline-first IndexedDB';
 
     updateConnectionStatus();
@@ -3484,3 +4276,14 @@
 
   document.addEventListener('DOMContentLoaded', init);
 })();
+
+// ---------- collapsible resources ----------
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest && e.target.closest('#resourcesToggle');
+  if (!btn) return;
+  const panel = document.getElementById('resourcesPanel');
+  const open = btn.getAttribute('aria-expanded') !== 'true';
+  btn.setAttribute('aria-expanded', String(open));
+  panel.hidden = !open;
+  if (open) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+});
