@@ -1,5 +1,3 @@
-Home page covers (cover.jpg in English, cover-af.jpg in Afrikaans): artwork supplied by Henry van der Schyff for Succulent & Cactus Collector, 29 November 2026. It is illustrative, not a scientific photograph. Do not use it as evidence for species identification.
+Home page cover: generated artwork created for Stapeliad Collector (formerly Stapeliads Research Explorer); title panel updated with the new name on 27 November 2026. It is illustrative, not a scientific photograph. Do not use it as evidence for species identification.
 
-App icon (brand-icon.jpg, favicon-64.png, icon-192.png, icon-512.png, icon-maskable-512.png): artwork supplied by Henry van der Schyff (barrel cactus in flower with a Stapelia flower and stems), 29 November 2026.
-
-artwork-options/ holds three alternative drawn cover + icon sets (A, B, C) and a preview sheet. To switch, copy the files from one option folder over the files with the same names in the main folder. Keep the supplied cover.jpg unless you want a drawn cover instead.
+Featured taxa shown as text: Piaranthus; Huernia zebrina; Duvalia immaculata; Tridentea gemmiflora. The descriptions are short navigation cues, not diagnostic descriptions.

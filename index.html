@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#183d32">
-  <meta name="description" content="Succulent &amp; Cactus Collector — offline collection manager for succulents and cacti">
+  <meta name="description" content="Stapeliad Collector — offline collection manager for natural stapeliads">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="favicon-64.png" type="image/png">
-  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
-  <title>Succulent &amp; Cactus Collector</title>
+  <title>Stapeliad Collector</title>
 </head>
 <body>
 
@@ -30,58 +30,22 @@
       <p id="brandTag"></p>
     </div>
   </div>
-  <div class="top-right">
-    <div class="seg lang-switch" role="group" aria-label="Language / Taal"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="af" lang="af">Afrikaans</button></div>
-    <div class="status"><span class="dot" id="connDot"></span><span id="connection">Checking connection…</span></div>
-  </div>
+  <div class="seg lang-switch" role="group" aria-label="Language / Taal"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="af" lang="af">Afrikaans</button></div>
+  <div class="status"><span class="dot" id="connDot"></span><span id="connection">Checking connection…</span></div>
 </header>
 
 <main>
-  <div id="updateBar" class="notice hidden">A new version is available. <button id="updateNow" class="smallbtn">Reload to update</button></div>
-  <div id="demoBar" class="notice demo-bar hidden"><span data-i18n="demo"><strong>DEMO VERSION</strong> — this is a sample collection. Try anything: add plants, take photos, log flowering, print labels. Nothing here affects a real collection.</span> <button id="demoReset" class="smallbtn">Reset demo</button></div>
-  <div id="inAppBar" class="notice inapp-bar hidden" role="alert">
-    <div class="inapp-text">
-      <strong id="inAppTitle"></strong>
-      <span>Plants you save here can be lost, and the app can't be installed. Please open it in your phone's own browser.</span>
-      <span id="inAppIos" class="hidden" data-i18n="inAppIos">On iPhone: tap <b>•••</b> (bottom right or top right), then <b>Open in external browser</b>.</span>
-      <span id="inAppAndroidHelp" class="hidden" data-i18n="inAppAndroid">If the button doesn't work: tap <b>⋮</b> at the top right, then <b>Open in Chrome</b> or <b>Open in browser</b>.</span>
-    </div>
-    <div class="inapp-actions">
-      <a id="inAppOpen" class="btn primary hidden" href="#">Open in Chrome</a>
-      <button type="button" id="inAppCopy" class="btn secondary">Copy link</button>
-    </div>
-  </div>
-  <div id="licenceBar" class="notice licence-bar hidden"><span><strong>DEMO COPY</strong> <span id="licenceBarText"></span></span> <button type="button" id="licenceOpen" class="smallbtn" data-open-licence>Get full licence</button></div>
-  <div id="migrateBar" class="notice hidden"><span>Found plant records from an earlier version on this device.</span> <button id="migrateNow" class="smallbtn">Copy my data</button> <button id="migrateDismiss" class="smallbtn">Not now</button></div>
-  <div id="backupBanner" class="notice hidden"><span id="backupText"></span> <button id="backupNow" class="smallbtn">Back up now</button> <button id="backupLater" class="smallbtn">Later</button></div>
-
-  <section id="welcomeCard" class="welcome hidden" aria-label="Getting started">
-    <div class="welcome-head">
-      <div><p class="eyebrow">WELCOME</p><h2>Start your collection in three steps</h2></div>
-      <button type="button" id="welcomeDismiss" class="smallbtn">Got it, hide this</button>
-    </div>
-    <ol class="welcome-steps">
-      <li id="wsName"><span class="ws-tick">1</span><div><strong>Add your name</strong><small>It shows at the top as “Collection of …”.</small></div><button type="button" class="btn secondary" id="wsNameBtn">Add name</button></li>
-      <li id="wsPlant"><span class="ws-tick">2</span><div><strong>Add your first plant</strong><small>Choose the genus and species from the list, then take a photo.</small></div><button type="button" class="btn primary" id="wsPlantBtn">＋ Add plant</button></li>
-      <li id="wsHome"><span class="ws-tick">3</span><div><strong>Add the app to your Home Screen</strong><small>It then opens like a normal app, and your phone keeps your records safe.</small></div><button type="button" class="btn secondary" id="wsHomeBtn">How?</button></li>
-    </ol>
-    <p class="welcome-terms"><span>By using the app you agree to the terms &amp; conditions.</span> <button type="button" class="terms-btn small" data-open-terms>⚖ Read the terms</button></p>
-    <div id="homeHelp" class="home-help hidden">
-      <p data-i18n="homeIphone"><strong>iPhone (Safari):</strong> tap the Share button <span aria-hidden="true">⎋</span> at the bottom, then <em>Add to Home Screen</em>.</p>
-      <p data-i18n="homeAndroid"><strong>Android (Chrome):</strong> tap the ⋮ menu at the top right, then <em>Add to Home screen</em> or <em>Install app</em>.</p>
-      <button type="button" id="installBtn" class="btn primary hidden">Install app now</button>
-    </div>
-  </section>
-
-  <section class="hero hero-cover" id="heroCover" aria-label="Succulent &amp; Cactus Collector cover">
-    <img src="cover.jpg" data-src-af="cover-af.jpg" alt="Succulent &amp; Cactus Collector — cover artwork of aloes, cacti, living stones and other succulents (illustrative, not a scientific photograph)">
+  <section class="hero hero-cover" id="heroCover" aria-label="Stapeliad Collector cover">
+    <img src="research-cover.jpg" data-src-af="cover-af.jpg" alt="Stapeliad Collector — illustrative cover artwork of stapeliad flowers (not a scientific photograph)">
+    <p class="hero-tagline" data-i18n="heroTag">Keep a record of your stapeliads on your phone: <strong>photos, flowering, labels and backups</strong>. Free to try.</p>
     <button type="button" id="toggleHero" class="cover-toggle" aria-expanded="true">Hide cover</button>
   </section>
+  <div id="updateBar" class="notice hidden">A new version is available. <button id="updateNow" class="smallbtn">Reload to update</button></div>
   <div id="installBar" class="notice install-bar hidden">
     <svg class="inst-icon" aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#e6c98e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"></rect><path d="M12 7v7M9 11l3 3 3-3M10 19h4"></path></svg>
     <div class="inst-text">
       <span data-inst="inapp" data-i18n="instInApp"><strong>You are inside Facebook.</strong> To put the app on your phone, tap <b>⋮</b> or <b>⋯</b> at the top and choose <b>Open in Chrome</b> (iPhone: <b>Open in browser</b>).</span>
-      <span data-inst="prompt" data-i18n="instPrompt"><strong>Put Succulent &amp; Cactus Collector on your phone</strong> so it opens like a normal app, even without internet.</span>
+      <span data-inst="prompt" data-i18n="instPrompt"><strong>Put Stapeliad Collector on your phone</strong> so it opens like a normal app, even without internet.</span>
       <span data-inst="android" data-i18n="instAndroid"><strong>Put the app on your phone:</strong> tap <b>⋮</b> at the top right, then <b>Add to Home screen</b>, then <b>Add</b>.</span>
       <span data-inst="ios" data-i18n="instIos"><strong>Put the app on your iPhone:</strong> tap the Share button <b>⬆</b> at the bottom, then <b>Add to Home Screen</b>, then <b>Add</b>.</span>
       <span data-inst="pc" data-i18n="instPc"><strong>Put the app on this laptop or PC:</strong> click the small install icon at the right end of the address bar, then <b>Install</b>. No icon? <b>Chrome:</b> ⋮ → <b>Cast, save and share</b> → <b>Install page as app</b>. <b>Edge:</b> ⋯ → <b>Apps</b> → <b>Install this site as an app</b>.</span>
@@ -93,6 +57,32 @@
     </div>
   </div>
   <button type="button" id="installChip" class="install-chip hidden"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"></rect><path d="M12 7v7M9 11l3 3 3-3"></path></svg><span>Put the app on my phone or computer</span></button>
+  <div id="demoBar" class="notice demo-bar hidden"><span data-i18n="demo"><strong>DEMO VERSION</strong> — this is a sample collection. Try anything: add plants, take photos, log flowering, print labels. Nothing here affects a real collection.</span> <button id="demoReset" class="smallbtn">Reset demo</button></div>
+  <div id="trialBar" class="notice trial-bar hidden">
+    <span><strong>DEMO COPY</strong> <span id="trialText"></span></span>
+    <button type="button" id="trialUnlockBtn" class="btn primary" data-open-licence>Get full licence</button>
+  </div>
+  <div id="migrateBar" class="notice hidden"><span>Found plant records from an earlier version (v1.1 / v1.2) on this device.</span> <button id="migrateNow" class="smallbtn">Copy my data into v1.6</button> <button id="migrateDismiss" class="smallbtn">Not now</button></div>
+  <div id="backupBanner" class="notice hidden"><span id="backupText"></span> <button id="backupNow" class="smallbtn">Back up now</button> <button id="backupLater" class="smallbtn">Later</button></div>
+
+  <section id="welcomeCard" class="welcome hidden" aria-label="Getting started">
+    <div class="welcome-head">
+      <div><p class="eyebrow">WELCOME</p><h2>Start your stapeliad record in three steps</h2></div>
+      <button type="button" id="welcomeDismiss" class="smallbtn">Got it, hide this</button>
+    </div>
+    <ol class="welcome-steps">
+      <li id="wsName"><span class="ws-tick">1</span><div><strong>Add your name</strong><small>It shows at the top as “Collection of …”.</small></div><button type="button" class="btn secondary" id="wsNameBtn">Add name</button></li>
+      <li id="wsPlant"><span class="ws-tick">2</span><div><strong>Add your first plant</strong><small>Choose the genus and species from the list, then take a photo.</small></div><button type="button" class="btn primary" id="wsPlantBtn">＋ Add plant</button></li>
+      <li id="wsHome"><span class="ws-tick">3</span><div><strong>Add the app to your Home Screen</strong><small>It then opens like a normal app, and your phone keeps your records safe.</small></div><button type="button" class="btn secondary" id="wsHomeBtn">Show me</button></li>
+    </ol>
+    <p class="welcome-terms" data-i18n="welcomeTerms">By using the app you agree to the <button type="button" class="linkbtn inline" data-open-terms>terms &amp; conditions</button>.</p>
+    <div id="homeHelp" class="home-help hidden">
+      <p data-i18n="homeIphone"><strong>iPhone (Safari):</strong> tap the Share button <span aria-hidden="true">⎋</span> at the bottom, then <em>Add to Home Screen</em>.</p>
+      <p data-i18n="homeAndroid"><strong>Android (Chrome):</strong> tap the ⋮ menu at the top right, then <em>Add to Home screen</em> or <em>Install app</em>.</p>
+      <button type="button" id="installBtn" class="btn primary hidden">Install app now</button>
+    </div>
+  </section>
+
 
   <section class="toolbar" aria-label="Search and filters">
     <label class="searchbox"><span>⌕</span><input id="search" type="search" placeholder="Search your plants" autocomplete="off" spellcheck="false"></label>
@@ -109,7 +99,6 @@
         <option value="deceased">Lost plants</option>
       </select>
     </label>
-    <label>Plant group<select id="groupFilter" aria-label="Filter by plant group"><option value="">All plant groups</option></select></label>
     <label>Genus<select id="genusFilter" aria-label="Filter by genus"><option value="">All genera</option></select></label>
     <label class="adv">Growth season
       <select id="dormancyFilter" aria-label="Filter by growing season">
@@ -170,53 +159,34 @@
         <p class="eyebrow">CULTIVATION REFERENCE</p>
         <h2>Growing medium &amp; watering guide</h2>
       </div>
-      <span class="guide-badge guide-btn">🌱 Tap to read / collapse</span>
+      <span class="guide-badge">Tap to read / collapse</span>
     </summary>
     <section class="about">
-      <p class="about-intro" data-i18n="guideIntro">There is no one perfect mix for succulents and cacti, but every good mix starts with <strong>drainage</strong>. Most plants are lost to water standing around the roots in cool weather, not to too little water. Water when the plant is growing, keep it drier when it is resting, and adjust the mix to your climate, your pots and the kind of plant.</p>
+      <p class="about-intro" data-i18n="guideIntro">There is no one perfect growing medium, but the basis of any mix is <strong>drainage</strong>. Stapeliads dislike prolonged wet roots—over-watering, rather than fungus alone, is the usual trigger for root rot. Adapt your mineral grit ratio to your climate, pot type (terracotta vs. plastic), and whether the taxon is a summer or winter grower.</p>
       <div class="about-facts">
         <div><strong>Drainage</strong><span>comes first</span></div>
-        <div><strong>Soak, then dry</strong><span>water well, then wait until the mix is dry</span></div>
-        <div><strong>50–70% grit</strong><span>for most succulents and cacti</span></div>
-        <div><strong>70–90% grit</strong><span>for living stones, mesembs and rot-prone cacti</span></div>
+        <div><strong>7–10 days</strong><span>in warm summer growth; mist/dry in dormancy</span></div>
+        <div><strong>70–90% grit</strong><span>recommended for arid/winter-growing genera</span></div>
+        <div><strong>Slightly acid</strong><span>pH preferred by most species</span></div>
       </div>
-      <div class="mix-warning" data-i18n="guideSeason">
-        <strong>Water by growing season, not by the calendar.</strong> Summer growers (most cacti, aloes, euphorbias, echeverias, stapeliads) want water from spring to autumn and a dry winter rest. Winter growers (<em>Conophytum</em>, many mesembs, <em>Tylecodon</em>, <em>Othonna</em>, succulent <em>Pelargonium</em>, many bulbs) grow from autumn to spring and must stay almost dry in summer. On the Highveld, protect plants from frost and hail; in the Western Cape, keep summer growers out of the cold winter rain.
+      <div class="mix-warning" data-i18n="guideWarn">
+        <strong>Collector note on mineral vs. organic balance:</strong> The traditional 10-part recipe below has high organic/water-retaining content (vermiculite, perlite, peat, sawdust, compost) and suits fast-drying clay pots in hot, arid regions (e.g., Karoo / Western Cape summer). For humid greenhouses, plastic pots, or rot-prone genera (<em>Pseudolithos</em>, <em>Hoodia</em>, <em>Larryleachia</em>, <em>Richtersveldia</em>, <em>Quaqua</em>, <em>Pectinaria</em>), reduce organics to 10–30% and bulk up with coarse pumice, granite, or crushed sandstone.
       </div>
       <div class="about-grid">
-        <article><h3><span class="num">1</span>Coarse sand</h3><p>Pool-filter or coarse river sand keeps the mix open. Avoid fine building sand: it packs hard and stays wet.</p></article>
-        <article><h3><span class="num">2</span>Gravel or crushed stone</h3><p>3–6 mm crushed granite or sandstone gives sharp drainage and weight, so tall cacti don't fall over.</p></article>
-        <article><h3><span class="num">3</span>Pumice or perlite</h3><p>Light and airy; holds a little water and lets roots breathe.</p></article>
-        <article><h3><span class="num">4</span>Compost or coir</h3><p>Sifted, well-rotted compost or coir for some water and nutrients. Use more for aloes and crassulas, very little for living stones and rot-prone cacti.</p><p class="contact"><strong>Lumbri Compost</strong><br>Leeuwrivier Farm nr 240, Tulbagh<br>Phone: <a href="tel:+27824531092">+27 82 453 1092</a></p></article>
-        <article><h3><span class="num">5</span>Bone meal</h3><p>A light handful per wheelbarrow batch for slow-release phosphorus and calcium.</p></article>
-        <article><h3><span class="num">6</span>Low-nitrogen fertiliser</h3><p>Feed lightly in the growing season only. Too much nitrogen gives soft, pale growth that rots and attracts mealybug.</p></article>
+        <article><h3><span class="num">1</span>Vermiculite</h3><p>Loosens the soil and retains moisture (skip or reduce in humid climates).</p></article>
+        <article><h3><span class="num">2</span>Perlite</h3><p>Helps aeration and moderate water retention.</p></article>
+        <article><h3><span class="num">3</span>Ground acid peat moss</h3><p>Stapeliads generally prefer slightly acidic root zones.</p></article>
+        <article><h3><span class="num">4</span>Well-rotted stable sawdust</h3><p>Rich in aged organic matter; ensure it is fully composted and not fresh.</p></article>
+        <article><h3><span class="num">5</span>Crushed sandstone</h3><p>Mimics rocky outcrops and granite/sandstone habitats, supplying trace minerals and sharp drainage.</p></article>
+        <article><h3><span class="num">6</span>Sterile silica sand</h3><p>Coarse pool-filter grade keeps the substrate open and prevents compaction.</p></article>
+        <article><h3><span class="num">7</span>Good garden compost</h3><p>Adds nutrients. Lumbri in Tulbagh sells a good compost.</p><p class="contact"><strong>Lumbri Compost</strong><br>Leeuwrivier Farm nr 240, Tulbagh<br>Phone: <a href="tel:+27824531092">+27 82 453 1092</a></p></article>
+        <article><h3><span class="num">8</span>Ground bone meal</h3><p>A light handful per wheelbarrow batch (~N 4%, P 9.5%, Ca 20%, plus trace minerals).</p></article>
+        <article><h3><span class="num">9</span>Low-nitrogen fertilizer</h3><p>A small handful per large batch; avoid pushing soft, rot-prone growth.</p></article>
+        <article><h3><span class="num">10</span>Virikop (copper fungicide)</h3><p>Use sparingly as a measured drench rather than dry-mixing freely in small pot batches to avoid copper buildup; wear gloves and a dust mask.</p></article>
       </div>
-      <div class="mix-how"><h3>A good starting mix</h3><p>One part compost or coir, one part pumice or perlite, and two parts coarse sand and gravel. Add more grit for living stones, mesembs and rot-prone cacti, and more compost for aloes, gasterias and leafy crassulas. Use clay pots in humid places and plastic pots in hot, dry places.</p></div>
-      <div class="about-grid group-notes">
-        <article><h3>Cacti</h3><p>Full sun or very bright light. Water regularly in warm weather, keep completely dry in winter. Buds form after a cool, dry rest.</p></article>
-        <article><h3>Aloes, gasterias &amp; haworthias</h3><p>Aloes like sun. Gasterias and haworthias prefer bright shade and turn red or brown in hot sun. Water mainly in spring and autumn.</p></article>
-        <article><h3>Living stones &amp; mesembs</h3><p data-i18n="guideLithops">Very sharp drainage and strong light. Don't water <em>Lithops</em> while the old leaves are drying off; water most when they flower in late summer and autumn. Most <em>Conophytum</em> rest in summer.</p></article>
-        <article><h3>Crassulas, cotyledons &amp; echeverias</h3><p>Water the soil, not the rosette. Check under leaves and at the stem base for mealybug.</p></article>
-        <article><h3>Euphorbias</h3><p>The milky sap is poisonous and burns skin and eyes: wear gloves and eye protection, and rinse cuttings before they callus.</p></article>
-        <article><h3>Caudiciforms &amp; bulbs</h3><p>Keep almost dry while leafless. Start watering lightly only when new leaves appear.</p></article>
-      </div>
+      <div class="mix-how"><h3>How much of each?</h3><p>Take one equal measure of ingredients 1 to 7 (adjusting organics downward for sensitive arid species). Add a small handful of bone meal and general fertilizer per wheelbarrow batch, and apply copper fungicide strictly according to label dilution.</p></div>
     </section>
   </details>
-
-  <section class="resource-card" aria-label="Free reference book">
-    <div class="resource-icon" aria-hidden="true">📖</div>
-    <div class="resource-text">
-      <p class="eyebrow">FREE REFERENCE BOOK</p>
-      <h3><em>Succulents of Southern Africa</em> by Robin Frandsen</h3>
-      <p>540 pages with about 2,700 colour photos, mostly taken in the wild, covering 16 families, 133 genera and 1,117 species. It focuses on how the plants grow and where they occur. Free to download worldwide, with no obligations.</p>
-      <p class="resource-note" data-i18n="bookNote"><strong>Please note:</strong> this is a very large file. Download it on a PC or laptop rather than a phone, as it takes a few minutes. Save it to your desktop so it is always at hand, and open it with Adobe Acrobat Reader for the best results.</p>
-      <div class="resource-actions">
-        <a class="btn primary" href="https://www.cactuspro.com/biblio/en:frandsen" target="_blank" rel="noopener">📖 Open the free book page</a>
-        <a class="btn secondary" href="https://www.cactuspro.com/biblio_fichiers/pdf/Frandsen/Frandsen_Succulents.pdf" target="_blank" rel="noopener">⬇ Direct PDF download</a>
-      </div>
-      <small class="resource-src">Hosted by Cactuspro (cactuspro.com). This book is not part of the app. To thank the author, see the donation details on page 1 of the PDF.</small>
-    </div>
-  </section>
 
   <section class="sectionhead">
     <div><p class="eyebrow">YOUR COLLECTION</p><h2>My plants</h2></div>
@@ -251,7 +221,7 @@
           <p class="wa-head">📱 ➜ 💻 Phone to PC</p>
           <ol>
             <li>Tap <strong>Send backup to WhatsApp</strong>. In the menu, choose <strong>WhatsApp</strong>, then <strong>Message yourself</strong>, and send.</li>
-            <li>On the PC, open WhatsApp, open <strong>Message yourself</strong> and click the file to download it. Keep it in a folder such as <em>Documents › Succulent backups</em>.</li>
+            <li>On the PC, open WhatsApp, open <strong>Message yourself</strong> and click the file to download it. Keep it in a folder such as <em>Documents › Stapeliad backups</em>.</li>
           </ol>
           <p class="wa-head">💻 ➜ 📱 PC to phone</p>
           <ol>
@@ -281,13 +251,13 @@
         <h3>Quick help</h3>
         <details class="help-item">
           <summary>Same plant in different colours?</summary>
-          <div data-i18n="helpColours"><p>For example a <strong>plain green</strong> and a <strong>variegated</strong> <em>Haworthiopsis attenuata</em>. Add each colour as its own plant:</p>
+          <div data-i18n="helpColours"><p>For example a <strong>red</strong> and a <strong>yellow</strong> <em>Echidnopsis archeri</em>. Add each colour as its own plant:</p>
           <ol>
             <li>Tap <strong>Add plant</strong> and choose the plant from the list.</li>
-            <li>Under <strong>Colour variation / form</strong>, type or pick the colour, e.g. <em>Typical colour</em>. Tap <strong>Save record</strong>.</li>
-            <li>Tap <strong>Add plant</strong> again, choose the same plant, and this time pick <em>Variegated</em>.</li>
+            <li>Under <strong>Colour variation / form</strong>, type or pick the colour, e.g. <em>Red form</em>. Tap <strong>Save record</strong>.</li>
+            <li>Tap <strong>Add plant</strong> again, choose the same plant, and this time pick <em>Yellow form</em>.</li>
           </ol>
-          <p>Each colour then gets its own photos, flowering dates, locality, notes and label code (for example HAW-ATT-0001 and HAW-ATT-0002), and the colour shows on its card with 🎨.</p></div>
+          <p>Each colour then gets its own photos, flowering dates, locality, notes and label code (for example ECH-ARC-0001 and ECH-ARC-0002), and the colour shows on its card with 🎨.</p></div>
         </details>
         <details class="help-item">
           <summary>More than one pot of the same plant?</summary>
@@ -316,92 +286,47 @@
         </div>
       </div>
     </article>
-    <article class="manage-card resources-card">
+    <article class="manage-card resource-card">
       <div class="manage-icon">📚</div>
       <div>
         <h3>Resources</h3>
-        <p>Websites, societies and books for succulent and cactus collectors.</p>
-        <button type="button" id="resourcesToggle" class="btn secondary resources-toggle" aria-expanded="false" aria-controls="resourcesPanel"><span class="when-closed">Show resources</span><span class="when-open">Hide resources</span></button>
+        <p>Websites and books for stapeliad collectors.</p>
+        <button type="button" id="resourcesToggle" class="btn secondary resources-toggle" aria-expanded="false" aria-controls="resourcesPanel"><span class="when-closed">Show resources</span><span class="when-open">Hide resources</span><span class="chev" aria-hidden="true">▾</span></button>
         <div id="resourcesPanel" class="resources-panel" hidden>
           <ul class="resource-list">
             <li>
               <details class="resource-item">
-                <summary><span class="res-title"><strong>LLIFLE — Encyclopedia of Succulents</strong></span><span class="res-tag">Website</span></summary>
+                <summary><span class="res-title"><strong>Stapeliads.net</strong></span><span class="res-tag">Website</span></summary>
                 <div class="resource-body">
-                  <span data-i18n="resLlifleS">A large free online encyclopedia of succulents with accepted names, synonyms, photos and growing notes, including crested and variegated forms.</span>
-                  <a class="res-open" href="https://llifle.com/Encyclopedia/SUCCULENTS/" target="_blank" rel="noopener"><span>Open website</span> ↗</a>
+                  <span data-i18n="resNet"><em>Stapeliads: Floral Wonders of Creation</em>. A volunteer-run site for stapeliad growers with a forum, a searchable SI database, documents such as Darrel Plowes’s taxonomic checklist, and articles.</span>
+                  <a class="res-open" href="https://www.stapeliads.net/serv/core.s3" target="_blank" rel="noopener"><span>Open website</span> ↗</a>
                 </div>
               </details>
             </li>
             <li>
               <details class="resource-item">
-                <summary><span class="res-title"><strong>LLIFLE — Encyclopedia of Cacti</strong></span><span class="res-tag">Website</span></summary>
+                <summary><span class="res-title"><strong><em>Stapeliads of Southern Africa and Madagascar</em></strong></span><span class="res-tag">Book</span></summary>
                 <div class="resource-body">
-                  <span data-i18n="resLlifleC">The cactus part of LLIFLE: thousands of cactus names and synonyms, with a description sheet for many species.</span>
-                  <a class="res-open" href="https://www.llifle.com/Encyclopedia/CACTI" target="_blank" rel="noopener"><span>Open website</span> ↗</a>
+                  <span data-i18n="resBruyns">Peter V. Bruyns’ two-volume monograph (Umdaus Press, 2005). Out of print; look for second-hand copies.</span>
+                  <a class="res-open" href="https://www.google.com/search?kgmid=%2Fm%2F0c3s5sd&amp;q=stapeliads+books+stapeliads+of+southern+africa+and+madagascar" target="_blank" rel="noopener"><span>More about this book</span> ↗</a>
+                  <span class="buy-links"><span>Where to buy:</span>
+                    <a href="https://antiquarianauctions.com/lots/stapeliads-of-southern-africa-and-madagascar" target="_blank" rel="noopener">Antiquarian Auctions (South Africa) ↗</a>
+                    <a href="https://nhbs.com/product/153440" target="_blank" rel="noopener">NHBS (UK) ↗</a>
+                  </span>
                 </div>
               </details>
             </li>
             <li>
               <details class="resource-item">
-                <summary><span class="res-title"><strong>Johannesburg Succulent Society</strong></span><span class="res-tag">Society</span></summary>
+                <summary><span class="res-title"><strong><em>Stapeliads (Refreshed)</em></strong></span><span class="res-tag">Book</span></summary>
                 <div class="resource-body">
-                  <span data-i18n="resJss">A South African club for succulent growers, with meetings, talks and a yearly show.</span>
-                  <a class="res-open" href="https://www.joburgsucculentsociety.com" target="_blank" rel="noopener"><span>Open website</span> ↗</a>
-                </div>
-              </details>
-            </li>
-            <li>
-              <details class="resource-item">
-                <summary><span class="res-title"><strong>The Haworthia Society</strong></span><span class="res-tag">Society</span></summary>
-                <div class="resource-body">
-                  <span data-i18n="resHaw">An international society for Haworthia, Gasteria, Aloe and related South African succulents.</span>
-                  <a class="res-open" href="https://www.haworthia.org/" target="_blank" rel="noopener"><span>Open website</span> ↗</a>
-                </div>
-              </details>
-            </li>
-            <li>
-              <details class="resource-item">
-                <summary><span class="res-title"><strong>British Cactus &amp; Succulent Society (BCSS)</strong></span><span class="res-tag">Society</span></summary>
-                <div class="resource-body">
-                  <span data-i18n="resBcss">Cultivation advice, a forum, the CactusWorld journal and books on popular genera. Open to members worldwide.</span>
-                  <a class="res-open" href="https://www.bcss.org.uk" target="_blank" rel="noopener"><span>Open website</span> ↗</a>
-                </div>
-              </details>
-            </li>
-            <li>
-              <details class="resource-item">
-                <summary><span class="res-title"><strong>Cactus and Succulent Society of America (CSSA)</strong></span><span class="res-tag">Society</span></summary>
-                <div class="resource-body">
-                  <span data-i18n="resCssa">Publishes the Cactus and Succulent Journal and runs free webinars, some about South African succulents.</span>
-                  <a class="res-open" href="https://cactusandsucculentsociety.org/" target="_blank" rel="noopener"><span>Open website</span> ↗</a>
-                </div>
-              </details>
-            </li>
-            <li>
-              <details class="resource-item">
-                <summary><span class="res-title"><strong>Botanical Society of South Africa — growing succulents</strong></span><span class="res-tag">Article</span></summary>
-                <div class="resource-body">
-                  <span data-i18n="resBotsoc">A short, practical guide to starting with South African succulents in the garden.</span>
-                  <a class="res-open" href="https://botanicalsociety.org.za/how-to-start-growing-succulents/" target="_blank" rel="noopener"><span>Read the article</span> ↗</a>
-                </div>
-              </details>
-            </li>
-            <li>
-              <details class="resource-item">
-                <summary><span class="res-title"><strong>A succulent trade (TRAFFIC, 2024)</strong></span><span class="res-tag">Report</span></summary>
-                <div class="resource-body">
-                  <span data-i18n="resTraffic">A report on the legal and illegal trade in South African succulents — useful background on permits and why poached plants must be avoided.</span>
-                  <a class="res-open" href="https://traffic.org/site/assets/files/26240/succulents_report.pdf" target="_blank" rel="noopener"><span>Open the report (PDF)</span> ↗</a>
-                </div>
-              </details>
-            </li>
-            <li>
-              <details class="resource-item">
-                <summary><span class="res-title"><strong><em>The New Cactus Lexicon</em></strong></span><span class="res-tag">Book</span></summary>
-                <div class="resource-body">
-                  <span data-i18n="resLexicon">David Hunt and co-authors (dh books, 2006): a standard two-volume reference to the cactus family. Out of print; look for second-hand copies.</span>
-                  <a class="res-open" href="https://nhbs.com/the-new-cactus-lexicon-volumes-i-and-ii-book" target="_blank" rel="noopener"><span>More about this book</span> ↗</a>
+                  <span data-i18n="resPilbeam">by John Pilbeam: a gallery of 714 photos covering all 59 genera.</span>
+                  <a class="res-open" href="https://www.google.com/search?kgmid=%2Fg%2F12bmf__t2&amp;q=stapeliads+books+stapeliads+%28refreshed%29" target="_blank" rel="noopener"><span>More about this book</span> ↗</a>
+                  <span class="buy-links"><span>Where to buy:</span>
+                    <a href="https://www.nhbs.com/en/stapeliads-refreshed-book" target="_blank" rel="noopener">NHBS (UK) ↗</a>
+                    <a href="https://www.uhlig-kakteen.de/en/go/product/44512883" target="_blank" rel="noopener">Uhlig Kakteen (Germany) ↗</a>
+                    <a href="https://agendabookshop.com/collections/gardening-plants/products/stapeliad-refreshed-a-gallery-of-714-pictures-of-all-59-genera-of-this-popular-group-of-succulent-plants" target="_blank" rel="noopener">Agenda Bookshop ↗</a>
+                  </span>
                 </div>
               </details>
             </li>
@@ -414,7 +339,7 @@
       <div class="manage-icon">▦</div>
       <div>
         <h3>Plant ID codes &amp; labels</h3>
-        <p data-i18n="codesIntro">Every pot in your collection gets a permanent code such as <code>ALO-FER-0012</code>, built from the genus and species name plus a unique number. Print labels with the code, name and a QR code, then scan the label to open that plant.</p>
+        <p data-i18n="codesIntro">Every pot in your collection gets a permanent code such as <code>STA-GIG-0012</code>, built from the genus and species name plus a unique number. Print labels with the code, name and a QR code, then scan the label to open that plant.</p>
         <div class="btn-row">
           <button type="button" id="assignCodes" class="btn secondary">Assign missing codes</button>
           <button type="button" id="openLabels" class="btn secondary">🏷 Print labels…</button>
@@ -434,7 +359,7 @@
       <div class="manage-icon">⇧</div>
       <div>
         <h3>Import plant data</h3>
-        <p>Load a JSON or CSV file, including a Stapeliad Collector backup. Matching IDs or plant codes update existing entries; blank cells never overwrite your data.</p>
+        <p>Load a v1.0, v1.1 or v1.2 JSON or CSV file. Matching IDs, plant codes or SI numbers update existing entries; blank cells never overwrite your data.</p>
         <label class="checkbox-row"><input type="checkbox" id="importEmptyAsRef" checked> Import blank checklist records as <em>Wishlist / Reference</em></label>
         <div class="btn-row">
           <label class="btn secondary filebutton">Choose data file<input id="importFile" type="file" accept=".json,.csv,application/json,text/csv"></label>
@@ -452,6 +377,14 @@
     </article>
   </section>
 
+  <section class="settings-card licence-card" id="licenceCard" aria-label="Licence">
+    <div class="licence-row">
+      <span><strong id="licenceTitle">Trial version</strong><small id="licenceText"></small></span>
+      <button type="button" id="licenceBtn" class="btn secondary" data-open-licence>Get full licence</button>
+      <button type="button" id="removeSamplesAny" class="btn secondary hidden">Remove sample plants</button>
+    </div>
+  </section>
+
   <section class="settings-card" aria-label="Settings">
     <label class="switch-row">
       <span><strong>Show advanced features</strong><small>Plant ID labels &amp; QR codes, legal and CITES fields, accepted names, growth-season filter, treatment product list, losses by genus, import and taxonomy tools.</small></span>
@@ -460,11 +393,9 @@
     </label>
   </section>
 
-  <footer><span id="footerName"></span><span id="footerNote"></span></footer>
+  <footer><span id="footerName"></span><span id="footerNote"></span><button type="button" class="linkbtn inline" data-open-terms>Terms &amp; conditions</button></footer>
   <p class="copyright licence-line" id="licenceLine"></p>
-  <p class="terms-row"><button type="button" class="terms-btn" id="welcomeReopen">👋 Welcome guide</button> <button type="button" class="terms-btn" data-open-terms>⚖ Terms &amp; conditions</button></p>
   <p class="copyright">© 2026 Henry van der Schyff. All rights reserved.</p>
-  <p class="copyright">The built-in plant list is a starter checklist. CITES and invasive-species warnings are reminders only; always check the current lists.</p>
 </main>
 
 <!-- ============ PLANT RECORD DIALOG ============ -->
@@ -517,15 +448,14 @@
         <label class="wide">Plant name * <small>— filled in for you; edit only if needed</small><input id="scientificName" required list="nameList" placeholder="Choose a genus and species above, or type the name" autocomplete="off" spellcheck="false"><datalist id="nameList"></datalist>
           <small id="nameCheck" class="namecheck"></small>
         </label>
-        <div class="wide legal-hint hidden" id="legalHint" role="note"></div>
 
         <label>How many plants of this one?<input id="quantity" type="number" min="1" max="999" step="1" inputmode="numeric" value="1"></label>
         <div class="salebox">
           <label class="checkline"><span><input type="checkbox" id="forSale"> <strong>🛒 For sale</strong></span><small>Puts this plant on your “Plants for sale” list.</small></label>
           <label id="saleQtyWrap" class="hidden">How many for sale?<input id="forSaleQty" type="number" min="1" max="999" step="1" inputmode="numeric" value="1"></label>
         </div>
-        <label class="wide">Colour variation / form <small>(optional)</small><input id="colourForm" list="colourList" placeholder="e.g. variegated, crested, golden spines, pink flowers" autocomplete="off"><datalist id="colourList"></datalist>
-          <small class="field-hint">Many succulents and cacti differ in colour, markings or spines depending on where they come from, and some have variegated or crested forms. Have the same plant in another colour? Save this one, then add the plant again with the other colour.</small>
+        <label class="wide">Colour variation / form <small>(optional)</small><input id="colourForm" list="colourList" placeholder="e.g. yellow form, dark maroon, heavily spotted" autocomplete="off"><datalist id="colourList"></datalist>
+          <small class="field-hint">Some stapeliads differ in colour or markings depending on where they come from. Have the same plant in another colour? Save this one, then add the plant again with the other colour.</small>
         </label>
         <div class="wide lossbox hidden" id="lossBox">
           <div class="subgrid">
@@ -543,7 +473,6 @@
                 <option value="Overwatering">Overwatering</option>
                 <option value="Drought / desiccation">Drought / desiccation</option>
                 <option value="Graft failure">Graft failure</option>
-                <option value="Hail damage">Hail damage</option>
                 <option value="Theft / animal damage">Theft / animal damage</option>
                 <option value="Unknown">Unknown</option>
               </select>
@@ -577,13 +506,13 @@
           </select>
         </label>
         <label>Flowering season<input id="floweringSeason" placeholder="e.g. Late summer to autumn"></label>
-        <label class="wide">Where it grows in the wild (country or province)<select id="locality"><option value="">— not sure / not recorded —</option><option value="" disabled>— South Africa (province) —</option><option value="Eastern Cape">Eastern Cape</option><option value="Free State">Free State</option><option value="Gauteng">Gauteng</option><option value="KwaZulu-Natal">KwaZulu-Natal</option><option value="Limpopo">Limpopo</option><option value="Mpumalanga">Mpumalanga</option><option value="North West">North West</option><option value="Northern Cape">Northern Cape</option><option value="Western Cape">Western Cape</option><option value="" disabled>— Africa &amp; nearby islands —</option><option value="Namibia">Namibia</option><option value="Botswana">Botswana</option><option value="Zimbabwe">Zimbabwe</option><option value="Mozambique">Mozambique</option><option value="Eswatini">Eswatini</option><option value="Lesotho">Lesotho</option><option value="Angola">Angola</option><option value="Zambia">Zambia</option><option value="Malawi">Malawi</option><option value="Madagascar">Madagascar</option><option value="Tanzania">Tanzania</option><option value="Kenya">Kenya</option><option value="Ethiopia">Ethiopia</option><option value="Somalia">Somalia</option><option value="Morocco">Morocco</option><option value="Canary Islands">Canary Islands</option><option value="Cape Verde">Cape Verde</option><option value="Yemen">Yemen</option><option value="Socotra">Socotra</option><option value="Oman">Oman</option><option value="Saudi Arabia">Saudi Arabia</option><option value="" disabled>— The Americas (cacti) —</option><option value="Mexico">Mexico</option><option value="USA">USA</option><option value="Cuba">Cuba</option><option value="Caribbean islands">Caribbean islands</option><option value="Colombia">Colombia</option><option value="Venezuela">Venezuela</option><option value="Ecuador">Ecuador</option><option value="Peru">Peru</option><option value="Bolivia">Bolivia</option><option value="Brazil">Brazil</option><option value="Paraguay">Paraguay</option><option value="Uruguay">Uruguay</option><option value="Argentina">Argentina</option><option value="Chile">Chile</option><option value="" disabled>— Elsewhere —</option><option value="India">India</option><option value="Australia">Australia</option><option value="" disabled>——————</option><option value="Cultivated origin">Cultivated origin (not from the wild)</option></select></label>
+        <label class="wide">Where it grows in the wild (country or province)<select id="locality"><option value="">— not sure / not recorded —</option><option value="" disabled>— South Africa (province) —</option><option value="Eastern Cape">Eastern Cape</option><option value="Free State">Free State</option><option value="Gauteng">Gauteng</option><option value="KwaZulu-Natal">KwaZulu-Natal</option><option value="Limpopo">Limpopo</option><option value="Mpumalanga">Mpumalanga</option><option value="North West">North West</option><option value="Northern Cape">Northern Cape</option><option value="Western Cape">Western Cape</option><option value="" disabled>— Other countries —</option><option value="Namibia">Namibia</option><option value="Botswana">Botswana</option><option value="Zimbabwe">Zimbabwe</option><option value="Mozambique">Mozambique</option><option value="Eswatini">Eswatini</option><option value="Lesotho">Lesotho</option><option value="Zambia">Zambia</option><option value="Malawi">Malawi</option><option value="Angola">Angola</option><option value="Tanzania">Tanzania</option><option value="Kenya">Kenya</option><option value="Ethiopia">Ethiopia</option><option value="Somalia">Somalia</option><option value="Madagascar">Madagascar</option><option value="Yemen">Yemen</option><option value="Oman">Oman</option><option value="Saudi Arabia">Saudi Arabia</option><option value="" disabled>——————</option><option value="Cultivated origin">Cultivated origin (not from the wild)</option></select></label>
         <label class="wide gps-field">Exact place or GPS <small>(optional)</small>
           <span class="gps-row" id="gpsRow"><input id="gps" placeholder="e.g. -32.35, 22.58 or the farm name" autocomplete="off"><button type="button" id="gpsHere" class="btn secondary">📍 Use where I am</button></span>
         </label>
         <label class="checkline wide"><span><input type="checkbox" id="sensitiveLocality"> <strong>Hide the exact place (rare or endangered plant)</strong></span><small>The GPS or place is blurred on screen and left out of the Excel table and shared lists. Your own backup keeps it.</small></label>
-        <label class="adv">Family<input id="family" list="familyList" placeholder="Filled in from the genus" autocomplete="off"><datalist id="familyList"></datalist></label>
-        <label class="wide adv">Accepted name / synonym<input id="acceptedName" placeholder="e.g. Haworthiopsis attenuata"></label>
+        <label class="adv">Family<input id="family" list="familyList" placeholder="Apocynaceae" autocomplete="off"><datalist id="familyList"></datalist></label>
+        <label class="wide adv">Accepted name / synonym<input id="acceptedName" placeholder="e.g. Synonym of Orbea sprengeri"></label>
         <div class="wide section-divider adv"><span>LEGAL &amp; CONSERVATION</span></div>
         <label class="adv">Source / legality
           <select id="sourceLegality">
@@ -615,10 +544,10 @@
       <div class="formgrid">
         <label>Photo type (for camera &amp; gallery)
           <select id="photoLabel">
-            <option value="Flower">Flower</option>
-            <option value="Macro close-up">Macro close-up (high resolution)</option>
-            <option value="Whole plant">Whole plant</option>
-            <option value="Side view">Side view</option>
+            <option value="Flower face">Flower face</option>
+            <option value="Corona macro">Corona macro (high resolution)</option>
+            <option value="Side / tube">Side / tube</option>
+            <option value="Stem / habit">Stem / habit</option>
             <option value="Label / tag">Label / tag</option>
             <option value="General">General</option>
           </select>
@@ -633,15 +562,15 @@
         </div>
         <div class="wide">
           <div id="photoGallery" class="photo-gallery"></div>
-          <small>Photos are stored offline on this device. Macro close-ups are kept at higher resolution so spines, hairs and leaf windows stay sharp when you zoom in. Tap a photo to inspect it.</small>
+          <small>Photos are stored offline on this device. Corona macro photos are kept at higher resolution so the corona and hairs stay sharp when you zoom in. Tap a photo to inspect it.</small>
         </div>
         <details class="wide macro-tips">
-          <summary>🔬 Macro photography tips</summary>
+          <summary>🔬 Macro photography tips for corona detail</summary>
           <ul>
-            <li>Use your phone's macro mode (or a clip-on macro lens) and fill the frame with the flower, spines or leaf surface.</li>
-            <li>Tap the screen where you want it sharp, then hold still — rest the phone on the pot rim.</li>
-            <li>Use soft side-light (not direct sun or flash) to show spines, hairs, ribs and leaf windows.</li>
-            <li>For each plant take a whole-plant photo, a flower photo and a close-up. Photograph the same plant every year to record its growth.</li>
+            <li>Use your phone's macro mode (or a clip-on macro lens) and fill the frame with the corona.</li>
+            <li>Tap the screen on the corona to focus, then hold still — rest the phone on the pot rim.</li>
+            <li>Use soft side-light (not direct sun or flash) to show the shape of the lobes and papillae.</li>
+            <li>Take three shots: flower face, corona macro, and side view of the tube. These are what identification keys compare.</li>
             <li>Include the plant label in one photo so the photo can always be matched to the right pot.</li>
           </ul>
         </details>
@@ -650,7 +579,7 @@
           <div id="flowerLogList" class="flower-log"></div>
           <div class="flower-add">
             <label>Date<input id="fDate" type="date"></label>
-            <label class="grow">Note<input id="fNote" placeholder="e.g. 3 flowers open, bees visiting"></label>
+            <label class="grow">Note<input id="fNote" placeholder="e.g. 3 buds open, strong scent, flies visiting"></label>
             <button type="button" id="addFlowerEvent" class="btn secondary">＋ Log flowering</button>
           </div>
         </div>
@@ -729,9 +658,9 @@
   <div class="flower-body">
     <div id="flowerShots" class="photo-gallery"></div>
     <div class="shot-buttons">
-      <button type="button" class="btn secondary" data-shot="Flower">📷 Flower</button>
-      <button type="button" class="btn secondary" data-shot="Macro close-up">🔬 Macro close-up</button>
-      <button type="button" class="btn secondary" data-shot="Whole plant">📷 Whole plant</button>
+      <button type="button" class="btn secondary" data-shot="Flower face">📷 Flower face</button>
+      <button type="button" class="btn secondary" data-shot="Corona macro">🔬 Corona macro</button>
+      <button type="button" class="btn secondary" data-shot="Side / tube">📷 Side / tube</button>
     </div>
     <div class="formgrid flat">
       <label>Date<input id="flowerDate" type="date"></label>
@@ -747,6 +676,110 @@
 <input type="file" id="captureInput" accept="image/*" capture="environment" class="hidden">
 <input type="file" id="eventPhotoInput" accept="image/*" multiple class="hidden">
 
+<!-- ============ UNLOCK ============ -->
+<dialog id="unlockDialog" class="unlock-dialog">
+  <div class="dialoghead">
+    <div><p class="eyebrow">FULL LICENCE</p><h2 id="unlockTitle">Remove the demo label</h2></div>
+    <button type="button" class="close" id="closeUnlock" aria-label="Close">×</button>
+  </div>
+  <div class="unlock-body hidden" id="unlockDone">
+    <div class="unlock-success">✓</div>
+    <h3 id="unlockDoneTitle"></h3>
+    <p id="unlockDoneText"></p>
+    <p>To use your licence on another phone or PC, open your unlock link on that device, or paste the same unlock code there.</p>
+    <div id="sampleChoice" class="hidden">
+      <p>The sample plants are still here. Remove them now? Your own plants are not touched.</p>
+      <div class="btn-row">
+        <button type="button" id="removeSamples" class="btn primary">Remove sample plants</button>
+        <button type="button" id="keepSamples" class="btn secondary">Keep them for now</button>
+      </div>
+    </div>
+  </div>
+  <div class="unlock-body" id="unlockBuy">
+    <div class="price-tag"><strong class="price"></strong><span>once-off · no subscription</span></div>
+    <ul class="unlock-list">
+      <li>Removes the demo label from the app, your printed pot labels and the Word plant list.</li>
+      <li>Shows “Licensed to” with your name in the app and on your plant list.</li>
+      <li>Use it on your own phone, tablet and PC.</li>
+      <li>Your plants are not touched: everything you recorded stays.</li>
+    </ul>
+    <ol class="unlock-steps">
+      <li>
+        <strong id="payTitle"></strong>
+        <dl id="payDetails" class="licence-bank"></dl>
+        <p id="payNotReady" class="not-ready hidden">Payment details are not set up yet. Ask the person who shared the app with you how to pay.</p>
+      </li>
+      <li>
+        <strong>Send your proof of payment</strong>
+        <small id="popNote"></small>
+        <div id="proofActions" class="btn-row hidden"></div>
+      </li>
+      <li>
+        <strong>You will receive an unlock link and code.</strong>
+        <small>Tap the link on this device, or paste the code below. It is fine if the code is split over several lines.</small>
+        <textarea id="unlockCode" rows="3" placeholder="Paste your unlock code or link here" autocomplete="off" spellcheck="false"></textarea>
+        <p id="unlockStatus" class="unlock-status" role="status"></p>
+      </li>
+    </ol>
+    <p class="terms-note" data-i18n="termsNote">By buying a licence you agree to the <button type="button" class="linkbtn inline" data-open-terms>terms &amp; conditions</button>.</p>
+  </div>
+  <div class="dialogactions">
+    <span></span>
+    <button type="button" id="cancelUnlock" class="btn secondary">Close</button>
+    <button type="button" id="doUnlock" class="btn primary">Unlock</button>
+  </div>
+</dialog>
+
+<!-- ============ TERMS & CONDITIONS ============ -->
+<dialog id="termsDialog" class="wide-dialog terms-dialog">
+  <div class="dialoghead">
+    <div><p class="eyebrow">THE SMALL PRINT</p><h2>Terms &amp; conditions</h2></div>
+    <button type="button" class="close" id="closeTerms" aria-label="Close">×</button>
+  </div>
+  <div class="terms-body">
+    <div data-i18n="terms">
+      <p class="terms-date">Effective date: 5 December 2026</p>
+      <p>These terms apply to the Stapeliad Collector app (“the app”). By using the app you agree to them. If you do not agree, please do not use the app.</p>
+      <h3>1. Who owns the app</h3>
+      <p>The app, its design, text, plant list and artwork are © 2026 Henry van der Schyff. You may use the demo copy free of charge for your own plant collection and share the link with other collectors. You may not copy, sell, rebrand or publish the app or its plant list as your own without written permission.</p>
+      <h3>2. Paid licence</h3>
+      <p>The demo copy works fully but shows a demo label. A once-off licence fee, shown in the app, removes the label and shows “Licensed to” with your name. Payment is by EFT; your unlock link and code are sent to you once the payment has been received. Your unlock code is personal: you may use it on your own phones and computers, but you may not share or sell it. A code that has been shared may be cancelled in a future version. If your code does not work, contact the developer.</p>
+      <h3>3. Your data and privacy</h3>
+      <ul>
+        <li>The app has no accounts and does no tracking or advertising. Your plants, photos, notes and treatments are saved <strong>only on your own device</strong>; they are not sent to the developer or anyone else.</li>
+        <li>The camera is used only when you take a plant photo or scan a label. Photos stay on your device.</li>
+        <li>Your name, if you add it, is shown only in the app and in files you choose to export.</li>
+        <li>The name and contact details you send with your proof of payment are used only to issue your licence and, if needed, to send it again.</li>
+        <li>Backups, plant lists and tables you export or share are your responsibility. Shared plant lists leave out codes, localities, notes, permits and photos, but check what you send.</li>
+        <li>Because the developer holds none of your plant records, the developer cannot see, recover or delete your data for you. You control it on your device.</li>
+      </ul>
+      <h3>4. Keep your own backups</h3>
+      <p>Data can be lost if you clear your browser, remove the app, change or lose your phone, or if the device fails. Make regular backups with <em>Back up now</em> and keep a copy on another device. The developer is not responsible for lost records or photos.</p>
+      <h3>5. Plant information is a guide only</h3>
+      <p>The plant list, accepted names, growing guide and tips are general information for hobby growers. They may be incomplete or out of date, and they are not professional horticultural, botanical or scientific advice. Check names and identifications against a current reference.</p>
+      <h3>6. Pesticides and treatments</h3>
+      <p>The treatment log is a record-keeping tool only; the app does not recommend any product. Always read and follow the product label, use only products registered for that use in South Africa, wear protective equipment and keep chemicals away from children and animals.</p>
+      <h3>7. Permits, CITES and the law</h3>
+      <p>You are responsible for obeying the law about the plants you collect, keep, propagate, sell, trade or send, including provincial nature-conservation permits and CITES. The CITES reminders in the app may be incomplete or out of date and are not legal advice. Never remove plants from the wild without the required permits and the landowner’s permission.</p>
+      <h3>8. No warranty</h3>
+      <p>The app is provided “as is”, without any warranty that it will be error-free, always available or suitable for a particular purpose. It may change or stop working, for example when browsers change.</p>
+      <h3>9. Limitation of liability</h3>
+      <p>As far as the law allows, the developer is not liable for any loss or damage arising from your use of the app, including lost data, plant losses, fines or penalties, or decisions you make based on information in the app. Nothing in these terms limits any right you have that cannot be excluded by law.</p>
+      <h3>10. Other people’s content</h3>
+      <p>Names of suppliers, products or places mentioned in the app are for information only and are not endorsements. Contact details may change.</p>
+      <h3>11. Changes to these terms</h3>
+      <p>These terms may be updated in a new version of the app. The effective date above shows the current version. If you keep using the app after a change, the updated terms apply.</p>
+      <h3>12. Governing law</h3>
+      <p>These terms are governed by the laws of the Republic of South Africa.</p>
+    </div>
+    <p id="termsContact" class="terms-contact hidden"></p>
+  </div>
+  <div class="dialogactions">
+    <span></span>
+    <button type="button" id="closeTerms2" class="btn primary">Close</button>
+  </div>
+</dialog>
+
 <!-- ============ CAMERA ============ -->
 <dialog id="cameraDialog" class="camera-dialog">
   <div class="dialoghead">
@@ -756,20 +789,69 @@
   <div class="camera-stage" id="cameraStage">
     <video id="cameraVideo" playsinline muted autoplay></video>
     <div class="camera-guide hidden" id="macroGuide"></div>
-    <span class="camera-mode" id="cameraMode">Flower</span>
+    <span class="camera-mode" id="cameraMode">Flower face</span>
     <div class="camera-flash" id="cameraFlash"></div>
+    <div class="steady-ring hidden" id="steadyRing" aria-live="polite">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" class="track"/><circle cx="50" cy="50" r="44" class="fill" id="steadyFill"/></svg>
+      <span id="steadyTxt">Hold still…</span>
+    </div>
   </div>
   <div class="camera-controls">
     <div class="seg cam-seg" role="group" aria-label="Photo type">
-      <button type="button" data-cam-label="Flower">Flower</button>
-      <button type="button" data-cam-label="Macro close-up">🔬 Macro</button>
-      <button type="button" data-cam-label="Whole plant">Whole plant</button>
-      <button type="button" data-cam-label="Side view">Side</button>
+      <button type="button" data-cam-label="Flower face">Flower</button>
+      <button type="button" data-cam-label="Corona macro">🔬 Macro</button>
+      <button type="button" data-cam-label="Side / tube">Side / tube</button>
+      <button type="button" data-cam-label="Stem / habit">Stem</button>
     </div>
     <div class="cam-sliders">
       <label id="zoomWrap" class="hidden">Zoom <input type="range" id="camZoom" step="0.1"></label>
       <label id="focusWrap" class="hidden">Focus <span class="range-ends">near</span><input type="range" id="camFocus" step="0.001"><span class="range-ends">far</span></label>
       <button type="button" id="camTorch" class="smallbtn hidden">💡 Light</button>
+    </div>
+    <div class="cam-opts">
+      <button type="button" id="camEnhance" class="smallbtn toggle" aria-pressed="true">✨ Enhance: On</button>
+      <button type="button" id="camSteady" class="smallbtn toggle" aria-pressed="true">✋ Steady shot: On</button>
+      <button type="button" id="camTimer" class="smallbtn toggle" aria-pressed="false">⏱ 2 s timer: Off</button>
+    </div>
+    <div class="cam-style adv" id="camStyleWrap">
+      <label>Look
+        <select id="camStyle">
+          <option value="auto">Natural (recommended)</option>
+          <option value="crisp">Extra crisp detail</option>
+          <option value="rich">Rich colour</option>
+          <option value="dark">Dark background</option>
+          <option value="green">Green fix — display only, not for ID</option>
+        </select>
+      </label>
+      <label>Strength <input type="range" id="camAmount" min="0" max="100" step="5" value="100"></label>
+    </div>
+    <p id="camExpNote" class="cam-note hidden">Exposure is set a little darker so white and yellow flowers keep their detail.</p>
+    <p id="camHint" class="treatnote cam-hint" aria-live="polite"></p>
+    <div class="cam-review hidden" id="camReview" role="dialog" aria-modal="true" aria-label="Review photo">
+      <div class="rv-top">
+        <button type="button" class="rv-x" id="rvClose" aria-label="Close">✕</button>
+        <span id="rvCount">Photo 1 of 1</span>
+        <span class="rv-zoomctl">
+          <button type="button" id="rvOut" aria-label="Zoom out">−</button>
+          <button type="button" id="rvIn" aria-label="Zoom in">＋</button>
+        </span>
+      </div>
+      <div class="rv-stage" id="rvStage">
+        <img id="rvImg" alt="Photo just taken" draggable="false">
+        <button type="button" class="rv-nav prev" id="rvPrev" aria-label="Previous photo">‹</button>
+        <button type="button" class="rv-nav next" id="rvNext" aria-label="Next photo">›</button>
+        <span class="rv-tip" id="rvTip">Pinch or double-tap to zoom</span>
+      </div>
+      <div class="rv-bottom">
+        <div class="rv-seg" id="rvSeg" role="group" aria-label="Which version">
+          <button type="button" id="rvEnh" aria-pressed="true">✨ Enhanced</button>
+          <button type="button" id="rvOrig" aria-pressed="false">Original</button>
+        </div>
+        <div class="rv-actions">
+          <button type="button" class="btn rv-del" id="rvDelete">🗑 Delete</button>
+          <button type="button" class="btn rv-keep" id="rvKeep">✓ Keep</button>
+        </div>
+      </div>
     </div>
     <p id="cameraStatus" class="treatnote"></p>
     <div id="camThumbs" class="flower-thumbs"></div>
@@ -827,7 +909,7 @@
     <video id="scanVideo" playsinline muted class="hidden"></video>
     <p id="scanStatus" class="treatnote"></p>
     <div class="flower-add">
-      <label class="grow">Or type the plant code<input id="scanManual" placeholder="e.g. ALO-FER-0012" autocomplete="off" spellcheck="false"></label>
+      <label class="grow">Or type the plant code<input id="scanManual" placeholder="e.g. STA-GIG-0012" autocomplete="off" spellcheck="false"></label>
       <button type="button" id="scanGo" class="btn primary">Open plant</button>
     </div>
   </div>
@@ -905,89 +987,6 @@
     <span></span>
     <button type="button" id="cancelProductEdit" class="btn secondary hidden">Cancel edit</button>
     <button type="button" id="saveProduct" class="btn primary">＋ Add product</button>
-  </div>
-</dialog>
-
-<!-- ============ LICENCE ============ -->
-<dialog id="licenceDialog">
-  <div class="dialoghead">
-    <div><p class="eyebrow">FULL LICENCE</p><h2 id="licenceTitle">Remove the demo label</h2></div>
-    <button type="button" class="close" id="closeLicence" aria-label="Close">×</button>
-  </div>
-  <div class="licence-body">
-    <div id="licenceDone" class="licence-done hidden">
-      <p class="licence-name">✓ <span id="licenceDoneText"></span></p>
-      <p>To use your licence on another phone or PC, open your unlock link on that device, or paste the same unlock code below.</p>
-    </div>
-    <div id="licenceSteps">
-      <p id="licenceIntro"></p>
-      <ol class="licence-steps">
-        <li><strong id="licenceStep1"></strong>
-          <dl id="licenceBank" class="licence-bank"></dl>
-          <p id="licenceNoBank" class="treatnote hidden">Payment details are not set up yet. Ask the person who shared the app with you how to pay.</p>
-        </li>
-        <li><span data-i18n="licStep2"><strong>Send your proof of payment</strong> and the name you want on the licence<span id="licenceProofTo"></span>.</span>
-          <div id="licenceProofActions" class="btn-row licence-proof hidden"></div>
-        </li>
-        <li data-i18n="licStep3"><strong>You will receive an unlock link and code.</strong> Tap the link on this device, or paste the code below.</li>
-      </ol>
-    </div>
-    <label class="licence-input">Unlock code<textarea id="licenceCode" rows="3" placeholder="Paste your unlock code or link here" autocomplete="off" spellcheck="false"></textarea></label>
-    <p id="licenceStatus" class="namecheck" role="status"></p>
-  </div>
-  <div class="dialogactions">
-    <span></span>
-    <button type="button" id="licenceCancel" class="btn secondary">Close</button>
-    <button type="button" id="licenceUnlock" class="btn primary">Unlock</button>
-  </div>
-</dialog>
-
-<!-- ============ TERMS & CONDITIONS ============ -->
-<dialog id="termsDialog" class="wide-dialog">
-  <div class="dialoghead">
-    <div><p class="eyebrow">THE SMALL PRINT</p><h2>Terms &amp; conditions</h2></div>
-    <button type="button" class="close" id="closeTerms" aria-label="Close">×</button>
-  </div>
-  <div class="terms-body">
-    <div data-i18n="terms">
-      <p class="terms-date">Effective date: 29 November 2026</p>
-      <p>These terms apply to the Succulent &amp; Cactus Collector app (“the app”). By using the app you agree to them. If you do not agree, please do not use the app.</p>
-      <h3>1. Who owns the app</h3>
-      <p>The app, its design, text, plant list and artwork are © 2026 Henry van der Schyff. You may use the demo copy free of charge for your own plant collection and share the link with other collectors. You may not copy, sell, rebrand or publish the app or its plant list as your own without written permission.</p>
-      <h3>2. Paid licence</h3>
-      <p>The demo copy works fully but shows a demo label. A once-off licence fee, shown in the app, removes the label and shows “Licensed to” with your name. Your unlock code is personal. One licence covers all your own devices: phone, tablet, laptop and PC. To use it on another device, open the app’s web address there and enter the same code, or restore a backup (the licence is included). Your plants are not copied between devices automatically; use <em>Back up now</em> and <em>Restore from a backup</em> to move them. You may not share or sell your code. A code that has been shared may be cancelled in a future version. If your code does not work, contact the developer.</p>
-      <h3>2a. Your data and privacy</h3>
-      <ul>
-        <li>The app has no accounts and does no tracking or advertising. Your plants, photos, notes and treatments are saved <strong>only on your own device</strong>; they are not sent to the developer or anyone else.</li>
-        <li>The camera is used only when you take a plant photo or scan a label. Photos stay on your device.</li>
-        <li>Your name, if you add it, is shown only in the app and in files you choose to export.</li>
-        <li>Backups, plant lists and tables you export or share are your responsibility. Shared plant lists leave out codes, localities, notes, permits and photos, but check what you send.</li>
-        <li>Because the developer holds none of your personal information, the developer cannot see, recover or delete your data for you. You control it on your device.</li>
-      </ul>
-      <h3>3. Keep your own backups</h3>
-      <p>Data can be lost if you clear your browser, remove the app, change or lose your phone, or if the device fails. Make regular backups with <em>Back up now</em> and keep a copy on another device. The developer is not responsible for lost records or photos.</p>
-      <h3>4. Plant information is a guide only</h3>
-      <p>The plant list, accepted names, growing guide and tips are general information for hobby growers. They may be incomplete or out of date, and they are not professional horticultural, botanical or scientific advice. Check names and identifications against a current reference.</p>
-      <h3>5. Pesticides and treatments</h3>
-      <p>The treatment log is a record-keeping tool only; the app does not recommend any product. Always read and follow the product label, use only products registered for that use in South Africa, wear protective equipment and keep chemicals away from children and animals. Euphorbia sap is poisonous: handle with care.</p>
-      <h3>6. Permits, CITES and invasive plants</h3>
-      <p>You are responsible for obeying the law about the plants you collect, keep, propagate, sell, trade or send, including provincial nature-conservation permits, CITES, and South Africa’s National Environmental Management: Biodiversity Act (NEMBA) and its Alien &amp; Invasive Species Lists. The CITES and invasive-species warnings in the app are reminders only. They may be incomplete or out of date and are not legal advice. Never remove plants from the wild without the required permits and the landowner’s permission.</p>
-      <h3>7. No warranty</h3>
-      <p>The app is provided “as is”, without any warranty that it will be error-free, always available or suitable for a particular purpose. It may change or stop working, for example when browsers change.</p>
-      <h3>8. Limitation of liability</h3>
-      <p>As far as the law allows, the developer is not liable for any loss or damage arising from your use of the app, including lost data, plant losses, fines or penalties, or decisions you make based on information in the app. Nothing in these terms limits any right you have that cannot be excluded by law.</p>
-      <h3>9. Other people’s content</h3>
-      <p>Names of suppliers, products or places mentioned in the app are for information only and are not endorsements. Contact details may change.</p>
-      <h3>10. Changes to these terms</h3>
-      <p>These terms may be updated in a new version of the app. The effective date above shows the current version. If you keep using the app after a change, the updated terms apply.</p>
-      <h3>11. Governing law</h3>
-      <p>These terms are governed by the laws of the Republic of South Africa.</p>
-    </div>
-    <p id="termsContact" class="hidden"></p>
-  </div>
-  <div class="dialogactions">
-    <span></span>
-    <button type="button" id="closeTerms2" class="btn primary">Close</button>
   </div>
 </dialog>
 

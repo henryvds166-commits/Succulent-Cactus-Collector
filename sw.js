@@ -1,23 +1,25 @@
-const CACHE_PREFIX = 'succulent-cactus-collector-';
-const CACHE_NAME = CACHE_PREFIX + 'v1.1.1'; // bump this whenever files change so phones update
+const CACHE_NAME = 'stapeliad-collector-v1.6.9-r3';
 const APP_SHELL = [
   './',
   './index.html',
   './styles.css',
   './config.js',
-  './app.js',
-  './qr.js',
   './i18n.js',
   './licence.js',
+  './app.js',
+  './enhance-engine.js',
+  './enhance-worker.js',
+  './qr.js',
   './checklist.js',
   './manifest.webmanifest',
-  './cover.jpg',
+  './research-cover.jpg',
   './cover-af.jpg',
   './favicon-64.png',
   './brand-icon.jpg',
   './icon-192.png',
   './icon-512.png',
   './icon-maskable-512.png',
+  './apple-touch-icon.png',
   './sample-import.json',
   './example-plant.js'
 ];
@@ -31,7 +33,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k.startsWith(CACHE_PREFIX) && k !== CACHE_NAME).map((k) => caches.delete(k)))
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
     ).then(() => self.clients.claim())
   );
 });
