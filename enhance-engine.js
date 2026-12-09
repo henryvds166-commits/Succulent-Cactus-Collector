@@ -1,4 +1,4 @@
-// Stapeliad Collector - photo enhancement engine (natural colour). Used by enhance-worker.js.
+// Succulent & Cactus Collector - photo enhancement engine (natural colour). Used by enhance-worker.js.
 // render(rgba, w, h, preset, amount) -> new Uint8ClampedArray RGBA
 const ENGINE = (() => {
   const clamp = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
@@ -227,7 +227,8 @@ const LOOKS = (() => {
     Sharpness: 70, SharpenRadius: 1.0, SharpenDetail: 40, SharpenEdgeMasking: 50, LuminanceSmoothing: 10, ColorNoiseReduction: 25 };
   const macro = { ...natural, Texture: 55, Clarity2012: 25, Dehaze: 15, Sharpness: 85, SharpenDetail: 55, SharpenEdgeMasking: 35, LuminanceSmoothing: 5 };
   const stem = { ...natural, Texture: 28, Clarity2012: 18, Dehaze: 10, Vibrance: 8 };
-  const byLabel = (label) => (label === 'Corona macro' ? macro : label === 'Stem / habit' ? stem : natural);
+  // Succulent & Cactus Collector photo types: macro close-ups get the most detail, whole-plant photos a gentler touch.
+  const byLabel = (label) => ((label === 'Macro close-up' || label === 'Corona macro') ? macro : (label === 'Whole plant' || label === 'Stem / habit') ? stem : natural);
   const styles = {
     auto: (label) => ({ p: byLabel(label), curve: CURVE }),
     crisp: () => ({ p: { ...macro, Texture: 60, Clarity2012: 28, Dehaze: 18, Sharpness: 90 }, curve: CURVE }),
@@ -257,7 +258,7 @@ function enhance(rgba, w, h, opts) {
   const style = LOOKS[opts.style] ? opts.style : 'auto';
   const look = LOOKS[style](opts.label || '');
   const m = measure(rgba, w * h);
-  const target = opts.label === 'Stem / habit' ? 0.42 : 0.45;
+  const target = (opts.label === 'Whole plant' || opts.label === 'Stem / habit') ? 0.42 : 0.45;
   let ev = Math.log2(lin(target) / Math.max(lin(Math.max(m.median, 0.02)), 1e-4)) * 0.85;
   ev = Math.max(-1.6, Math.min(0.8, ev));
   if (Math.abs(ev) < 0.08) ev = 0;

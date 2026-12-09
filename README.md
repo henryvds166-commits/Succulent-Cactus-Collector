@@ -1,231 +1,63 @@
-# Stapeliad Collector — Version 1.6.9
+# Succulent & Cactus Collector — Version 2.0
 
-*(formerly Stapeliads Research Explorer)*
+## New in v2.0
+**Better photos (from Stapeliad Collector v1.6.8–1.6.9, using this app's own photo types)**
+- **Photo enhance:** brightness, colour and sharpness are improved after each shot. It runs in the background, so the camera doesn't freeze. Tap a photo to compare Enhanced and Original, then keep or delete it.
+- **Steady shot:** the camera waits until the phone is still. **Macro burst** takes 4 shots and keeps the sharpest. There is also a **2-second timer** and slightly darker exposure, so pale flowers and white spines don't burn out.
+- **Phone camera app** button (light blue) for phones where the built-in camera is poor, with a short tip.
+- **Faster with big collections:** small 320 px thumbnails are used on the cards, and the plant groups open as you scroll. 500 plants open in under half a second. Thumbnails are left out of backups, so backups stay small.
 
-## What's new in v1.6.9 — fast with big collections
-Tested with 250 plants with photos on a mid-range Android phone (simulated speed):
-- **Small thumbnails on the plant cards.** Each photo now also gets a small 320 px preview (about 11 KB). The plant list shows these instead of the full photos; the full photo still opens when you tap it. Worst pause when clearing a search: **1.9 s → 0.1 s**; scrolling the whole list has no pauses; the app opens in about 0.6 s.
-- **Groups open on demand.** Plants in a closed genus group are only drawn when you open it.
-- **No more double copy of the first photo.** Every plant stored its first photo twice (an old v1.1 field). It is now stored once, which makes the app's storage and **new backups smaller** — up to almost half for plants with one photo.
-- **Thumbnails are left out of backups** (they are rebuilt automatically after a restore), so backups don't grow.
-- **First open after updating:** the app quietly makes thumbnails for your existing photos in the background (about a minute for a few hundred photos). You can keep using it meanwhile; the list may pause briefly until it is done. Nothing is deleted or changed in your photos.
-- **Check each photo before you keep it (r3).** In the camera, tap a photo in the strip below to open it full screen: **pinch, double-tap or ＋/−** to zoom in on the corona, drag to look around, **‹ ›** to go through the photos you just took, **✨ Enhanced / Original** to compare, then **✓ Keep** or **🗑 Delete**. A deleted photo is removed from the plant (or flowering record) straight away.
-- **Camera light fix (r2):** turning 💡 Light on or off no longer cancels the macro focus and zoom, and changing photo type keeps the light as you set it. (The light button only appears on phones whose browser can control the flash.)
-- Photo sizes are unchanged (1200 px, macros 2400 px): tests showed smaller photos would only save storage, not speed, and they soften the finest corona detail.
+**Easier for beginners**
+- **Common names:** about 150 English and Afrikaans names (jade plant / plakkie, spekboom, kokerboom, turksvy, string of pearls, living stones…). They show under the scientific name on each card and work in the search box.
+- **Quick find** when adding a plant: type any name ("spekboom", "jade", "bunny ears") and tap the match. Genus, species and family are filled in for you.
+- **Growing season:** summer and winter growers are filled in automatically from the genus. Each potted plant shows "💧 Growing — water when dry" or "💤 Resting — keep almost dry" for the current month (southern hemisphere; set `hemisphere: 'north'` in config.js to swap).
+- **Watering and feeding reminders:** the reminder list now has 💧 Watering and 🌱 Feeding as well as pests and fungus. No product is needed.
 
----
+**For serious collectors**
+- **Sort** the collection by Name, Newest first or Recently flowered. The choice is remembered.
 
-# Version 1.6.8 notes
+Same as before: the separate database (the Stapeliad app's plants are never touched), the unlock codes (codes from v1.0/v1.1 still work), English/Afrikaans, and all v1.1 features.
 
-## What's new in v1.6.8 — better photos without any editing
-- **✨ Enhance (on by default).** Every photo you take or add from the gallery is cleaned up automatically: clearer detail, less haze, and **automatic brightness** — over-bright photos are brought down and dark ones lifted. **Colours stay true** (no colour shifts), so colour forms and stem colours remain a reliable record. Corona macros get the most fine detail (hairs, papillae); stem / habit photos a gentler touch.
-- **Compare before you keep it.** In the camera, tap a photo in the strip to switch between the enhanced photo and the original. Whichever is showing when you tap **Done** is saved. Only one copy is kept, so backups don't grow.
-- **A little darker in the camera.** Where the phone allows it, the in-app camera now shoots about ⅔ stop darker for flowers and macros (⅓ stop for stems) so white and yellow flowers keep their detail instead of burning out.
-- **✋ Steady shot (on by default).** Tap ● Take photo and the app waits until the phone is held still, then takes the photo itself (a green ring fills while you steady). Tap again to take it at once.
-- **Macro: sharpest of 4.** In 🔬 Macro mode the app takes four quick frames and keeps the sharpest one.
-- **Blur warning.** If the phone moved while the photo was taken: *“The phone moved while taking this one, so it may be blurry. Take another?”*
-- **⏱ 2 s timer** for plants on a table or tripod.
-- **Advanced features → Look:** Natural (recommended), Extra crisp detail, Rich colour, Dark background, and *Green fix — display only, not for ID*, with a Strength slider. In simple mode the app always uses Natural.
-- Photos are enhanced on the device (in `enhance-worker.js`); nothing is uploaded. Settings for all of the above are in `config.js`. Switching ✨ Enhance off brings back the v1.6.7 behaviour exactly. Excel imports are not changed.
+## New in v1.1 (features from Stapeliad Collector v1.6–v1.6.7)
+- **Install help:** an install bar with steps for Android, iPhone, PC and Mac, and a "Put the app on my phone or computer" button if someone tapped "Not now". Inside Facebook/Instagram the red "open in your browser" bar shows instead.
+- **Show me an example:** adds one sample plant (golden barrel cactus) that can be removed again.
+- **Where it grows in the wild:** a pick-list of SA provinces, African countries and islands, and the cactus countries of the Americas. Optional GPS with "Use where I am", and "Hide the exact place" for rare or endangered plants (blurred on screen and left out of the Excel table and shared lists).
+- **How many plants of this one?** and **Colour variation / form** (variegated, crested, monstrose, flower and spine colours).
+- **Import my Excel list:** Excel (.xlsx) or CSV, including pictures placed in the cells. Imported photos are made smaller (900 pixels) to save space.
+- **Quick help:** the same plant in different colours, more than one pot, moving plants between phone and PC.
+- **WhatsApp backups:** "Send backup to WhatsApp", with step-by-step help. Restore accepts the file whatever its ending.
+- **For sale:** a For sale button on each plant card, a Word list of plants for sale, and "Send sale list to WhatsApp" with the heading "Succulents & cacti – [your name]'s plants for sale".
+- **Resources:** websites, societies and books for succulent and cactus collectors, in a list that opens and closes.
 
----
+The v1.0 features below are all kept, including the free Frandsen book card, the Facebook/Instagram warning bar and the Welcome guide button.
 
-# Version 1.6.7 notes
 
-## What's new in v1.6.7 — plants for sale
-- **🛒 For sale? button on every plant card.** Tap it, choose **Yes** or **No**, and set **how many** are for sale with − / +. The button then shows e.g. *🛒 For sale ×2*. The same choice is in the plant form (*🛒 For sale* and *How many for sale?*).
-- **Export plants for sale (Word)** in *Share a plant list*: a Word document titled *Plants for sale* (Afrikaans: *Plante te koop*) with only the plants marked for sale, grouped by genus, with colour form and how many are available. Each colour form is listed separately. No prices are included — agree them with each buyer.
-- **Send sale list to WhatsApp** (green button next to the Word export): opens WhatsApp with the sale list ready as a message — genus in bold, names in italics, colour form and how many are available. Choose a chat or buyers' group and send. Very long lists are copied so they can be pasted. The heading uses your name from *Add your name*, e.g. *Stapeliads – Henry's plants for sale* (Afrikaans: *… se plante te koop*).
-- For-sale choices are kept in backups and the Excel table.
+An offline collection manager for succulents and cacti, focused on southern Africa. Based on Stapeliad Collector v1.5 by Henry van der Schyff, with the same tools: plant records, photos and macro camera, flowering log, pests and treatments, lost plants, wishlist, backups, Word plant list, labels with QR codes, and simple / advanced mode.
 
----
+## What's new
+- **New name and its own storage.** It runs as a separate app next to Stapeliad Collector: its own database, its own offline cache and its own home-screen icon. The two apps never touch each other's plants, even on the same phone.
+- **Afrikaans.** The home page shows its own Afrikaans cover (cover-af.jpg). Tap **English / Afrikaans** at the top. The choice is remembered on the device. Plant names, your notes and saved data stay as they are. Translations are in `i18n.js` if anything needs changing.
+- **New built-in plant list (about 1,290 names in 163 genera)**, grouped by plant group in the genus list:
+  Cacti · Aloes & relatives · Haworthias · Mesembs (vygies) & living stones · Crassula family · Euphorbias · Stapeliads & Ceropegia (trimmed to the commonly grown species) · Caudiciforms, bulbs & shrubby succulents · Other succulents.
+  Any other name can still be typed in. Edit `checklist.js` to add species.
+- **Family filled in automatically** from the genus (Cactaceae, Aizoaceae, Asphodelaceae…).
+- **Plant group filter** on the home screen.
+- **Legal reminders:** the CITES field is suggested for cacti, aloes, succulent euphorbias, Hoodia, Pachypodium, Anacampseros and Welwitschia (with Appendix I species marked), and plants on South Africa's NEMBA Alien & Invasive Species Lists (e.g. many Opuntia, Cylindropuntia, Harrisia, Cereus jamacaru, Agave americana, Kalanchoe delagoensis) show a red warning and an "⚠ Invasive (NEMBA)" tag. These are reminders only: always check the current lists.
+- **Name updates:** synonyms such as *Aloe dichotoma → Aloidendron dichotomum*, *Haworthia fasciata → Haworthiopsis fasciata*, *Echinocactus grusonii → Kroenleinia grusonii* and *Sansevieria → Dracaena* are suggested in "Accepted name".
+- **New growing guide** for succulents and cacti (summer vs winter growers, Highveld frost and hail, mixes per plant group).
+- **Photo types** are now Flower, Macro close-up, Whole plant and Side view. Loss causes include Hail damage.
 
-# Version 1.6.6 notes
+- **Terms & conditions** (English and Afrikaans), linked from the footer and the welcome card. Add your e-mail address as `contactEmail` in `config.js` to show a contact line under the terms.
 
-## What's new in v1.6.6 — moving backups with WhatsApp
-- **New backup help:** *How do I move my backup between my phone and PC? (WhatsApp)* — short steps for phone → PC and PC → phone using WhatsApp's **Message yourself** chat (with the extra iPhone *Save to Files* step). Also in **Quick help**: *Move my plants between phone and PC?*
-- **Restore always finds the file:** *Restore from a backup* now lists every file, so a backup received through WhatsApp is never greyed out on Android — even if WhatsApp renamed it or dropped the .json ending. Choosing a file that is not a backup gives a clear message instead of an error.
-- **Send backup to WhatsApp** button (green, under *Back up now*): on a phone it opens the share menu with the backup attached — choose WhatsApp › Message yourself. On a PC without a share menu it saves the backup to Downloads and opens WhatsApp Web so you can attach it. The shared copy is a `.txt` file because Chrome does not allow sharing `.json` files; *Restore from a backup* reads either. If a share menu fails, the backup is saved to Downloads instead.
-- Backups are saved without extra spacing (slightly smaller; photos are still most of the size).
+- **Demo copy and R149 licence.** The app is fully working but shows a DEMO COPY bar and a demo note on printed labels and the Word plant list. After an R149 EFT you make an unlock code with the private Code Maker (not part of this folder) and send the buyer a link or code. Once unlocked, the bar disappears and the app shows "Licensed to [name]" in the footer and on the Word list. The licence is saved in backups, so restoring on a new phone keeps it. **Fill in your EFT details and contact in `config.js` → `licence`.**
 
----
+- **Free reference book:** a card under the growing guide links to the free book page and PDF of *Succulents of Southern Africa* by Robin Frandsen (hosted by Cactuspro), with a note that it is a very large file best downloaded on a PC or laptop.
+- **One licence, all your devices:** buyers open the app on their laptop or PC and enter the same code, or restore a backup (the licence travels with it). This is stated in the terms and on the licence screen.
 
-# Version 1.6.5 notes
+## Bringing plants over from Stapeliad Collector
+In Stapeliad Collector tap **Back up now**, then in this app tap **Restore from a backup** and choose that file. Plants, photos, flowering logs and treatments come across; the old app is not changed.
 
-## What's new in v1.6.5 — smaller imported photos
-- Photos brought in from an Excel list are now made **900 pixels** on the longest side (was 1200), however big the original is (e.g. a 3.7 MB photo). They still look sharp on a phone and take far less space: a 295-plant list with 230 photos went from a 114 MB backup to 71 MB.
-- Photos you take or add yourself in the app are unchanged. The size can be changed in `config.js` (`importPhotoDimension`).
-- **Quick help** card (Backup & sharing): how to add the same plant in different colours (e.g. a red and a yellow *Echidnopsis archeri*) and when to use *How many plants of this one?* instead. The colour field in the plant form has the same tip.
-
----
-
-# Version 1.6.4 notes
-
-## What's new in v1.6.4 — import Excel lists with photos
-- **Photos come across from Excel.** *Import my plant list* now also reads the pictures in an Excel (.xlsx) file — both pictures placed inside cells ("Place in Cell") and pictures floating over cells — and adds each one to the plant name on the same row. Photos are shrunk to the app's normal size as they come in.
-- **Thumbnails in the check list**, so you can see each photo matches its plant. Untick *Also add the photos* to import names only.
-- **Big files are fine:** the file is read piece by piece, so even a list of 200 MB+ with hundreds of photos opens quickly on a phone. A progress count shows while plants are added.
-- **More than one sheet?** Choose which sheet to import.
-- **No heading row?** The app finds the column with the plant names by itself.
-- **Use all suggested spellings** in one tap, with *undo* on every corrected row.
-- Pictures the browser cannot show (e.g. TIFF) are skipped with a message; the plant is still added.
-
----
-
-# Version 1.6.3 notes
-
-## What's new in v1.6.3 — import my plant list from Excel
-- **Import my plant list** (Backup & sharing, and on the empty home screen): choose an Excel (.xlsx) or CSV file and the app adds the plants for you. No conversion needed; CSV files with commas, semicolons or tabs all work.
-- **Finds the columns by itself**, in English or Afrikaans: Name/Naam, Genus + Species, Qty/Aantal, Colour/Kleur, Locality/Lokaliteit, Source/Bron, Notes/Notas. Any guess can be changed.
-- **Check every plant before saving:** ✓ in the stapeliad list, "Did you mean …?" for spelling slips (one tap to fix), new names kept as typed, and plants already in the app (skip, add to its number, or add separately). Untick anything you don't want; add them as *In my collection* or *Wishlist*.
-- Number of plants, colour form, locality (matched to the province/country list), source and notes come across from the list. Photos and flowering dates are added per plant afterwards.
-
----
-
-# Version 1.6.2 notes
-
-## What's new in v1.6.2 — number of plants and colour variation
-- **How many plants of this one?** Record how many plants you have of the same species in one record (1–999). Cards show 🪴 ×3 when you have more than one, and the **Plants** counter on the home screen adds them up.
-- **Colour variation / form (optional).** Note the colour or markings of this plant, e.g. *yellow form*, *dark maroon*, *heavily spotted* — many stapeliads differ by locality. Suggestions are offered in English or Afrikaans, or type your own. It shows on the card (🎨) and is included in search and the Excel table.
-- Both fields are kept in backups and restores. Existing plants count as 1 plant with no colour noted.
-
----
-
-# Version 1.6.1 notes
-
-## What's new in v1.6.1 — easier to start and install
-- **Cover first:** the app opens with the flower cover and one line saying what it does. The new app icon is the striped *Huernia* in a gold ring (phone, iPhone, Android round icon and browser tab).
-- **Install help that knows your device:** a green bar tells people exactly how to put the app on their phone or computer — inside Facebook ("Open in Chrome"), Android Chrome (one-tap **Install app** where allowed), iPhone Safari, Windows PC/laptop (Chrome and Edge) and Mac. **Not now** turns it into a button, **Put the app on my phone or computer**, so it can always be found again. Welcome step 3 (**Show me**) uses the same help.
-- **Show me an example:** new users can add one example plant (with photo and flowering dates) and remove it again with **Remove example**.
-- **Where it grows in the wild:** pick a South African province or another country from a list (in English or Afrikaans). Older typed localities are kept.
-- **Exact place or GPS (optional),** with **📍 Use where I am**. Tick **Hide the exact place (rare or endangered plant)** to blur it on screen, hide the province on the plant card and leave the GPS out of the Excel table. Your own backup keeps it.
-- **Easier to read and use:** bigger small print, the floating **Add plant** button moves out of the way of the welcome steps, the licence box stays small until you have added a few plants, the app opens in Afrikaans on Afrikaans phones, and the connection light only shows **Offline** when it matters.
-- **Resources** open as a list with its own button; each book or website opens on its own. Terms & conditions now match the Succulent & Cactus Collector app.
-- Your plants carry over: v1.6.1 uses the same storage as v1.6.
-
----
-
-# Version 1.6 notes
-
-## What's new in v1.6 — English & Afrikaans, demo copy and paid licence (R149)
-- **English and Afrikaans.** A language switch at the top translates the whole app, including pop-ups, messages, the growing guide, Terms, the Word plant list and the cover image (Afrikaans title panel). Plant names and your own notes are never changed.
-- **The app is a fully working demo copy.** A slim yellow bar says "DEMO COPY — everything works. Remove the demo label for a once-off R149", with a **Get full licence** button. Printed pot labels carry a small "DEMO" mark and the Word plant list says at the top that it was made with the demo version. The footer shows "Demo copy · Get full licence". No sample plants are added to a buyer's collection.
-- **Get full licence** shows three steps: pay R149 by EFT (Absa details with Copy buttons for account number, branch code and SWIFT), send proof of payment with the name for the licence (a **✉ Send proof of payment** button opens the e-mail app with the message ready, in English or Afrikaans), then tap the unlock link or paste the code.
-- **After unlocking** the demo label and marks disappear and "Licensed to <name>" shows in the footer and on the Word plant list. Reopening the licence screen shows "Your licence" and how to use it on another phone or PC. Plants are not touched.
-- **Short unlock codes** (`STP1.…`, about 100 characters) that cannot be faked: each is digitally signed with a private key that only the seller holds in the separate code maker. A code with the name changed is rejected. The app can accept more than one key, so a lost or leaked code maker can be retired in a future version.
-- **Unlock links** work when the app is first opened from the link and when it is already open. Clear messages for an empty, incomplete or invalid code, or a non-https address.
-- **The licence is saved in backups**, so restoring on a new phone or PC keeps it.
-- **Terms & conditions** (English and Afrikaans): ownership, paid licence, data and privacy, backups, plant information, pesticides, permits/CITES, no warranty, limitation of liability, governing law.
-- **Resources:** Stapeliads.net, Peter V. Bruyns' *Stapeliads of Southern Africa and Madagascar* and John Pilbeam's *Stapeliads (Refreshed)*, with where-to-buy links.
-- Fixed: the app no longer reloads itself once on the very first visit.
-
-### Payment details
-The `licence` section in `config.js` holds the EFT details shown to buyers (Absa cheque account of Henry van der Schyff, SWIFT/BIC for international transfers) and `sendProofTo` (henry.desto@gmail.com). Edit them there if they change. If the bank or account number is left empty, the licence screen says payment details are not set up yet.
-
-The app must be opened from an `https://` address for unlocking to work (normal web hosting provides this).
-
----
-
-# Version 1.5 notes
-
-Made for collectors of all levels: simple by default, with advanced tools one switch away.
-
-## What's new in v1.5 — Simple mode
-- **Simple mode is on by default.** A switch at the bottom of the page, **Show advanced features**, turns on the expert tools: plant ID labels and QR codes, legal and CITES fields, accepted names, growth-season filter, treatment product list, losses by genus, import and taxonomy tools. Switching off only hides them — nothing is deleted.
-- **Calmer home screen:** search plus one **☰ Filter** button (shows how many filters are active), three counters (Plants, Flowered this year, Treatments due), and a floating **＋ Add plant** button. The cover is narrower on computer screens.
-- **Short plant form:** status, genus and species from the list, date (today by default), where you got it, and notes. Everything else is under **More details (optional)**. Tabs renamed *Plant*, *Photos & flowers*, *Pests & treatments*.
-- **Backup & restore card:** explains that plants are stored only on the device, shows when the last backup was made (with a warning when overdue), **Back up now** opens the phone's share menu (email, WhatsApp, Google Drive…) or saves the file on a PC, **Restore from a backup** for a new phone or PC, three-step help for getting the backup onto a PC, and a plant table for Excel.
-- **First-visit welcome:** three steps — add your name, add your first plant, add the app to your Home Screen (with iPhone and Android instructions, and an *Install app* button where the phone supports it).
-- **Plainer wording:** Wishlist, Lost plants, My plants, Where did you get it?, header tagline *My stapeliad collection*.
-
-Upgrading from v1.3 or v1.4 at the same web address keeps all plants. Existing users also start in simple mode; any codes, labels or legal details stay saved and reappear when advanced features are turned on.
-
----
-
-# Version 1.4 notes
-
-## What's new in v1.4
-- **New name:** Stapeliad Collector, in the header, browser tab, installed-app name, footer and export file names. Older backups still import.
-- **New cover image** shown in full, with the title panel updated to the new name.
-- **New watercolour icon** in the header, as the browser-tab and home-screen icon, and on plant cards without a photo.
-- **Add a plant from the checklist:** choose a genus, then a species from the built-in list of 493 names (compiled by Henry van der Schyff); the name is filled in automatically. "Other genus" and "Not in the list" options remain for anything new.
-- **Collector's name:** tap **＋ Add your name** under the title to show “Collection of …” in the header. The name also appears in the browser tab and on the Word plant list, and is kept in JSON backups.
-- **Share a plant list as a Word document:** only genus and species names, grouped by genus, in botanical style (names in italics, “subsp.” / “var.” upright). No codes, localities, notes, permits or photos. Made offline inside the app.
-- **Botanical author** removed from the plant record, cards, labels and shared lists (old values stay in backups).
-- Plant groups open automatically when the list has 24 plants or fewer.
-- If the browser won't allow storage, the app keeps working for the session and says so.
-- Built-in demo mode (used by the separate demo version).
-
----
-
-## Version 1.3 notes
-
-## What's new in v1.3
-- **Built-in camera** on the Photos tab: 📷 Take photo, 🔬 Macro photo and 🖼 From gallery. The camera lets you switch between Flower, Macro, Side / tube and Stem while shooting several photos in a row.
-- **Macro mode** sets the closest focus and 2× zoom where the phone's browser allows it, shows a focus slider, a centring circle and an optional light, and saves macro photos at high resolution. A *Phone camera app* button falls back to the phone's own camera (best on iPhone, whose browser can't control focus).
-- **Flowering today** now opens the built-in camera too.
-- **Simpler plant record:** removed SI / accession number, collector / field number, old tag number and rootstock. Existing values are kept in backups.
-- **Treatments:** removed the product library and resistance groups. Type the product you use; it is saved to *My products* and suggested next time. The app reminds you when the same product is used three times in a row.
-- Removed the *Featured stapeliads* section.
-- Database is now `stapeliads-research-explorer` (stable name for future versions); the app offers to copy data from v1.1 or v1.2.
-
----
-
-# Version 1.2 notes
-
-**Botanical Research & Collection Management**
-Discover · Document · Preserve
-
-An independent, offline-first botanical catalogue and collection manager for collectors of natural (wild-type) stapeliads, by Henry van der Schyff.
-
-## What's new in v1.2
-
-### Flowering log with camera & macro photography
-- **🌸 Flowering today** button on every pot: one tap opens the phone camera, the photo is attached to a dated flowering event.
-- Extra buttons for **Corona macro** and **Side / tube** shots. Corona macro photos are kept at higher resolution (2400 px, quality 0.9) so the corona, lobes and hairs stay sharp when zoomed.
-- Full **flowering history** per plant (no longer overwritten each season); old v1.1 "last flowered" dates are carried into the log.
-- Lightbox **zoom** for inspecting photo detail, and macro photography tips.
-- "Flowered this year" counter and filter.
-- The pollination / seed-pod section was removed (the app is for natural plants, not hybrids). Old values are kept in JSON backups only.
-
-### Plant ID codes & labels
-- Every pot in the collection gets a permanent code built from the plant name: `STA-GIG-0012` = **Sta**pelia **gig**antea, pot number 12. Numbers are never reused.
-- **Name check:** while typing a name, the app checks it against your checklist and suggests the correct spelling ("Did you mean…?") so codes and labels match a real taxon.
-- **Print labels** (pot stake 60 × 18 mm, sticker 50 × 30 mm, large 70 × 40 mm) with code, name, author, field number and a **QR code** (generated offline).
-- The app tracks which pots need a label and warns **"Reprint label"** when a plant's name changes after printing.
-- **Scan label** opens the plant from its QR code (Chrome on Android) or by typing the code (any browser).
-
-### Losses
-- Recording a pot as *Deceased / Lost* asks for **date, cause and what happened**.
-- **Losses by genus** panel: pots grown, lost, loss rate and main cause per genus.
-
-### Treatments
-- **Product library** listed by active ingredient with **IRAC / FRAC resistance groups** (editable; add your own brands).
-- **Rotation check:** warns when a treatment would be the third in a row from the same chemical group and suggests alternative groups.
-- **Repeat interval:** *Mark done* logs the application and schedules the next one automatically.
-
-### Legal & conservation
-- Fields for **source / legality**, **permit numbers**, **CITES listing** (Hoodia is auto-set to Appendix II) and a **Sensitive locality** flag.
-- **Share a plant list** export: notes, permits and photos are never included; sensitive pots have locality and field number withheld (option to withhold all localities).
-- Full backups are clearly marked PRIVATE.
-
-### Search
-- Spelling-tolerant search: "bayllissii" finds *baylissii*, "gigantia" finds *gigantea*, "hue zebr" finds *Huernia zebrina*. Plant codes are searchable.
-
-### Fixes
-- Re-importing a CSV export no longer turns every plant into a favourite or deletes photos; blank cells never overwrite data.
-- The first tap on a card button after searching now works (previously swallowed).
-- Deleting a plant also removes its own treatments (with Undo).
-- Dates use local time (no more "yesterday" after midnight in South Africa).
-- Requests persistent storage so the browser doesn't clear the database when space is low.
-- Taxonomy cleanup also tidies `ssp` / `var` notation and merges exact empty duplicates.
-- Mobile: header no longer clipped; cover starts collapsed on phones.
-
-## Upgrading from v1.1
-v1.2 uses its own database (`stapeliads-research-explorer-v1-2`). When opened at the same address as v1.1, it offers **"Copy my v1.1 data into v1.2"**; your v1.1 data is left untouched. Alternatively export a JSON backup from v1.1 and import it. Then use **Assign missing codes** and **Print labels…**.
-
-## Notes
-- Resistance groups follow the IRAC and FRAC mode-of-action classifications. Always follow the product label and check local registration.
-- The home page cover is illustrative artwork, not a scientific photograph.
+## Hosting
+Upload the folder to its own web address (or its own folder on the same site) and open `index.html`. It works offline after the first visit.
 
 © 2026 Henry van der Schyff. Independent project.

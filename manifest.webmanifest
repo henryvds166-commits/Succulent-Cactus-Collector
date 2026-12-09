@@ -1,7 +1,9 @@
 {
-  "name": "Stapeliad Collector",
-  "short_name": "Stapeliad Collector",
-  "description": "Offline botanical research and collection management for Stapeliads and related succulents.",
+  "id": "./?app=succulent-cactus-collector",
+  "name": "Succulent & Cactus Collector",
+  "short_name": "Succulents",
+  "description": "Offline collection manager for succulents and cacti, with a South African focus.",
+  "lang": "en",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

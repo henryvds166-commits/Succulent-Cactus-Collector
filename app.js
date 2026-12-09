@@ -20,12 +20,21 @@
     unknown: 'Unknown / no paperwork'
   };
   const POT_STATUSES = ['collection', 'propagating'];
-  const MACRO_LABEL = 'Corona macro';
+  const MACRO_LABEL = 'Macro close-up';
+  const FLOWER_LABEL = 'Flower';
+  // Photo labels used by Stapeliad Collector backups, mapped to this app's labels on restore.
+  const OLD_PHOTO_LABELS = { 'Corona macro': 'Macro close-up', 'Flower face': 'Flower', 'Side / tube': 'Side view', 'Stem / habit': 'Whole plant', 'Seed pod / tag': 'Label / tag' };
 
   const TAXONOMY_TYPOS = {
     'Stapelia bayllissii': 'Stapelia baylissii',
     'Stapelia longipedicelata': 'Stapelia longipedicellata',
-    'Orbea abyensis': 'Orbea abayensis'
+    'Orbea abyensis': 'Orbea abayensis',
+    'Aloe arborescense': 'Aloe arborescens',
+    'Euphorbia obessa': 'Euphorbia obesa',
+    'Crassula ovatta': 'Crassula ovata',
+    'Lithops lesleii': 'Lithops lesliei',
+    'Mammillaria hahnianna': 'Mammillaria hahniana',
+    'Mammilaria elongata': 'Mammillaria elongata'
   };
 
   const SYNONYM_MAP = {
@@ -41,8 +50,161 @@
     'Stapelia scitula': 'Stapelia paniculata subsp. scitula',
     'Stapelia conformis': 'Stapelia grandiflora var. conformis',
     'Huernia echidnopsioides': 'Huernia longii subsp. echidnopsoides',
-    'Huernia hystrix var. parvula': 'Huernia hystrix subsp. parvula'
+    'Huernia hystrix var. parvula': 'Huernia hystrix subsp. parvula',
+    // Aloes moved to other genera (2013–2014)
+    'Aloe dichotoma': 'Aloidendron dichotomum',
+    'Aloe barberae': 'Aloidendron barberae',
+    'Aloe bainesii': 'Aloidendron barberae',
+    'Aloe pillansii': 'Aloidendron pillansii',
+    'Aloe ramosissima': 'Aloidendron ramosissimum',
+    'Aloe plicatilis': 'Kumara plicatilis',
+    'Aloe haemanthifolia': 'Kumara haemanthifolia',
+    'Aloe aristata': 'Aristaloe aristata',
+    'Aloe variegata': 'Gonialoe variegata',
+    'Aloe dinteri': 'Gonialoe dinteri',
+    'Aloe sladeniana': 'Gonialoe sladeniana',
+    'Aloe ciliaris': 'Aloiampelos ciliaris',
+    'Aloe striatula': 'Aloiampelos striatula',
+    'Aloe tenuior': 'Aloiampelos tenuior',
+    'Aloe gracilis': 'Aloiampelos gracilis',
+    'Aloe juddii': 'Aloiampelos juddii',
+    'Aloe commixta': 'Aloiampelos commixta',
+    'Aloe decumbens': 'Aloiampelos decumbens',
+    'Aloe mitriformis': 'Aloe perfoliata',
+    'Aloe erinacea': 'Aloe melanacantha subsp. erinacea',
+    'Aloe davyana': 'Aloe greatheadii var. davyana',
+    'Aloe wickensii': 'Aloe cryptopoda',
+    // Haworthias moved to Haworthiopsis and Tulista
+    'Haworthia attenuata': 'Haworthiopsis attenuata',
+    'Haworthia fasciata': 'Haworthiopsis fasciata',
+    'Haworthia coarctata': 'Haworthiopsis coarctata',
+    'Haworthia limifolia': 'Haworthiopsis limifolia',
+    'Haworthia reinwardtii': 'Haworthiopsis reinwardtii',
+    'Haworthia viscosa': 'Haworthiopsis viscosa',
+    'Haworthia venosa': 'Haworthiopsis venosa',
+    'Haworthia tessellata': 'Haworthiopsis tessellata',
+    'Haworthia scabra': 'Haworthiopsis scabra',
+    'Haworthia nigra': 'Haworthiopsis nigra',
+    'Haworthia glauca': 'Haworthiopsis glauca',
+    'Haworthia koelmaniorum': 'Haworthiopsis koelmaniorum',
+    'Haworthia pumila': 'Tulista pumila',
+    'Haworthia maxima': 'Tulista pumila',
+    'Haworthia marginata': 'Tulista marginata',
+    'Haworthia kingiana': 'Tulista kingiana',
+    'Haworthia minor': 'Tulista minor',
+    'Haworthia maughanii': 'Haworthia truncata var. maughanii',
+    'Haworthia obtusa': 'Haworthia cooperi var. pilifera',
+    // Cacti
+    'Echinocactus grusonii': 'Kroenleinia grusonii',
+    'Chamaecereus silvestrii': 'Echinopsis chamaecereus',
+    'Lobivia silvestrii': 'Echinopsis chamaecereus',
+    'Notocactus leninghausii': 'Parodia leninghausii',
+    'Notocactus magnificus': 'Parodia magnifica',
+    'Notocactus haselbergii': 'Parodia haselbergii',
+    'Notocactus scopa': 'Parodia scopa',
+    'Notocactus ottonis': 'Parodia ottonis',
+    'Eriocactus leninghausii': 'Parodia leninghausii',
+    'Aporocactus flagelliformis': 'Disocactus flagelliformis',
+    'Hylocereus undatus': 'Selenicereus undatus',
+    'Rhipsalidopsis gaertneri': 'Schlumbergera gaertneri',
+    'Hatiora gaertneri': 'Schlumbergera gaertneri',
+    'Mammillaria gracilis': 'Mammillaria vetula subsp. gracilis',
+    'Escobaria vivipara': 'Pelecyphora vivipara',
+    'Echinofossulocactus multicostatus': 'Stenocactus multicostatus',
+    // Crassulaceae
+    'Bryophyllum delagoense': 'Kalanchoe delagoensis',
+    'Bryophyllum pinnatum': 'Kalanchoe pinnata',
+    'Bryophyllum daigremontianum': 'Kalanchoe daigremontiana',
+    'Bryophyllum proliferum': 'Kalanchoe prolifera',
+    'Bryophyllum fedtschenkoi': 'Kalanchoe fedtschenkoi',
+    'Kalanchoe tubiflora': 'Kalanchoe delagoensis',
+    'Crassula portulacea': 'Crassula ovata',
+    'Crassula argentea': 'Crassula ovata',
+    'Crassula falcata': 'Crassula perfoliata var. minor',
+    'Crassula marnieriana': 'Crassula rupestris subsp. marnieriana',
+    'Crassula lycopodioides': 'Crassula muscosa',
+    'Echeveria glauca': 'Echeveria secunda',
+    'Echeveria desmetiana': 'Echeveria peacockii',
+    // Euphorbias
+    'Euphorbia valida': 'Euphorbia meloformis subsp. valida',
+    'Euphorbia symmetrica': 'Euphorbia obesa subsp. symmetrica',
+    'Monadenium ritchiei': 'Euphorbia ritchiei',
+    // Mesembs
+    'Aptenia cordifolia': 'Mesembryanthemum cordifolium',
+    'Sceletium tortuosum': 'Mesembryanthemum tortuosum',
+    'Lampranthus deltoides': 'Oscularia deltoides',
+    // Other
+    'Sansevieria trifasciata': 'Dracaena trifasciata',
+    'Sansevieria cylindrica': 'Dracaena angolensis',
+    'Sansevieria hyacinthoides': 'Dracaena hyacinthoides',
+    'Sansevieria pethera': 'Dracaena pethera',
+    'Sansevieria masoniana': 'Dracaena masoniana',
+    'Sansevieria zeylanica': 'Dracaena zeylanica',
+    'Sansevieria aethiopica': 'Dracaena aethiopica',
+    'Sansevieria pinguicula': 'Dracaena pinguicula',
+    'Senecio rowleyanus': 'Curio rowleyanus',
+    'Senecio radicans': 'Curio radicans',
+    'Senecio serpens': 'Curio repens',
+    'Senecio ficoides': 'Curio ficoides',
+    'Senecio articulatus': 'Curio articulatus',
+    'Senecio herreanus': 'Curio herreanus',
+    'Senecio citriformis': 'Curio citriformis',
+    'Senecio mandraliscae': 'Curio talinoides subsp. mandraliscae',
+    'Senecio stapeliiformis': 'Kleinia stapeliiformis',
+    'Sarcocaulon crassicaule': 'Monsonia crassicaulis',
+    'Sarcocaulon multifidum': 'Monsonia multifida',
+    'Sarcocaulon patersonii': 'Monsonia patersonii',
+    'Sarcocaulon herrei': 'Monsonia herrei',
+    'Ceropegia linearis subsp. woodii': 'Ceropegia woodii'
   };
+  // Genus → { family, group } from the built-in checklist.
+  const GENUS_INFO = window.GENUS_INFO || {};
+  const PLANT_GROUPS = window.PLANT_GROUPS || [];
+  const LEGAL = window.LEGAL_FLAGS || {};
+  function familyFor(genus) { return GENUS_INFO[genus]?.family || ''; }
+  const FAMILY_GROUP = { Cactaceae: 'cacti', Aizoaceae: 'mesembs', Crassulaceae: 'crassula', Euphorbiaceae: 'euphorbias', Apocynaceae: 'stapeliads' };
+  function groupFor(genus, family) { return GENUS_INFO[genus]?.group || FAMILY_GROUP[family] || ''; }
+  // ---------- v2.0: common names & growing seasons ----------
+  const COMMON = window.COMMON_NAMES || {};
+  const GENUS_COMMON = window.GENUS_COMMON || {};
+  const SEASONS = window.GENUS_SEASON || {};
+  const isAfLang = () => Boolean(window.I18N && window.I18N.lang === 'af');
+  function commonNames(name) {
+    const n = String(name || '').trim();
+    return COMMON[n] || COMMON[n.split(' ').slice(0, 2).join(' ')] || null;
+  }
+  // The everyday name shown under the Latin name on a card (Afrikaans first when Afrikaans is chosen).
+  function commonLabel(p) {
+    const c = commonNames(p.acceptedName) || commonNames(p.scientificName);
+    if (!c) return '';
+    return (isAfLang() && c.af[0]) || c.en[0] || c.af[0] || '';
+  }
+  function commonText(p) {
+    const parts = [];
+    [commonNames(p.scientificName), commonNames(p.acceptedName), GENUS_COMMON[p.genus]].forEach((c) => { if (c) parts.push(...c.en, ...c.af); });
+    return parts.join(' ');
+  }
+  function seasonFor(genus, family) {
+    if (!genus) return '';
+    if ((SEASONS.winter || []).includes(genus)) return 'winter';
+    if ((SEASONS.summer || []).includes(genus) || (family || familyFor(genus)) === 'Cactaceae') return 'summer';
+    return '';
+  }
+  // 'growing' or 'resting' this month, from the plant's growth season (or its genus' usual season).
+  function seasonNow(p) {
+    const s = p.dormancy || seasonFor(p.genus, p.family);
+    if (s !== 'summer' && s !== 'winter') return '';
+    let m = new Date().getMonth() + 1;
+    if (CFG.hemisphere === 'north') m = ((m + 5) % 12) + 1;
+    const growing = s === 'summer' ? (m >= 9 || m <= 4) : (m >= 3 && m <= 10);
+    return growing ? 'growing' : 'resting';
+  }
+
+  function groupLabel(id) {
+    const g = PLANT_GROUPS.find((x) => x.id === id);
+    if (!g) return '';
+    return (window.I18N && window.I18N.lang === 'af') ? g.af : g.en;
+  }
 
   const state = {
     plants: [],
@@ -63,7 +225,7 @@
     searchMode: 'exact',
     flowerTargetId: null,
     flowerShots: [],
-    captureLabel: 'Flower face',
+    captureLabel: FLOWER_LABEL,
     eventPhotoTarget: null,
     labelPlants: [],
     labelOneId: null,
@@ -180,7 +342,7 @@
       const text = normText([
         p.plantCode, p.scientificName, p.author, p.acceptedName, p.genus, p.family,
         p.siNumber, p.fieldNumber, p.tagNumber, p.locality, p.gps, p.colourForm, p.notes,
-        p.acquiredFrom, p.floweringSeason, p.rootstock, p.permitNumber, p.lossCause
+        p.acquiredFrom, p.floweringSeason, p.rootstock, p.permitNumber, p.lossCause, commonText(p)
       ].join(' '));
       h = { text, tokens: [...new Set(text.split(' ').filter(Boolean))] };
       hayCache.set(p, h);
@@ -195,7 +357,7 @@
     p.id = String(p.id || uuid());
     p.scientificName = str(p.scientificName).replace(/\s+/g, ' ');
     p.genus = str(p.genus) || deriveGenus(p.scientificName);
-    p.family = str(p.family) || 'Apocynaceae';
+    p.family = str(p.family) || familyFor(p.genus);
     ['author', 'acceptedName', 'siNumber', 'fieldNumber', 'tagNumber', 'propagationType', 'rootstock',
       'dormancy', 'floweringSeason', 'acquiredDate', 'acquiredFrom', 'locality', 'gps', 'colourForm', 'notes',
       'plantCode', 'codeName', 'labelPrintedName', 'labelPrintedCode', 'labelPrintedAt',
@@ -214,11 +376,11 @@
       p.photos = p.photos
         .map((ph) => ({
           id: String(ph.id || uuid()),
-          label: String(ph.label || 'General') === 'Seed pod / tag' ? 'Label / tag' : String(ph.label || 'General'),
+          label: OLD_PHOTO_LABELS[String(ph.label || '')] || String(ph.label || 'General'),
           dataUrl: safeImageUrl(ph.dataUrl || ph.photo || ''),
           thumb: safeImageUrl(ph.thumb || ''),
           eventId: String(ph.eventId || ''),
-          macro: Boolean(ph.macro),
+          macro: Boolean(ph.macro) || ph.label === 'Corona macro',
           takenAt: String(ph.takenAt || '')
         }))
         .filter((ph) => ph.dataUrl);
@@ -261,7 +423,7 @@
       scope: ['specimen', 'genus', 'collection'].includes(raw.scope) ? raw.scope : 'genus',
       plantId: String(raw.plantId || '').trim(),
       genus: String(raw.genus || '').trim(),
-      type: ['Pest', 'Fungus', 'Preventative'].includes(raw.type) ? raw.type : 'Pest',
+      type: ['Pest', 'Fungus', 'Preventative', 'Watering', 'Feeding'].includes(raw.type) ? raw.type : 'Pest',
       issue: String(raw.issue || '').trim(),
       product: String(raw.product || '').trim(),
       productId: String(raw.productId || '').trim(),
@@ -286,7 +448,7 @@
   }
 
   // ---------- IndexedDB ----------
-  function openDB(name = CFG.dbName || 'stapeliads-research-explorer', version = CFG.dbVersion || 1) {
+  function openDB(name = CFG.dbName || 'succulent-cactus-collector', version = CFG.dbVersion || 1) {
     return new Promise((resolve, reject) => {
       const req = version ? indexedDB.open(name, version) : indexedDB.open(name);
       req.onupgradeneeded = () => {
@@ -366,6 +528,7 @@
   }
 
   async function savePlant(p) {
+    if (!p.createdAt) p.createdAt = new Date().toISOString();
     await dbPut('plants', p);
     const idx = state.plants.findIndex((x) => x.id === p.id);
     if (idx >= 0) state.plants[idx] = p; else state.plants.push(p);
@@ -474,6 +637,8 @@
     const statusF = $('statusFilter').value;
     const genusF = $('genusFilter').value;
     const dormF = $('dormancyFilter').value;
+    const groupF = $('groupFilter').value;
+    if (groupF && groupFor(p.genus, p.family) !== groupF) return false;
     if (!ignoreStatus && statusF !== 'all' && p.status !== statusF) return false;
     if (genusF && p.genus !== genusF) return false;
     if (dormF && p.dormancy !== dormF) return false;
@@ -518,6 +683,7 @@
       $('search').value.trim() ||
       $('statusFilter').value !== 'collection' ||
       $('genusFilter').value ||
+      $('groupFilter').value ||
       $('dormancyFilter').value ||
       state.favouritesOnly ||
       state.hasPhotoOnly ||
@@ -526,7 +692,7 @@
     );
     $('clearFilters').classList.toggle('hidden', !hasFilter);
     const active = [
-      $('statusFilter').value !== 'collection', Boolean($('genusFilter').value), Boolean($('dormancyFilter').value),
+      $('statusFilter').value !== 'collection', Boolean($('genusFilter').value), Boolean($('groupFilter').value), Boolean($('dormancyFilter').value),
       state.favouritesOnly, state.hasPhotoOnly, state.treatmentsDueOnly, state.floweredThisYearOnly
     ].filter(Boolean).length;
     $('filterBadge').textContent = active;
@@ -563,13 +729,20 @@
     gf.innerHTML = '<option value="">All genera</option>' + genera.map((g) => `<option value="${esc(g)}">${esc(g)}</option>`).join('');
     if (genera.includes(prevG)) gf.value = prevG;
 
+    const grf = $('groupFilter');
+    const prevGr = grf.value;
+    const usedGroups = new Set(state.plants.map((p) => groupFor(p.genus, p.family)));
+    grf.innerHTML = `<option value="">${esc(window.t ? window.t('All plant groups') : 'All plant groups')}</option>`
+      + PLANT_GROUPS.filter((g) => usedGroups.has(g.id)).map((g) => `<option value="${esc(g.id)}">${esc(groupLabel(g.id))}</option>`).join('');
+    if (usedGroups.has(prevGr)) grf.value = prevGr;
+
     $('genusList').innerHTML = genera.map((g) => `<option value="${esc(g)}">`).join('');
     $('familyList').innerHTML = families.map((f) => `<option value="${esc(f)}">`).join('');
     $('nameList').innerHTML = names.map((n) => `<option value="${esc(n)}">`).join('');
   }
 
-  const COLOUR_FORMS_EN = ['Typical colour', 'Yellow form', 'Red form', 'Dark maroon / almost black', 'Pale / cream form', 'Heavily spotted', 'Lightly spotted', 'Striped', 'Hairy form', 'Smooth (hairless) form', 'Unusual colour (locality form)'];
-  const COLOUR_FORMS_AF = ['Tipiese kleur', 'Geel vorm', 'Rooi vorm', 'Donker maroen / byna swart', 'Bleek / roomkleurige vorm', 'Swaar gespikkel', 'Liggies gespikkel', 'Gestreep', 'Harige vorm', 'Gladde (haarlose) vorm', 'Ongewone kleur (lokaliteitsvorm)'];
+  const COLOUR_FORMS_EN = ['Typical colour', 'Variegated', 'Cristate (crested)', 'Monstrose', 'Yellow flowers', 'Red / orange flowers', 'Pink / magenta flowers', 'White / cream flowers', 'Golden spines', 'White spines', 'Red / brown spines', 'Blue-grey (glaucous) form', 'Red or purple leaves (stress colour)', 'Heavily spotted / windowed', 'Unusual colour (locality form)'];
+  const COLOUR_FORMS_AF = ['Tipiese kleur', 'Bont (variegated)', 'Kamvorm (cristate)', 'Monstrose vorm', 'Geel blomme', 'Rooi / oranje blomme', 'Pienk / magenta blomme', 'Wit / roomkleurige blomme', 'Goue dorings', 'Wit dorings', 'Rooi / bruin dorings', 'Blougrys vorm', 'Rooi of pers blare (streskleur)', 'Swaar gespikkel / met vensters', 'Ongewone kleur (lokaliteitsvorm)'];
 
   // ---------- rendering ----------
   function renderStats() {
@@ -621,7 +794,7 @@
       const target = t.scope === 'collection'
         ? 'Whole collection'
         : t.scope === 'genus' ? `Genus: ${t.genus || '—'}` : plantName(t.plantId);
-      const badgeCls = t.type === 'Fungus' ? 'fungus' : t.type === 'Preventative' ? 'preventative' : 'pest';
+      const badgeCls = t.type === 'Fungus' ? 'fungus' : t.type === 'Preventative' ? 'preventative' : t.type === 'Watering' ? 'watering' : t.type === 'Feeding' ? 'feeding' : 'pest';
       return `
         <div class="treat-row">
           <span class="badge ${badgeCls}">${esc(t.type)}</span>
@@ -694,6 +867,8 @@
       state.advanced && p.plantCode ? `<span class="si-tag code-tag">${esc(p.plantCode)}</span>` : '',
       `<span class="si-tag status-${esc(p.status)}">${esc(STATUS_LABELS[p.status] || p.status)}</span>`,
       p.dormancy ? `<span class="si-tag ${p.dormancy === 'winter' ? 'winter-tag' : p.dormancy === 'summer' ? 'summer-tag' : ''}">${esc(DORMANCY_LABELS[p.dormancy] || p.dormancy)}</span>` : '',
+      isPot(p) && seasonNow(p) === 'growing' ? '<span class="si-tag season-growing" title="This plant is in its growing season: water well when the soil has dried out.">💧 Growing — water when dry</span>' : '',
+      isPot(p) && seasonNow(p) === 'resting' ? '<span class="si-tag season-resting" title="This plant is resting: keep it almost dry until its growing season starts.">💤 Resting — keep almost dry</span>' : '',
       p.quantity > 1 ? `<span class="si-tag qty-tag">🪴 ×${p.quantity}</span>` : '',
       p.colourForm ? `<span class="si-tag colour-tag">🎨 ${esc(p.colourForm)}</span>` : '',
       p.lastFlowered ? `<span class="si-tag flower-tag">🌸 ${esc(fmtDate(p.lastFlowered))}</span>` : (p.floweringSeason ? `<span class="si-tag flower-tag">${esc(p.floweringSeason)}</span>` : ''),
@@ -702,7 +877,8 @@
       state.advanced && isPot(p) && ls === 'outdated' ? '<span class="si-tag warn-tag">🏷 Reprint label</span>' : '',
       state.advanced && isPot(p) && (ls === 'unprinted' || ls === 'none') ? '<span class="si-tag warn-tag">🏷 Needs label</span>' : '',
       p.sensitiveLocality ? '<span class="si-tag lock-tag">🔒 Place hidden</span>' : '',
-      state.advanced && (p.citesAppendix === 'I' || p.citesAppendix === 'II') ? `<span class="si-tag lock-tag">CITES ${esc(p.citesAppendix)}</span>` : ''
+      state.advanced && (p.citesAppendix === 'I' || p.citesAppendix === 'II') ? `<span class="si-tag lock-tag">CITES ${esc(p.citesAppendix)}</span>` : '',
+      isInvasive(p.scientificName, p.acceptedName) ? '<span class="si-tag invasive-tag" title="Declared invasive in South Africa (NEMBA)">⚠ Invasive (NEMBA)</span>' : ''
     ].filter(Boolean).join('');
   }
 
@@ -777,12 +953,13 @@
       <article class="plant-card">
         <div class="plant-image">
           ${img
-            ? `<img src="${img}" alt="${esc(p.scientificName)}" data-zoom-plant="${esc(p.id)}" loading="lazy" decoding="async">`
+            ? `<img src="${img}" alt="${esc(p.scientificName)}" data-zoom-plant="${esc(p.id)}">`
             : `<img class="ph-placeholder" src="brand-icon.jpg" alt="" aria-hidden="true">`}
           ${p.photos.length > 1 ? `<span class="photo-count-badge">${p.photos.length} photos</span>` : ''}
         </div>
         <div class="plant-body">
           <h3>${esc(p.scientificName)}</h3>
+          ${commonLabel(p) ? `<div class="plant-common">${esc(commonLabel(p))}</div>` : ''}
           ${p.acceptedName ? `<div class="plant-syn">→ ${esc(p.acceptedName)}</div>` : ''}
           <div class="tags">${cardTags(p, dueCount)}</div>
           ${metaParts ? `<div class="plant-meta">${metaParts}</div>` : ''}
@@ -803,7 +980,7 @@
     return `
       <div class="plant-row">
         <div class="row-main">
-          <strong>${esc(p.scientificName)}</strong>
+          <strong>${esc(p.scientificName)}</strong>${commonLabel(p) ? ` <span class="row-common">${esc(commonLabel(p))}</span>` : ''}
           ${cardTags(p, dueCount)}
           ${p.photos.length ? `<span class="si-tag">📷 ${p.photos.length}</span>` : ''}
           ${p.acceptedName ? `<span class="plant-meta">→ ${esc(p.acceptedName)}</span>` : ''}
@@ -820,7 +997,15 @@
 
   function renderCollection() {
     updateFilterControls();
-    const list = getFilteredPlants().sort((a, b) => a.scientificName.localeCompare(b.scientificName) || a.plantCode.localeCompare(b.plantCode));
+    const byName = (a, b) => a.scientificName.localeCompare(b.scientificName) || a.plantCode.localeCompare(b.plantCode);
+    const sortBy = ($('sortBy') && $('sortBy').value) || 'name';
+    const added = (p) => p.createdAt || p.acquiredDate || '';
+    const sorters = {
+      name: byName,
+      newest: (a, b) => String(added(b)).localeCompare(String(added(a))) || byName(a, b),
+      flowered: (a, b) => String(b.lastFlowered || '').localeCompare(String(a.lastFlowered || '')) || byName(a, b)
+    };
+    const list = getFilteredPlants().sort(sorters[sortBy] || byName);
     renderSearchHint(list.length);
     const container = $('plantGrid');
     $('exampleNote').classList.toggle('hidden', CFG.demo || !(state.plants.length && state.plants.every((p) => String(p.id || '').startsWith('demo-'))));
@@ -830,7 +1015,7 @@
       const statusVal = $('statusFilter').value;
       container.innerHTML = `<div class="empty">${
         !hasAny
-          ? 'No plants yet. Tap <strong>＋ Add plant</strong> to record your first stapeliad, or <strong>Restore from a backup</strong> at the bottom of the page.'
+          ? 'No plants yet. Tap <strong>＋ Add plant</strong> to record your first succulent or cactus, or <strong>Restore from a backup</strong> at the bottom of the page.'
           : statusVal === 'collection' && !$('search').value.trim() && state.plants.some((p) => p.status === 'reference')
             ? 'No plants in your collection yet. Tap <strong>＋ Add plant</strong> to record your first one.'
             : 'No plants match your current search and filters.'
@@ -919,7 +1104,7 @@
   function renderPhotoGallery() {
     const gal = $('photoGallery');
     if (!workingPhotos.length) {
-      gal.innerHTML = '<div class="empty small">No photos attached yet. Add a flower face, corona macro or stem photo above.</div>';
+      gal.innerHTML = '<div class="empty small">No photos attached yet. Add a flower, macro close-up or whole-plant photo above.</div>';
       return;
     }
     gal.innerHTML = workingPhotos.map(photoThumb).join('');
@@ -956,7 +1141,8 @@
 
   // ---------- built-in checklist picker ----------
   const OTHER = '__other';
-  function checklist() { return window.STAPELIAD_CHECKLIST || {}; }
+  function checklist() { return window.PLANT_CHECKLIST || window.STAPELIAD_CHECKLIST || {}; }
+  let familyTouched = false;
 
   function pickerGenera() {
     const set = new Set(Object.keys(checklist()));
@@ -972,8 +1158,14 @@
 
   function populateGenusPick(selected) {
     const genera = pickerGenera();
+    const opt = (g) => `<option value="${esc(g)}">${esc(g)} (${speciesFor(g).length})</option>`;
+    const byGroup = new Map(PLANT_GROUPS.map((gr) => [gr.id, []]));
+    const ungrouped = [];
+    genera.forEach((g) => { const id = groupFor(g, state.plants.find((p) => p.genus === g)?.family); (byGroup.has(id) ? byGroup.get(id) : ungrouped).push(g); });
     $('genusPick').innerHTML = '<option value="">— choose genus —</option>'
-      + genera.map((g) => `<option value="${esc(g)}">${esc(g)} (${speciesFor(g).length})</option>`).join('')
+      + PLANT_GROUPS.filter((gr) => byGroup.get(gr.id).length)
+        .map((gr) => `<optgroup label="${esc(groupLabel(gr.id))}">${byGroup.get(gr.id).map(opt).join('')}</optgroup>`).join('')
+      + (ungrouped.length ? `<optgroup label="${esc(window.t ? window.t('My other genera') : 'My other genera')}">${ungrouped.map(opt).join('')}</optgroup>` : '')
       + `<option value="${OTHER}">Other genus (type it)…</option>`;
     $('genusPick').value = selected || '';
   }
@@ -988,9 +1180,71 @@
     sel.disabled = false;
     const list = genus === OTHER ? [] : speciesFor(genus);
     sel.innerHTML = (list.length ? '<option value="">— choose species —</option>' : '')
-      + list.map((n) => `<option value="${esc(n)}">${esc(n.split(' ').slice(1).join(' '))}</option>`).join('')
+      + list.map((n) => `<option value="${esc(n)}">${esc(n.split(' ').slice(1).join(' '))}${isInvasive(n) ? ' ⚠' : ''}</option>`).join('')
       + `<option value="${OTHER}">Not in the list — type the name…</option>`;
     sel.value = selected || (list.length ? '' : OTHER);
+  }
+
+  // ---------- v2.0 quick find: any Latin or everyday name, English or Afrikaans ----------
+  let qfIndex = null;
+  function quickFindIndex() {
+    if (qfIndex) return qfIndex;
+    const items = [];
+    const seen = new Set();
+    Object.entries(checklist()).forEach(([genus, names]) => {
+      names.forEach((n) => {
+        const c = COMMON[n];
+        items.push({ name: n, genus, common: c ? [...c.en, ...c.af] : [] });
+        seen.add(n);
+      });
+      const gc = GENUS_COMMON[genus];
+      items.push({ name: '', genus, common: gc ? [...gc.en, ...gc.af] : [] });
+    });
+    Object.entries(COMMON).forEach(([n, c]) => {
+      if (!seen.has(n)) items.push({ name: n, genus: deriveGenus(n), common: [...c.en, ...c.af] });
+    });
+    items.forEach((it) => { it.key = normText([it.name || it.genus, ...it.common].join(' | ')); });
+    qfIndex = items;
+    return items;
+  }
+  function quickFindResults(q) {
+    const nq = normText(q);
+    if (nq.length < 2) return [];
+    const scored = [];
+    quickFindIndex().forEach((it) => {
+      const i = it.key.indexOf(nq);
+      if (i < 0) return;
+      const wordStart = i === 0 || /[\s|(]/.test(it.key[i - 1]);
+      const commons = it.common.map((c) => normText(c));
+      const commonHit = commons.some((c) => c.includes(nq));
+      const sciStart = normText(it.name || it.genus).startsWith(nq) || normText(it.genus).startsWith(nq);
+      const best = commons.some((c) => c.startsWith(nq)) || sciStart;
+      scored.push({ it, s: (best ? 0 : wordStart ? 1 : 3) + (it.name ? 0 : (commonHit ? 0 : 1)) + (commonHit || sciStart ? 0 : 0.5) });
+    });
+    return scored.sort((a, b) => a.s - b.s || (a.it.name || a.it.genus).localeCompare(b.it.name || b.it.genus)).slice(0, 8).map((x) => x.it);
+  }
+  function renderQuickFind() {
+    const list = quickFindResults($('quickFind').value);
+    const af = isAfLang();
+    const label = (it) => {
+      const c = it.name ? COMMON[it.name] : GENUS_COMMON[it.genus];
+      return c ? ((af && c.af[0]) || c.en[0] || c.af[0] || '') : '';
+    };
+    $('quickFindList').innerHTML = list.length
+      ? list.map((it) => `<button type="button" class="qf-item" data-qf-name="${esc(it.name)}" data-qf-genus="${esc(it.genus)}">`
+        + (label(it) ? `<strong>${esc(label(it))}</strong> · ` : '')
+        + `<em>${esc(it.name || it.genus)}</em>${it.name ? '' : ` <small>${esc(window.t ? window.t('(all species)') : '(all species)')}</small>`}</button>`).join('')
+      : ($('quickFind').value.trim().length >= 2 ? `<p class="qf-none">${esc(window.t ? window.t('No match. Try another name, or choose step by step below.') : 'No match. Try another name, or choose step by step below.')}</p>` : '');
+  }
+  function pickQuickFind(btn) {
+    const name = btn.dataset.qfName, genus = btn.dataset.qfGenus;
+    $('genus').value = genus;
+    $('scientificName').value = name || '';
+    syncPickersFromFields();
+    afterNameChange();
+    $('quickFindList').innerHTML = '';
+    $('quickFind').value = '';
+    if (!name) $('speciesPick').focus();
   }
 
   // Set both pickers to match whatever is in the genus / name fields.
@@ -1021,6 +1275,9 @@
   function afterNameChange() {
     const name = $('scientificName').value.trim();
     if (name && !$('acceptedName').value.trim() && SYNONYM_MAP[name]) $('acceptedName').value = SYNONYM_MAP[name];
+    const g = $('genus').value.trim() || (name ? deriveGenus(name) : '');
+    if (!familyTouched && familyFor(g)) $('family').value = familyFor(g);
+    if ((!$('dormancy').value || $('dormancy').dataset.auto === '1') && seasonFor(g)) { $('dormancy').value = seasonFor(g); $('dormancy').dataset.auto = '1'; }
     updateNameCheck();
     updateCodeBox();
     updateCitesHint();
@@ -1073,13 +1330,56 @@
       : 'New name — not in your checklist. Check the spelling against a reference before printing a label.';
   }
 
+  // ---------- legal flags: CITES and South African invasive-species lists ----------
+  const baseName = (n) => normText(n).split(' ').slice(0, 2).join(' ');
+  const nameSet = (arr) => new Set((arr || []).map(baseName));
+  const INVASIVE_SET = nameSet(LEGAL.nembaInvasive);
+  const CITES_I_SET = new Set((LEGAL.citesISpecies || []).map(normText));
+  const CITES_NOT_SET = nameSet(LEGAL.citesNotListed);
+
+  function isInvasive(...names) {
+    return names.some((n) => n && INVASIVE_SET.has(baseName(n)));
+  }
+
+  // Returns { appendix: 'I' | 'II' | '', note } for a plant name (first match wins).
+  function citesFor(name, genusIn) {
+    const genus = genusIn || deriveGenus(name);
+    const full = normText(name);
+    if (!name && !genusIn) return { appendix: '', note: '' };
+    if (CITES_NOT_SET.has(baseName(name))) return { appendix: '', note: '' };
+    if ([...CITES_I_SET].some((s) => full === s || full.startsWith(s + ' '))) {
+      return { appendix: 'I', note: `${name || genus} is listed on CITES Appendix I.` };
+    }
+    if ((LEGAL.citesIGenera || []).includes(genus)) {
+      return { appendix: 'I', note: `All ${genus} species are listed on CITES Appendix I.` };
+    }
+    if (familyFor(genus) === 'Cactaceae' && !(LEGAL.citesCactusExempt || []).includes(genus)) {
+      return { appendix: 'II', note: 'All cacti (except Pereskia) are listed on CITES Appendix II.' };
+    }
+    if ((LEGAL.citesIIGenera || []).includes(genus)) {
+      const aloe = ['Aloe', 'Aloidendron', 'Aloiampelos', 'Aristaloe', 'Gonialoe', 'Kumara'].includes(genus);
+      return { appendix: 'II', note: aloe ? 'Aloes (except Aloe vera) are listed on CITES Appendix II.' : `All ${genus} species are listed on CITES Appendix II.` };
+    }
+    if (genus === 'Euphorbia') {
+      return { appendix: 'II', note: 'Succulent euphorbias are listed on CITES Appendix II (some nursery cultivars are exempt).' };
+    }
+    return { appendix: '', note: '' };
+  }
+
   function updateCitesHint() {
-    const genus = ($('genus').value.trim() || deriveGenus($('scientificName').value)).toLowerCase();
-    const accepted = $('acceptedName').value.toLowerCase();
-    const isHoodia = genus === 'hoodia' || accepted.includes('hoodia');
-    if (isHoodia && !$('citesAppendix').value) $('citesAppendix').value = 'II';
-    $('citesHint').textContent = isHoodia ? 'All Hoodia species are listed on CITES Appendix II.' : '';
-    $('citesHint').className = isHoodia ? 'namecheck warn' : 'namecheck';
+    const name = $('scientificName').value.trim();
+    const genus = $('genus').value.trim() || deriveGenus(name);
+    const accepted = $('acceptedName').value.trim();
+    const c = citesFor(accepted || name, accepted ? deriveGenus(accepted) : genus);
+    if (c.appendix && !$('citesAppendix').value) $('citesAppendix').value = c.appendix;
+    $('citesHint').textContent = c.note ? `${c.note} Check the current CITES list.` : '';
+    $('citesHint').className = c.note ? 'namecheck warn' : 'namecheck';
+    const inv = isInvasive(name, accepted);
+    const lh = $('legalHint');
+    lh.innerHTML = inv
+      ? '<strong>⚠ Declared invasive in South Africa.</strong> This plant is on the NEMBA Alien &amp; Invasive Species Lists. Most listed cacti and succulents are Category 1b: they may not be planted, propagated, sold or given away, and must be controlled. Some cultivars are exempt (for example spineless <em>Opuntia ficus-indica</em>). Check the current list before growing or trading it.'
+      : '';
+    lh.classList.toggle('hidden', !inv);
   }
 
   function updateLossBox() {
@@ -1151,7 +1451,7 @@
     const el = $('rotationHint');
     const product = $('tProduct').value.trim();
     el.classList.remove('ok', 'warn', 'info');
-    if (!product || $('tType').value === 'Preventative') { el.classList.add('hidden'); return; }
+    if (!product || ['Preventative', 'Watering', 'Feeding'].includes($('tType').value)) { el.classList.add('hidden'); return; }
     const key = normText(product);
     const recent = relevantTreatmentHistory().filter((t) => t.product).slice(0, 2);
     const same = recent.filter((t) => normText(t.product) === key);
@@ -1194,7 +1494,7 @@
       $('treatmentList').innerHTML = '<div class="empty small">No treatments recorded for this specimen or genus yet.</div>';
     } else {
       $('treatmentList').innerHTML = matching.map((t) => {
-        const badgeCls = t.type === 'Fungus' ? 'fungus' : t.type === 'Preventative' ? 'preventative' : 'pest';
+        const badgeCls = t.type === 'Fungus' ? 'fungus' : t.type === 'Preventative' ? 'preventative' : t.type === 'Watering' ? 'watering' : t.type === 'Feeding' ? 'feeding' : 'pest';
         const scopeLabel = t.scope === 'collection' ? 'Whole collection' : t.scope === 'genus' ? `Genus: ${t.genus}` : 'This specimen';
         return `
           <div class="treat-row">
@@ -1239,7 +1539,10 @@
     $('status').value = src ? (cloneFrom ? 'collection' : src.status) : 'collection';
     $('scientificName').value = src?.scientificName || '';
     $('genus').value = src?.genus || '';
-    $('family').value = src?.family || 'Apocynaceae';
+    $('family').value = src?.family || familyFor(src?.genus || '');
+    familyTouched = Boolean(src?.family && src.family !== familyFor(src.genus));
+    $('dormancy').dataset.auto = '';
+    $('quickFind').value = ''; $('quickFindList').innerHTML = '';
     $('acceptedName').value = src?.acceptedName || '';
     $('propagationType').value = cloneFrom ? 'cutting' : (src?.propagationType || '');
     $('dormancy').value = src?.dormancy || '';
@@ -1338,7 +1641,7 @@
 
   // ---------- v1.6.8 photo enhancement (natural colour, automatic brightness) ----------
   // Runs in enhance-worker.js so the screen stays smooth. Colours are never shifted (true colour forms).
-  const ENH_KEY = 'stapeliad-enhance';
+  const ENH_KEY = 'succulent-cactus-enhance';
   const enh = { on: CFG.enhanceDefault !== false, style: 'auto', amount: 100, worker: null, failed: false, seq: 0, waiting: new Map() };
   try {
     const s = JSON.parse(localStorage.getItem(ENH_KEY) || 'null');
@@ -1438,7 +1741,7 @@
 
 
   // ---------- in-app camera with macro mode ----------
-  const cam = { stream: null, track: null, caps: {}, label: 'Flower face', onPhotos: null, count: 0, torch: false, busy: false };
+  const cam = { stream: null, track: null, caps: {}, label: FLOWER_LABEL, onPhotos: null, count: 0, torch: false, busy: false };
 
   function cameraSupported() { return Boolean(navigator.mediaDevices?.getUserMedia); }
 
@@ -1450,8 +1753,20 @@
     $('captureInput').click();
   }
 
-  function openCamera({ label = 'Flower face', title = 'Take photo', onPhotos }) {
-    if (!cameraSupported()) { openNativeCamera(label, onPhotos); return; }
+  // v1.6.9 r5: explain how to come back before handing over to the phone's own camera.
+  const NATIVE_TIP_KEY = 'succulent-cactus-native-tip';
+  let nativePending = null;
+  function nativeCameraWithTip(label, onPhotos) {
+    let hide = false;
+    try { hide = localStorage.getItem(NATIVE_TIP_KEY) === 'hide'; } catch (_) { /* ignore */ }
+    if (hide) { openNativeCamera(label, onPhotos); return; }
+    nativePending = { label, onPhotos };
+    $('nativeCamNoShow').checked = false;
+    $('nativeCamDialog').showModal();
+  }
+
+  function openCamera({ label = FLOWER_LABEL, title = 'Take photo', onPhotos }) {
+    if (!cameraSupported()) { nativeCameraWithTip(label, onPhotos); return; }
     cam.onPhotos = onPhotos;
     cam.count = 0;
     cam.torch = false;
@@ -1524,7 +1839,7 @@
     cam.label = label;
     document.querySelectorAll('[data-cam-label]').forEach((b) => b.classList.toggle('active', b.dataset.camLabel === label));
     const macro = label === MACRO_LABEL;
-    $('cameraMode').textContent = macro ? '🔬 Macro — corona close-up' : label;
+    $('cameraMode').textContent = macro ? '🔬 Macro — close-up' : label;
     $('macroGuide').classList.toggle('hidden', !macro);
     $('cameraStage').classList.toggle('macro', macro);
     if (apply) applyCamMode();
@@ -1563,7 +1878,7 @@
     cam.darker = false;
     const ec = c.exposureCompensation;
     if (ec && typeof ec.min === 'number' && typeof ec.max === 'number' && ec.max > ec.min) {
-      const want = cam.label === 'Stem / habit' ? (CFG.stemExposureComp ?? -0.3) : (CFG.cameraExposureComp ?? -0.7);
+      const want = cam.label === 'Whole plant' ? (CFG.stemExposureComp ?? -0.3) : (CFG.cameraExposureComp ?? -0.7);
       const st = ec.step || 0.1;
       const val = Math.max(ec.min, Math.min(ec.max, Math.round(want / st) * st));
       cam.darker = await applyCamConstraint({ exposureCompensation: val }) && val < 0;
@@ -1574,14 +1889,14 @@
 
     $('cameraStatus').innerHTML = macro
       ? (notes.length
-        ? `<strong>Macro mode:</strong> ${notes.join(' + ')}. Hold the phone about 10 cm from the corona, slide <em>Focus</em> until the hairs and papillae are sharp, then hold still and tap ● Take photo. Saved at high resolution.`
-        : '<strong>Macro mode:</strong> this browser can\'t control focus or zoom. Move back until the corona is sharp — the photo is saved at high resolution so you can zoom in later. For the sharpest close-up, tap <strong>Phone camera app</strong> and use its own macro mode.')
-      : 'Tap ● Take photo. Choose <strong>🔬 Macro</strong> for close-ups of the corona.';
+        ? `<strong>Macro mode:</strong> ${notes.join(' + ')}. Hold the phone about 10 cm from the plant, slide <em>Focus</em> until the spines, hairs or leaf windows are sharp, then hold still and tap ● Take photo. Saved at high resolution.`
+        : '<strong>Macro mode:</strong> this browser can\'t control focus or zoom. Move back until the close-up is sharp — the photo is saved at high resolution so you can zoom in later. For the sharpest close-up, tap <strong>Phone camera app</strong> and use its own macro mode.')
+      : 'Tap ● Take photo. Choose <strong>🔬 Macro</strong> for close-ups of flowers, spines or leaf patterns.';
     $('camExpNote').classList.toggle('hidden', !cam.darker);
   }
 
   // ---------- v1.6.8 steady shot, timer, best-of-burst ----------
-  const CAMOPT_KEY = 'stapeliad-cam-opts';
+  const CAMOPT_KEY = 'succulent-cactus-cam-opts';
   const camOpts = { steady: true, timer: false };
   try {
     const s = JSON.parse(localStorage.getItem(CAMOPT_KEY) || 'null');
@@ -1896,10 +2211,9 @@
 
   function labelHTML(p, opts) {
     const extra = '';
-    return `<div class="plabel ${opts.size}">
+    return `<div class="plabel ${opts.size}">${state.licence ? '' : '<span class="plabel-demo">DEMO</span>'}
       ${opts.qr ? window.QR.svg(p.plantCode, { quiet: 1 }) : ''}
       <div class="plabel-text">
-        ${trialLocked() ? '<span class="plabel-demo">DEMO</span>' : ''}
         <span class="plabel-code">${esc(p.plantCode)}</span>
         <span class="plabel-name">${esc(p.scientificName)}</span>
         ${extra ? `<span class="plabel-extra">${esc(extra)}</span>` : ''}
@@ -2211,11 +2525,7 @@
         incomingProducts = Array.isArray(parsed.products) ? parsed.products : [];
         if (parsed.codeSeq) state.codeSeq = Math.max(state.codeSeq, Number(parsed.codeSeq) || 0);
         if (parsed.ownerName && !state.ownerName) await saveOwner(parsed.ownerName);
-        const backupCode = (parsed.licence && parsed.licence.code) || (typeof parsed.license === 'string' ? parsed.license : '');
-        if (backupCode && trialLocked()) {
-          const lic = await verifyUnlockCode(backupCode);
-          if (lic) await applyLicence(lic);
-        }
+        if (parsed.licence && parsed.licence.code && !state.licence) await applyLicenceCode(parsed.licence.code);
       }
     }
 
@@ -2251,16 +2561,17 @@
 
   function backupPayload() {
     return {
-      format: 'stapeliads-offline-explorer',
+      format: 'succulent-cactus-collector',
       version: 4,
-      appVersion: '1.6',
+      appVersion: '1.0',
       ownerName: state.ownerName || '',
+      licence: state.licence ? { code: state.licence.code } : null,
       exportedAt: new Date().toISOString(),
       codeSeq: state.codeSeq,
+      // v1.6.9: thumbnails are rebuilt after a restore, and the old duplicate first photo is not needed
       plants: state.plants.map((p) => ({ ...p, photo: '', photos: p.photos.map(({ thumb, ...ph }) => ph) })),
       treatments: state.treatments,
-      products: state.products,
-      licence: state.license ? { code: state.license.code } : null
+      products: state.products
     };
   }
 
@@ -2271,7 +2582,7 @@
   }
 
   async function sendBackupWhatsApp() {
-    const fileName = `stapeliad-collector-backup-${todayISO()}.json`;
+    const fileName = `succulent-cactus-collector-backup-${todayISO()}.json`;
     const json = JSON.stringify(backupPayload());
     const tw = (en, af) => (window.I18N && window.I18N.lang === 'af' ? af : en);
     // Chrome only shares certain file types (not .json), so the shared copy is a .txt file.
@@ -2285,7 +2596,7 @@
       if (ok) {
         showNotice(tw('In the menu that opens, choose WhatsApp, then Message yourself, and send.', 'Kies in die lys wat oopmaak WhatsApp, dan Message yourself, en stuur.'));
         try {
-          await navigator.share({ files: [file], title: 'Stapeliad Collector backup' });
+          await navigator.share({ files: [file], title: 'Succulent & Cactus Collector backup' });
           await backupDone();
           showNotice(tw('Backup sent. On your other device, open WhatsApp › Message yourself and download the file. To restore it, tap Restore from a backup.', 'Rugsteun gestuur. Maak WhatsApp › Message yourself op jou ander toestel oop en laai die lêer af. Tik op Herstel uit \'n rugsteun om dit terug te sit.'));
           return;
@@ -2310,7 +2621,7 @@
 
   async function exportJSON() {
     const payload = backupPayload();
-    const fileName = `stapeliad-collector-backup-${todayISO()}.json`;
+    const fileName = `succulent-cactus-collector-backup-${todayISO()}.json`;
     const json = JSON.stringify(payload);
     let done = false;
     const onPhone = window.matchMedia?.('(pointer: coarse)').matches;
@@ -2318,7 +2629,7 @@
       try {
         const file = new File([json], fileName.replace(/\.json$/, '.txt'), { type: 'text/plain' });
         if (navigator.canShare({ files: [file] })) {
-          await navigator.share({ files: [file], title: 'Stapeliad Collector backup', text: 'Backup of my stapeliad collection — save this file on your PC.' });
+          await navigator.share({ files: [file], title: 'Succulent & Cactus Collector backup', text: 'Backup of my succulent and cactus collection — save this file on your PC.' });
           done = true;
         }
       } catch (err) {
@@ -2337,7 +2648,7 @@
     await renderLastBackup();
     showNotice(onPhone
       ? 'Backup made. Keep a copy on your PC — see “How do I get my backup onto my PC?”.'
-      : `Backup saved as ${fileName}. Keep it somewhere safe, such as Documents › Stapeliad backups.`);
+      : `Backup saved as ${fileName}. Keep it somewhere safe, such as Documents › Succulent backups.`);
   }
 
   // ---------- Word (.docx) plant list, built offline ----------
@@ -2409,19 +2720,21 @@
     }));
   }
 
-  function buildPlantListDocx(groups, subtitle, note = '', topNote = '') {
+  function buildPlantListDocx(groups, subtitle) {
     const body = [
-      wPara([{ text: isAf() ? 'Stapeliad-versamelaar — Plantlys' : 'Stapeliad Collector — Plant list', bold: true, size: 36, color: '183D32' }], { spaceAfter: 60 }),
-      wPara([{ text: subtitle, size: 20, color: '68766F' }], { spaceAfter: topNote ? 60 : 240 })
+      wPara([{ text: 'Succulent & Cactus Collector — Plant list', bold: true, size: 36, color: '183D32' }], { spaceAfter: 60 }),
+      wPara([{ text: subtitle, size: 20, color: '68766F' }], { spaceAfter: state.licence ? 240 : 60 })
     ];
-    if (topNote) body.push(wPara([{ text: topNote, bold: true, size: 18, color: '9A7A2A' }], { spaceAfter: 240 }));
+    if (!state.licence) body.push(wPara([{ text: 'DEMO COPY — made with the demo version of Succulent & Cactus Collector', bold: true, size: 18, color: '9A7A2A' }], { spaceAfter: 240 }));
+    const docEnd = state.licence
+      ? wPara([{ text: `Succulent & Cactus Collector · Licensed to ${state.licence.name}`, size: 16, color: '68766F' }], { spaceBefore: 360 })
+      : wPara([{ text: 'Made with the demo version of Succulent & Cactus Collector', size: 16, color: '9A7A2A' }], { spaceBefore: 360 });
     groups.forEach(([genus, names]) => {
       body.push(wPara([{ text: genus, bold: true, italic: true, size: 26, color: '183D32' }, { text: `  (${names.length})`, size: 20, color: '68766F' }], { spaceBefore: 200, spaceAfter: 60, keepNext: true }));
       names.forEach((n) => body.push(wPara(nameRuns(n), { spaceAfter: 20, indent: 360 })));
     });
-    if (note) body.push(wPara([{ text: note, italic: true, size: 18, color: '68766F' }], { spaceBefore: 360 }));
     const doc = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body.join('')}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body.join('')}${docEnd}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>`;
     const types = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`;
     const rels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -2450,19 +2763,12 @@
       .sort((a, b) => a[0].localeCompare(b[0]))
       .map(([g, set]) => [g, [...set].sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()))]);
     const total = groups.reduce((sum, [, names]) => sum + names.length, 0);
-    const subtitle = isAf()
-      ? `${state.ownerName ? `Versameling van ${state.ownerName} · ` : ''}${total} ${total === 1 ? 'spesie' : 'spesies'} in ${groups.length} ${groups.length === 1 ? 'genus' : 'genera'} · ${fmtDate(todayISO())}`
-      : `${state.ownerName ? `Collection of ${state.ownerName} · ` : ''}${total} species in ${groups.length} ${groups.length === 1 ? 'genus' : 'genera'} · ${fmtDate(todayISO())}`;
-    const af = isAf();
-    const topNote = trialLocked()
-      ? (af ? 'DEMO-KOPIE — gemaak met die demo-weergawe van Stapeliad-versamelaar' : 'DEMO COPY — made with the demo version of Stapeliad Collector')
-      : '';
-    const note = state.license ? `${af ? 'Stapeliad-versamelaar · Gelisensieer aan' : 'Stapeliad Collector · Licensed to'} ${state.license.name}` : '';
-    const blob = buildPlantListDocx(groups, subtitle, note, topNote);
+    const subtitle = `${state.ownerName ? `Collection of ${state.ownerName} · ` : ''}${total} ${total === 1 ? 'species' : 'species'} in ${groups.length} ${groups.length === 1 ? 'genus' : 'genera'} · ${fmtDate(todayISO())}`;
+    const blob = buildPlantListDocx(groups, subtitle);
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `stapeliad-collector-plant-list-${todayISO()}.docx`;
+    a.download = `succulent-cactus-collector-plant-list-${todayISO()}.docx`;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -2572,7 +2878,7 @@
     // Search re-renders on "input" only. Listening to "change" as well re-rendered the list when the
     // search box lost focus, which swallowed the first tap on a card button.
     $('search').addEventListener('input', renderCollection);
-    ['statusFilter', 'genusFilter', 'dormancyFilter'].forEach((id) => {
+    ['statusFilter', 'genusFilter', 'groupFilter', 'dormancyFilter'].forEach((id) => {
       $(id).addEventListener('change', renderCollection);
     });
 
@@ -2606,6 +2912,7 @@
       $('search').value = '';
       $('statusFilter').value = 'collection';
       $('genusFilter').value = '';
+      $('groupFilter').value = '';
       $('dormancyFilter').value = '';
       state.favouritesOnly = false;
       state.hasPhotoOnly = false;
@@ -2708,7 +3015,7 @@
         const p = state.plants.find((x) => x.id === flowerBtn.dataset.flower);
         if (p) {
           openFlowerDialog(p);
-          openCamera({ label: 'Flower face', title: `Flowering: ${p.scientificName}`, onPhotos: addFlowerShots }); // one tap opens the camera
+          openCamera({ label: FLOWER_LABEL, title: `Flowering: ${p.scientificName}`, onPhotos: addFlowerShots }); // one tap opens the camera
         }
         return;
       }
@@ -2796,6 +3103,13 @@
       state.welcomeDone = true;
       await saveMeta('welcomeDone', true);
       renderWelcome();
+      showToast('Welcome guide hidden. Tap “👋 Welcome guide” at the bottom of the page to see it again.');
+    });
+    $('welcomeReopen').addEventListener('click', async () => {
+      state.welcomeDone = false;
+      await saveMeta('welcomeDone', false);
+      renderWelcome();
+      $('welcomeCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
     $('wsNameBtn').addEventListener('click', () => { window.scrollTo({ top: 0, behavior: 'smooth' }); openOwnerEditor(); });
     $('wsPlantBtn').addEventListener('click', () => openPlantDialog(null));
@@ -2815,7 +3129,7 @@
     });
     $('wsHomeBtn').addEventListener('click', () => {
       if (deferredInstall) { $('installBtn').click(); return; }
-      try { localStorage.removeItem('stapeliad-install-dismissed'); } catch (_) { /* ignore */ }
+      try { localStorage.removeItem(KEYDISMISS); } catch (_) { /* ignore */ }
       renderInstallBar();
       $('installBar').scrollIntoView({ behavior: 'smooth', block: 'center' });
       $('installBar').classList.remove('flash'); void $('installBar').offsetWidth; $('installBar').classList.add('flash');
@@ -2850,11 +3164,11 @@
     });
     $('installNowBar').addEventListener('click', () => $('installBtn').click());
     $('installDismiss').addEventListener('click', () => {
-      try { localStorage.setItem('stapeliad-install-dismissed', '1'); } catch (_) { /* ignore */ }
+      try { localStorage.setItem(KEYDISMISS, '1'); } catch (_) { /* ignore */ }
       renderInstallBar();
     });
     $('installChip').addEventListener('click', () => {
-      try { localStorage.removeItem('stapeliad-install-dismissed'); } catch (_) { /* ignore */ }
+      try { localStorage.removeItem(KEYDISMISS); } catch (_) { /* ignore */ }
       renderInstallBar();
       $('installBar').scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
@@ -2874,13 +3188,13 @@
         let parsed = null;
         try { parsed = JSON.parse(text); } catch (_) { parsed = null; }
         if (!parsed || !(Array.isArray(parsed) || Array.isArray(parsed.plants))) {
-          showNotice(tr('That file is not a Stapeliad Collector backup. Choose the file whose name starts with stapeliad-collector-backup (for example from WhatsApp Documents or Downloads).'));
+          showNotice(tr('That file is not a Succulent & Cactus Collector backup. Choose the file whose name starts with succulent-cactus-collector-backup (for example from WhatsApp Documents or Downloads).'));
           return;
         }
         await importPayload(text, 'backup.json');
         showNotice(`Backup restored from ${file.name}. Plants were added or updated; nothing was deleted.`);
       } catch (err) {
-        showNotice(`Could not restore that file: ${err.message}. Choose a stapeliad-collector-backup….json file.`);
+        showNotice(`Could not restore that file: ${err.message}. Choose a succulent-cactus-collector-backup….json file (Stapeliad Collector backups also work).`);
       } finally {
         e.target.value = '';
       }
@@ -2906,6 +3220,10 @@
       });
     });
 
+    $('quickFind').addEventListener('input', renderQuickFind);
+    $('quickFindList').addEventListener('click', (e) => { const b = e.target.closest('.qf-item'); if (b) pickQuickFind(b); });
+    $('dormancy').addEventListener('change', () => { $('dormancy').dataset.auto = ''; });
+    $('sortBy').addEventListener('change', () => { saveMeta('sortBy', $('sortBy').value); renderCollection(); });
     $('genusPick').addEventListener('change', () => {
       const g = $('genusPick').value;
       if (g === OTHER) {
@@ -2960,6 +3278,7 @@
     });
     $('genus').addEventListener('input', updateCitesHint);
     $('acceptedName').addEventListener('input', updateCitesHint);
+    $('family').addEventListener('input', () => { familyTouched = Boolean($('family').value.trim()); });
     $('status').addEventListener('change', () => { updateLossBox(); updateCodeBox(); });
 
     $('photo').addEventListener('change', async (e) => {
@@ -3008,7 +3327,7 @@
     $('eventPhotoInput').addEventListener('change', async (e) => {
       const files = [...(e.target.files || [])];
       if (!files.length || !state.eventPhotoTarget) return;
-      const label = $('photoLabel').value || 'Flower face';
+      const label = $('photoLabel').value || FLOWER_LABEL;
       const added = await filesToPhotos(files, label, state.eventPhotoTarget);
       workingPhotos.push(...added);
       renderPhotoGallery();
@@ -3029,16 +3348,18 @@
     $('captureInput').addEventListener('change', async (e) => {
       const files = [...(e.target.files || [])];
       if (!files.length) return;
+      showToast(enh.on ? '✨ Adding and enhancing your photo…' : 'Adding your photo…');
       const shots = await filesToPhotos(files, state.captureLabel);
       if (typeof state.nativeOnPhotos === 'function') state.nativeOnPhotos(shots);
+      if (shots.length) showToast(shots.length === 1 ? '✓ Photo added from the phone camera.' : `✓ ${shots.length} photos added from the phone camera.`);
     });
 
     // In-app camera
     const addWorkingPhotos = (photos) => { workingPhotos.push(...photos); renderPhotoGallery(); };
     const camTitle = () => `Photos: ${$('scientificName').value.trim() || 'new plant'}`;
     $('takePhotoBtn').addEventListener('click', () => {
-      const label = $('photoLabel').value || 'Flower face';
-      openCamera({ label: ['Flower face', MACRO_LABEL, 'Side / tube', 'Stem / habit'].includes(label) ? label : 'Flower face', title: camTitle(), onPhotos: addWorkingPhotos });
+      const label = $('photoLabel').value || FLOWER_LABEL;
+      openCamera({ label: [FLOWER_LABEL, MACRO_LABEL, 'Side view', 'Whole plant'].includes(label) ? label : FLOWER_LABEL, title: camTitle(), onPhotos: addWorkingPhotos });
     });
     $('takeMacroBtn').addEventListener('click', () => openCamera({ label: MACRO_LABEL, title: camTitle(), onPhotos: addWorkingPhotos }));
     document.querySelectorAll('[data-cam-label]').forEach((b) => b.addEventListener('click', () => setCamLabel(b.dataset.camLabel)));
@@ -3116,7 +3437,19 @@
     $('camNative').addEventListener('click', () => {
       const { label, onPhotos } = { label: cam.label, onPhotos: cam.onPhotos };
       $('cameraDialog').close();
-      openNativeCamera(label, onPhotos);
+      nativeCameraWithTip(label, onPhotos);
+    });
+    $('nativeCamGo').addEventListener('click', () => {
+      if ($('nativeCamNoShow').checked) { try { localStorage.setItem(NATIVE_TIP_KEY, 'hide'); } catch (_) { /* ignore */ } }
+      $('nativeCamDialog').close();
+      const p = nativePending; nativePending = null;
+      if (p) openNativeCamera(p.label, p.onPhotos);          // still inside the tap, so the phone allows it
+    });
+    const nativeCancel = () => { nativePending = null; $('nativeCamDialog').close(); };
+    $('nativeCamCancel').addEventListener('click', nativeCancel);
+    $('closeNativeCam').addEventListener('click', nativeCancel);
+    $('captureInput').addEventListener('cancel', () => {
+      showNotice('No photo came back from the phone camera. Next time, tap ✓ or OK after taking the photo.');
     });
     $('camZoom').addEventListener('input', () => applyCamConstraint({ zoom: Number($('camZoom').value) }));
     $('camFocus').addEventListener('input', () => applyCamConstraint({ focusMode: 'manual', focusDistance: Number($('camFocus').value) }));
@@ -3162,7 +3495,7 @@
         status,
         scientificName: sci,
         genus: $('genus').value.trim() || deriveGenus(sci),
-        family: $('family').value.trim() || 'Apocynaceae',
+        family: $('family').value.trim() || familyFor($('genus').value.trim() || deriveGenus(sci)),
         acceptedName: $('acceptedName').value,
         propagationType: $('propagationType').value,
         dormancy: $('dormancy').value,
@@ -3268,7 +3601,7 @@
       const genus = $('genus').value.trim() || deriveGenus($('scientificName').value);
       const issue = $('tIssue').value.trim();
       const product = $('tProduct').value.trim();
-      if (!issue && !product) {
+      if (!issue && !product && !['Watering', 'Feeding'].includes($('tType').value)) {
         showNotice('Enter at least a pest/issue or treatment product.');
         return;
       }
@@ -3444,11 +3777,10 @@
     $('exportData').addEventListener('click', exportJSON);
     $('sendWhatsApp').addEventListener('click', sendBackupWhatsApp);
     $('exportCsv').addEventListener('click', () => {
-      downloadFile(`stapeliad-collector-plant-table-${todayISO()}.csv`, toCSV(state.plants.map((p) => (p.sensitiveLocality ? { ...p, gps: '' } : p)), FULL_CSV_COLS), 'text/csv;charset=utf-8');
+      downloadFile(`succulent-cactus-collector-plant-table-${todayISO()}.csv`, toCSV(state.plants.map((p) => (p.sensitiveLocality ? { ...p, gps: '' } : p)), FULL_CSV_COLS), 'text/csv;charset=utf-8');
       showNotice('Plant table saved for Excel. It has no photos — use Back up now for a full backup.');
     });
     $('exportShare').addEventListener('click', exportShareList);
-
 
     $('backupNow').addEventListener('click', exportJSON);
     $('backupLater').addEventListener('click', async () => {
@@ -3743,12 +4075,12 @@
     $('listPhotos').checked = listState.withPhotos;
     $('listPhotosText').textContent = L(`Also add the photos (${nPhotos} plants have one)`, `Voeg ook die foto’s by (${nPhotos} plante het een)`);
     $('listSummary').innerHTML = L(
-      `<strong>${items.length} plants</strong> found in <em>${esc(listState.fileName)}</em>: ${nOk} match the stapeliad list, ${nFix} may be misspelt, ${nNew} new names${nDup ? `, ${nDup} already in your app` : ''}.`,
-      `<strong>${items.length} plante</strong> gevind in <em>${esc(listState.fileName)}</em>: ${nOk} pas by die stapeliad-lys, ${nFix} is dalk verkeerd gespel, ${nNew} nuwe name${nDup ? `, ${nDup} reeds in jou toep` : ''}.`);
+      `<strong>${items.length} plants</strong> found in <em>${esc(listState.fileName)}</em>: ${nOk} match the plant list, ${nFix} may be misspelt, ${nNew} new names${nDup ? `, ${nDup} already in your app` : ''}.`,
+      `<strong>${items.length} plante</strong> gevind in <em>${esc(listState.fileName)}</em>: ${nOk} pas by die plantlys, ${nFix} is dalk verkeerd gespel, ${nNew} nuwe name${nDup ? `, ${nDup} reeds in jou toep` : ''}.`);
     $('listRows').innerHTML = items.map((it, i) => {
       const meta = [it.quantity > 1 ? `🪴 ×${it.quantity}` : '', it.colourForm ? `🎨 ${esc(it.colourForm)}` : '', it.locality ? esc(window.t ? window.t(it.locality) : it.locality) : ''].filter(Boolean).join(' · ');
       let badge = '';
-      if (it.kind === 'ok') badge = `<span class="lbadge ok">✓ ${esc(L('In the stapeliad list', 'In die stapeliad-lys'))}</span>`;
+      if (it.kind === 'ok') badge = `<span class="lbadge ok">✓ ${esc(L('In the plant list', 'In die plantlys'))}</span>`;
       else if (it.kind === 'fix') badge = it.use === it.name
         ? `<span class="lbadge fix">? ${esc(L('Did you mean', 'Bedoel jy'))} <button type="button" class="linkbtn" data-listfix="${i}"><em>${esc(it.suggest)}</em></button></span>`
         : `<span class="lbadge ok">✓ ${esc(L('Corrected from', 'Reggemaak van'))} “${esc(it.name)}” <button type="button" class="linkbtn" data-listunfix="${i}">${esc(L('undo', 'ontdoen'))}</button></span>`;
@@ -3993,7 +4325,7 @@
       wPara([{ text: af ? 'Plante te koop' : 'Plants for sale', bold: true, size: 40, color: '183D32' }], { spaceAfter: 60 }),
       wPara([{ text: `${state.ownerName ? (af ? `Van ${state.ownerName} · ` : `From ${state.ownerName} · `) : ''}${af ? `${list.length} ${list.length === 1 ? 'soort' : 'soorte'}, ${total} ${total === 1 ? 'plant' : 'plante'} altesaam` : `${list.length} kind${list.length === 1 ? '' : 's'}, ${total} plant${total === 1 ? '' : 's'} in total`} · ${fmtDate(todayISO())}`, size: 20, color: '68766F' }], { spaceAfter: trialLocked() ? 60 : 240 })
     ];
-    if (trialLocked()) body.push(wPara([{ text: af ? 'DEMO-KOPIE — gemaak met die demo-weergawe van Stapeliad-versamelaar' : 'DEMO COPY — made with the demo version of Stapeliad Collector', bold: true, size: 18, color: '9A7A2A' }], { spaceAfter: 240 }));
+    if (trialLocked()) body.push(wPara([{ text: af ? 'DEMO-KOPIE — gemaak met die demo-weergawe van Vetplant- & Kaktusversamelaar' : 'DEMO COPY — made with the demo version of Succulent & Cactus Collector', bold: true, size: 18, color: '9A7A2A' }], { spaceAfter: 240 }));
     groups.forEach(([genus, plants]) => {
       body.push(wPara([{ text: genus, bold: true, italic: true, size: 26, color: '183D32' }], { spaceBefore: 200, spaceAfter: 60, keepNext: true }));
       plants.sort((x, y) => x.scientificName.localeCompare(y.scientificName) || String(x.colourForm || '').localeCompare(String(y.colourForm || '')))
@@ -4005,7 +4337,7 @@
         });
     });
     body.push(wPara([{ text: af ? 'Pryse, afhaal en pos: kontak die verkoper.' : 'Prices, collection and postage: please contact the seller.', italic: true, size: 20, color: '68766F' }], { spaceBefore: 360 }));
-    if (state.license) body.push(wPara([{ text: `${af ? 'Stapeliad-versamelaar · Gelisensieer aan' : 'Stapeliad Collector · Licensed to'} ${state.license.name}`, italic: true, size: 18, color: '68766F' }], { spaceBefore: 120 }));
+    if (state.licence) body.push(wPara([{ text: `${af ? 'Vetplant- & Kaktusversamelaar · Gelisensieer aan' : 'Succulent & Cactus Collector · Licensed to'} ${state.licence.name}`, italic: true, size: 18, color: '68766F' }], { spaceBefore: 120 }));
     const doc = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body.join('')}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>`;
     const types = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -4036,8 +4368,8 @@
     const who = (state.ownerName || '').trim();
     const possessive = who ? (af ? `${who} se` : (/s$/i.test(who) ? `${who}’` : `${who}’s`)) : '';
     lines.push(who
-      ? `🌵 *${af ? `Stapeliads – ${possessive} plante te koop` : `Stapeliads – ${possessive} plants for sale`}*`
-      : `🌵 *${af ? 'Stapeliads te koop' : 'Stapeliads for sale'}*`);
+      ? `🌵 *${af ? `Vetplante & kaktusse – ${possessive} plante te koop` : `Succulents & cacti – ${possessive} plants for sale`}*`
+      : `🌵 *${af ? 'Vetplante & kaktusse te koop' : 'Succulents & cacti for sale'}*`);
     lines.push(`${fmtDate(todayISO())} · ${af ? `${total} ${total === 1 ? 'plant' : 'plante'}` : `${total} plant${total === 1 ? '' : 's'}`}`);
     [...byGenus.entries()].sort((x, y) => x[0].localeCompare(y[0])).forEach(([genus, plants]) => {
       lines.push('');
@@ -4047,7 +4379,7 @@
     });
     lines.push('');
     lines.push(af ? 'Pryse, afhaal en pos: stuur vir my ’n boodskap.' : 'Prices, collection and postage: send me a message.');
-    if (trialLocked()) lines.push(af ? '(Gemaak met die demo van Stapeliad-versamelaar)' : '(Made with the demo of Stapeliad Collector)');
+    if (trialLocked()) lines.push(af ? '(Gemaak met die demo van Vetplant- & Kaktusversamelaar)' : '(Made with the demo of Succulent & Cactus Collector)');
     return { text: lines.join('\n'), count: list.length };
   }
   async function sendSaleWhatsApp() {
@@ -4085,150 +4417,11 @@
     if (e.target.id === 'forSale') $('saleQtyWrap').classList.toggle('hidden', !e.target.checked);
   });
 
-  // ---------- demo copy & full licence ----------
-  const LIC = CFG.licence || {};
+  // ---------- shared helpers for the newer features ----------
   const isSample = (p) => String(p.id || '').startsWith('demo-');
-  const trialLocked = () => Boolean(CFG.demoCopy) && !state.license;
+  const trialLocked = () => !state.licence;
   const tr = (s) => (window.t ? window.t(s) : s);
   const isAf = () => Boolean(window.I18N && window.I18N.lang === 'af');
-  const licPrice = () => LIC.price || 'R149';
-
-  const LICENCE_ERRORS = {
-    empty: 'Paste your unlock code first.',
-    format: "That doesn't look like an unlock code. Copy the whole code or link and try again.",
-    invalid: 'This unlock code is not valid. Check that you copied all of it, or ask for a new one.',
-    insecure: "This browser can't check codes on this connection. Open the app from its https:// web address and try again."
-  };
-
-  // Returns { name, code } for a valid code, or null. `reason` explains a failure.
-  async function verifyUnlockCode(raw) {
-    if (!window.LICENCE) return null;
-    const res = await window.LICENCE.verify(raw);
-    return res.ok ? { name: res.name, code: res.code } : null;
-  }
-
-  function renderLicence() {
-    const locked = trialLocked();
-    document.body.classList.toggle('demo-copy', locked);
-    document.querySelectorAll('.price').forEach((el) => { el.textContent = licPrice(); });
-    $('trialBar').classList.toggle('hidden', !locked);
-    $('trialBar').classList.toggle('compact', locked && state.plants.filter((p) => !isSample(p)).length < 3);
-    $('trialText').textContent = `— everything works. Remove the demo label for a once-off ${licPrice()}.`;
-    $('licenceCard').classList.toggle('hidden', !CFG.demoCopy);
-    $('licenceCard').classList.toggle('licensed', Boolean(state.license));
-    $('removeSamplesAny').classList.toggle('hidden', !state.plants.some(isSample));
-    const line = $('licenceLine');
-    if (state.license) {
-      line.innerHTML = `Licensed to <strong>${esc(state.license.name)}</strong>`;
-    } else if (CFG.demoCopy) {
-      line.innerHTML = 'Demo copy · <button type="button" class="linkbtn inline" data-open-licence>Get full licence</button>';
-      line.querySelector('[data-open-licence]').addEventListener('click', () => openUnlock());
-    } else {
-      line.textContent = '';
-    }
-    if (locked) {
-      $('licenceTitle').textContent = 'Demo copy';
-      $('licenceText').textContent = `Everything works. A once-off ${licPrice()} licence removes the demo label and shows your name as the licence holder.`;
-      $('licenceBtn').textContent = 'Get full licence';
-    } else if (state.license) {
-      $('licenceTitle').textContent = 'Full licence';
-      $('licenceText').textContent = `Licensed to ${state.license.name}. Thank you for your support.`;
-      $('licenceBtn').textContent = 'Your licence';
-    }
-  }
-
-  function renderPayment() {
-    const rows = [
-      ['Bank', LIC.bank], ['Account name', LIC.accountName], ['Account number', LIC.accountNumber],
-      ['Branch code', LIC.branchCode], ['Account type', LIC.accountType]
-    ].filter(([, v]) => v);
-    if (rows.length) {
-      rows.push(['Reference', LIC.reference || 'Your name and surname']);
-      rows.push(['Amount', licPrice()]);
-      if (LIC.swift) rows.push(['SWIFT/BIC (international)', LIC.swift]);
-    }
-    const copyable = ['Account number', 'Branch code', 'SWIFT/BIC (international)'];
-    $('payTitle').textContent = `Pay ${licPrice()} by EFT`;
-    $('payDetails').innerHTML = rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd><span>${esc(v)}</span>${copyable.includes(k) ? ` <button type="button" class="smallbtn copybtn" data-copy-text="${esc(String(v).replace(/\s+/g, ''))}">Copy</button>` : ''}</dd>`).join('');
-    $('payDetails').classList.toggle('hidden', !rows.length);
-    $('payNotReady').classList.toggle('hidden', Boolean(rows.length));
-
-    const seller = LIC.sellerName || 'the seller';
-    const proof = String(LIC.sendProofTo || '').trim();
-    $('popNote').textContent = proof
-      ? `Send it to ${seller} (${proof}), together with the name you want on your licence.`
-      : `Send it to ${seller}, together with the name you want on your licence.`;
-    const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(proof) ? proof : '';
-    const acts = $('proofActions');
-    if (email) {
-      const af = isAf();
-      const subject = af ? 'Stapeliad-versamelaar — bewys van betaling' : 'Stapeliad Collector — proof of payment';
-      const body = af
-        ? `Hallo ${seller},\n\nEk het ${licPrice()} per EFT betaal vir ’n Stapeliad-versamelaar-lisensie. My bewys van betaling is aangeheg.\n\nNaam op die lisensie: \n\nDankie`
-        : `Hi ${seller},\n\nI have paid ${licPrice()} by EFT for a Stapeliad Collector licence. My proof of payment is attached.\n\nName for the licence: \n\nThank you`;
-      acts.innerHTML = `<a class="btn primary" href="mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}">✉ Send proof of payment</a> <button type="button" class="btn secondary" data-copy-text="${esc(email)}">Copy email</button>`;
-    } else {
-      acts.innerHTML = '';
-    }
-    acts.classList.toggle('hidden', !email);
-  }
-
-  function showLicensedPanel(fresh) {
-    $('unlockTitle').textContent = fresh ? 'Thank you!' : 'Your licence';
-    $('unlockDoneTitle').textContent = `Licensed to ${state.license.name}`;
-    $('unlockDoneText').textContent = fresh
-      ? 'The demo label is gone from the app, your pot labels and your plant list. Your plants are not touched. Thank you for your support!'
-      : 'This copy of Stapeliad Collector is fully licensed.';
-    $('sampleChoice').classList.toggle('hidden', !(fresh && state.plants.some(isSample)));
-    $('unlockBuy').classList.add('hidden');
-    $('unlockDone').classList.remove('hidden');
-    $('doUnlock').classList.add('hidden');
-  }
-
-  function openUnlock() {
-    $('unlockCode').value = '';
-    $('unlockStatus').textContent = '';
-    $('unlockStatus').className = 'unlock-status';
-    if (state.license) {
-      showLicensedPanel(false);
-    } else {
-      $('unlockTitle').textContent = 'Remove the demo label';
-      renderPayment();
-      $('unlockBuy').classList.remove('hidden');
-      $('unlockDone').classList.add('hidden');
-      $('doUnlock').classList.remove('hidden');
-    }
-    if (!$('unlockDialog').open) $('unlockDialog').showModal();
-  }
-
-  async function applyLicence(lic) {
-    state.license = { name: lic.name, code: lic.code, at: new Date().toISOString() };
-    await saveMeta('license', state.license);
-    if (!state.ownerName && lic.name) await saveOwner(lic.name);
-    refreshAll();
-  }
-
-  // Checks a pasted code or link. Returns true when unlocked.
-  async function tryUnlock(input) {
-    const status = $('unlockStatus');
-    const res = window.LICENCE ? await window.LICENCE.verify(input) : { ok: false, reason: 'insecure' };
-    if (!res.ok) {
-      status.className = 'unlock-status err';
-      status.textContent = LICENCE_ERRORS[res.reason] || LICENCE_ERRORS.invalid;
-      return false;
-    }
-    await applyLicence(res);
-    status.textContent = '';
-    showLicensedPanel(true);
-    return true;
-  }
-
-  async function doUnlock() {
-    $('unlockStatus').className = 'unlock-status';
-    $('unlockStatus').textContent = '';
-    await tryUnlock($('unlockCode').value);
-  }
-
   async function removeSamplePlants() {
     const keepPlants = state.plants.filter((p) => !isSample(p));
     const removed = state.plants.length - keepPlants.length;
@@ -4240,64 +4433,6 @@
     await saveMeta('products', state.products);
     refreshAll();
     return removed;
-  }
-
-  // Tap-to-unlock link: https://your-site/#unlock=STP1.…  (works on first open and while the app is open)
-  async function unlockFromLink() {
-    const m = (location.hash || '').match(/unlock=([^&]+)/) || (location.search || '').match(/[?&]unlock=([^&]+)/);
-    if (!m) return;
-    const raw = decodeURIComponent(m[1]);
-    try { history.replaceState(null, '', location.pathname); } catch (_) { /* ignore */ }
-    if (!CFG.demoCopy) return;
-    if (state.license) {
-      const again = await verifyUnlockCode(raw);
-      if (again && again.name === state.license.name) { openUnlock(); return; }
-    }
-    openUnlock();
-    $('unlockCode').value = raw;
-    await tryUnlock(raw);
-  }
-
-  function openTerms() {
-    const contact = CFG.contactEmail || LIC.sendProofTo || '';
-    $('termsContact').textContent = contact ? `Questions about these terms? Contact ${contact}` : '';
-    $('termsContact').classList.toggle('hidden', !contact);
-    $('termsDialog').showModal();
-  }
-
-  async function copyText(btn) {
-    const text = btn.dataset.copyText;
-    try { await navigator.clipboard.writeText(text); } catch (_) {
-      const ta = document.createElement('textarea');
-      ta.value = text; document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); } catch (__) { /* ignore */ }
-      ta.remove();
-    }
-    const old = btn.textContent;
-    btn.textContent = tr('Copied ✓');
-    setTimeout(() => { btn.textContent = old; }, 1400);
-  }
-
-  function wireLicence() {
-    document.querySelectorAll('[data-open-licence]').forEach((b) => b.addEventListener('click', () => openUnlock()));
-    ['closeUnlock', 'cancelUnlock'].forEach((id) => $(id).addEventListener('click', () => $('unlockDialog').close()));
-    $('doUnlock').addEventListener('click', doUnlock);
-    $('unlockCode').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); doUnlock(); } });
-    $('unlockDialog').addEventListener('click', (e) => {
-      const b = e.target.closest('[data-copy-text]');
-      if (b) copyText(b);
-    });
-    $('removeSamples').addEventListener('click', async () => {
-      const n = await removeSamplePlants();
-      $('unlockDialog').close();
-      showToast(`Removed ${n} sample plants. Your own plants are kept.`);
-    });
-    $('keepSamples').addEventListener('click', () => $('unlockDialog').close());
-    $('removeSamplesAny').addEventListener('click', async () => {
-      const n = await removeSamplePlants();
-      showToast(`Removed ${n} sample plants. Your own plants are kept.`);
-    });
-    window.addEventListener('hashchange', unlockFromLink);
   }
 
   // ---------- simple / advanced mode ----------
@@ -4315,6 +4450,7 @@
   // ---------- first-visit welcome ----------
   let deferredInstall = null;
   const isStandalone = () => window.matchMedia?.('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  const KEYDISMISS = 'succulent-cactus-install-dismissed';
   const UA = navigator.userAgent || '';
   const isInApp = /FBAN|FBAV|FB_IAB|FBIOS|Instagram/i.test(UA);
   const isIOS = /iPhone|iPad|iPod/i.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
@@ -4324,10 +4460,11 @@
     const bar = $('installBar');
     if (!bar) return;
     let dismissed = false;
-    try { dismissed = localStorage.getItem('stapeliad-install-dismissed') === '1'; } catch (_) { /* ignore */ }
-    const show = !isStandalone() && (isInApp || !dismissed);
+    try { dismissed = localStorage.getItem(KEYDISMISS) === '1'; } catch (_) { /* ignore */ }
+    // Inside Facebook/Instagram the red "open in your browser" bar takes over, so this bar stays out of the way.
+    const show = !isStandalone() && !inAppBrowser() && (isInApp || !dismissed);
     bar.classList.toggle('hidden', !show);
-    $('installChip').classList.toggle('hidden', show || isStandalone());
+    $('installChip').classList.toggle('hidden', show || isStandalone() || Boolean(inAppBrowser()));
     if (!show) return;
     const mode = isInApp ? 'inapp' : deferredInstall ? 'prompt' : isIOS ? 'ios' : isAndroid ? 'android' : isMac ? 'mac' : 'pc';
     bar.querySelectorAll('[data-inst]').forEach((el) => el.classList.toggle('hidden', el.dataset.inst !== mode));
@@ -4337,7 +4474,7 @@
 
   function renderWelcome() {
     const card = $('welcomeCard');
-    if (state.welcomeDone) { card.classList.add('hidden'); return; }
+    if (state.welcomeDone) { card.classList.add('hidden'); renderInstallBar(); return; }
     card.classList.remove('hidden');
     const steps = [
       ['wsName', Boolean(state.ownerName)],
@@ -4371,6 +4508,173 @@
     el.classList.add(d > (CFG.backupReminderDays || 14) ? 'warn' : 'ok');
   }
 
+  // ---------- opened inside Facebook / Instagram / Messenger? ----------
+  function inAppBrowser() {
+    const ua = navigator.userAgent || '';
+    if (/Instagram/i.test(ua)) return 'Instagram';
+    if (/FBAN\/Messenger|MessengerForiOS|FB_IAB\/Orca|\bOrca-Android/i.test(ua)) return 'Messenger';
+    if (/FBAN|FBAV|FB_IAB|FBIOS|FB4A/i.test(ua)) return 'Facebook';
+    if (/\bLine\//i.test(ua)) return 'LINE';
+    if (/TikTok|musical_ly|BytedanceWebview/i.test(ua)) return 'TikTok';
+    return '';
+  }
+
+  function checkInAppBrowser() {
+    const app = inAppBrowser();
+    if (!app) return;
+    const ua = navigator.userAgent || '';
+    const android = /Android/i.test(ua);
+    const ios = /iPhone|iPad|iPod/i.test(ua);
+    const url = location.href.replace(/#.*$/, '');
+    $('inAppTitle').textContent = `You're viewing this inside ${app}.`;
+    $('inAppBar').classList.remove('hidden');
+    if (android) {
+      const u = new URL(url);
+      // If Chrome is missing, Android falls back to this page with ?inapp=1, so we never loop.
+      const fallback = new URL(url);
+      fallback.searchParams.set('inapp', '1');
+      const intent = `intent://${u.host}${u.pathname}${u.search}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(fallback.toString())};end`;
+      $('inAppOpen').href = intent;
+      $('inAppOpen').classList.remove('hidden');
+      $('inAppAndroidHelp').classList.remove('hidden');
+      // Try once, automatically, to hand the page over to Chrome.
+      let tried = false;
+      try { tried = sessionStorage.getItem('scc-inapp-tried') === '1'; sessionStorage.setItem('scc-inapp-tried', '1'); } catch (_) { /* ignore */ }
+      if (!tried && u.searchParams.get('inapp') !== '1') {
+        window.__inAppAuto = intent;
+        setTimeout(() => { window.location.href = intent; }, 700);
+      }
+    }
+    if (ios) $('inAppIos').classList.remove('hidden');
+    $('inAppCopy').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(url); } catch (_) {
+        const ta = document.createElement('textarea'); ta.value = url; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (__) { /* ignore */ }
+        ta.remove();
+      }
+      $('inAppCopy').textContent = window.t ? window.t('Link copied — paste it in Chrome') : 'Link copied — paste it in Chrome';
+    });
+  }
+
+  // ---------- demo copy / full licence ----------
+  const LIC = CFG.licence || {};
+  const licPrice = () => LIC.price || 'R149';
+
+  function renderLicence() {
+    const lic = state.licence;
+    $('licenceBar').classList.toggle('hidden', Boolean(lic));
+    $('licenceBarText').textContent = `— everything works. Remove the demo label for a once-off ${licPrice()}.`;
+    $('licenceLine').innerHTML = lic
+      ? `Licensed to <strong>${esc(lic.name)}</strong>`
+      : `Demo copy · <button type="button" class="terms-link" data-open-licence>Get full licence</button>`;
+    $('licenceLine').querySelectorAll('[data-open-licence]').forEach((b) => b.addEventListener('click', openLicence));
+  }
+
+  function openLicence() {
+    const lic = state.licence;
+    $('licenceTitle').textContent = lic ? 'Your licence' : 'Remove the demo label';
+    $('licenceDone').classList.toggle('hidden', !lic);
+    $('licenceSteps').classList.toggle('hidden', Boolean(lic));
+    $('licenceUnlock').classList.toggle('hidden', Boolean(lic));
+    $('licenceCode').closest('label').classList.toggle('hidden', Boolean(lic));
+    if (lic) $('licenceDoneText').textContent = `Licensed to ${lic.name}`;
+    $('licenceIntro').textContent = `The demo copy works fully. A once-off licence of ${licPrice()} removes the demo label from the app and your printouts, and shows “Licensed to” with your name. One licence covers all your own devices: phone, tablet, laptop and PC.`;
+    $('licenceStep1').textContent = `Pay ${licPrice()} by EFT`;
+    const rows = [['Bank', LIC.bankName], ['Account name', LIC.accountName], ['Account number', LIC.accountNumber],
+      ['Branch code', LIC.branchCode], ['Account type', LIC.accountType]].filter(([, v]) => v);
+    if (rows.length) rows.push(['Reference', LIC.reference || 'Your name and surname']);
+    const copyable = ['Account number', 'Branch code'];
+    $('licenceBank').innerHTML = rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}${copyable.includes(k) ? ` <button type="button" class="smallbtn copybtn" data-copy-text="${esc(v)}">Copy</button>` : ''}</dd>`).join('');
+    $('licenceBank').classList.toggle('hidden', !rows.length);
+    $('licenceNoBank').classList.toggle('hidden', Boolean(rows.length));
+    const af = window.I18N && window.I18N.lang === 'af';
+    $('licenceProofTo').textContent = LIC.sendProofTo ? ` ${af ? 'aan' : 'to'} ${LIC.sendProofTo}` : '';
+    const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(LIC.sendProofTo || '').trim()) ? LIC.sendProofTo.trim() : '';
+    const acts = $('licenceProofActions');
+    if (email) {
+      const subject = af ? 'Vetplant- & Kaktusversamelaar — bewys van betaling' : 'Succulent & Cactus Collector — proof of payment';
+      const body = af
+        ? `Hallo,\n\nEk het ${licPrice()} per EFT betaal vir ’n lisensie. My bewys van betaling is aangeheg.\n\nNaam op die lisensie: \n\nDankie`
+        : `Hi,\n\nI have paid ${licPrice()} by EFT for a licence. My proof of payment is attached.\n\nName for the licence: \n\nThank you`;
+      acts.innerHTML = `<a class="btn primary" href="mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}">✉ Send proof of payment</a> <button type="button" class="btn secondary" data-copy-text="${esc(email)}">Copy email</button>`;
+    } else {
+      acts.innerHTML = '';
+    }
+    acts.classList.toggle('hidden', !email);
+    $('licenceStatus').textContent = '';
+    $('licenceStatus').className = 'namecheck';
+    $('licenceCode').value = '';
+    $('licenceDialog').showModal();
+  }
+
+  const LICENCE_ERRORS = {
+    empty: 'Paste your unlock code first.',
+    format: "That doesn't look like an unlock code. Copy the whole code or link and try again.",
+    invalid: 'This unlock code is not valid. Check that you copied all of it, or ask for a new one.',
+    insecure: "This browser can't check codes on this connection. Open the app from its https:// web address and try again."
+  };
+
+  // Checks a code; on success saves it and removes the demo label.
+  async function applyLicenceCode(input) {
+    if (!String(input || '').trim()) return { ok: false, reason: 'empty' };
+    if (!window.LICENCE) return { ok: false, reason: 'insecure' };
+    const res = await window.LICENCE.verify(input);
+    if (!res.ok) return res;
+    state.licence = { name: res.name, code: res.code, at: new Date().toISOString() };
+    await saveMeta('licence', state.licence);
+    renderLicence();
+    return res;
+  }
+
+  async function loadLicence(saved) {
+    state.licence = null;
+    if (saved && saved.code && window.LICENCE) {
+      const res = await window.LICENCE.verify(saved.code);
+      if (res.ok) state.licence = { name: res.name, code: res.code, at: saved.at || '' };
+    }
+  }
+
+  async function unlockFromLink() {
+    const m = location.hash.match(/unlock=([^&]+)/);
+    if (!m) return;
+    const res = await applyLicenceCode(decodeURIComponent(m[1]));
+    history.replaceState(null, '', location.pathname + location.search);
+    if (res.ok) showToast(`Unlocked — licensed to ${res.name}. Thank you!`);
+    else showNotice(LICENCE_ERRORS[res.reason] || LICENCE_ERRORS.invalid, true);
+  }
+
+  function wireLicence() {
+    document.querySelectorAll('[data-open-licence]').forEach((b) => b.addEventListener('click', openLicence));
+    ['closeLicence', 'licenceCancel'].forEach((id) => $(id).addEventListener('click', () => $('licenceDialog').close()));
+    $('licenceUnlock').addEventListener('click', async () => {
+      const st = $('licenceStatus');
+      const res = await applyLicenceCode($('licenceCode').value);
+      st.className = `namecheck ${res.ok ? 'ok' : 'warn'}`;
+      if (res.ok) {
+        st.textContent = `✓ Unlocked. Licensed to ${res.name}. Thank you for your support!`;
+        $('licenceUnlock').classList.add('hidden');
+        $('licenceCode').closest('label').classList.add('hidden');
+        $('licenceSteps').classList.add('hidden');
+      } else {
+        st.textContent = LICENCE_ERRORS[res.reason] || LICENCE_ERRORS.invalid;
+      }
+    });
+    window.addEventListener('hashchange', unlockFromLink);
+    $('licenceDialog').addEventListener('click', async (e) => {
+      const b = e.target.closest('[data-copy-text]');
+      if (!b) return;
+      const text = b.dataset.copyText;
+      try { await navigator.clipboard.writeText(text); } catch (_) {
+        const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (__) { /* ignore */ }
+        ta.remove();
+      }
+      const old = b.textContent;
+      b.textContent = window.t ? window.t('Copied ✓') : 'Copied ✓';
+      setTimeout(() => { b.textContent = old; }, 1400);
+    });
+  }
+
   // ---------- collector's name in the header ----------
   function renderOwner() {
     const name = state.ownerName;
@@ -4380,7 +4684,8 @@
       ? `Collection of <strong>${esc(name)}</strong> <span class="owner-pen" aria-hidden="true">✎</span>`
       : '＋ Add your name';
     btn.setAttribute('aria-label', name ? `Collection of ${name}. Tap to change the name` : 'Add your name');
-    document.title = name ? `Stapeliad Collector — ${name}` : (CFG.demo ? 'Stapeliad Collector — Demo' : 'Stapeliad Collector');
+    const appTitle = CFG.appTitle || 'Succulent & Cactus Collector';
+    document.title = name ? `${appTitle} — ${name}` : (CFG.demo ? `${appTitle} — Demo` : appTitle);
   }
 
   function openOwnerEditor() {
@@ -4443,7 +4748,7 @@
       await saveMeta('migrateDismissed', true);
       if (!state.plants.some(isPot)) $('statusFilter').value = 'reference';
       refreshAll();
-      showNotice(`Copied ${res.added} records and ${res.addedT} treatments from the earlier version (${name.replace('stapeliads-research-explorer-', '')}). The old data was left untouched.`);
+      showNotice(`Copied ${res.added} records and ${res.addedT} treatments from the earlier version (${name}). The old data was left untouched.`);
     } catch (err) {
       showNotice(`Could not copy earlier data: ${err.message}`);
     }
@@ -4490,9 +4795,7 @@
           }
         });
       });
-      // Reload only when an existing version is replaced, not on the very first visit.
-      const hadController = Boolean(navigator.serviceWorker.controller);
-      navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController) window.location.reload(); });
+      navigator.serviceWorker.addEventListener('controllerchange', () => window.location.reload());
     } catch (_) {
       // Service worker registration is optional on local file contexts
     }
@@ -4510,9 +4813,9 @@
   }
 
   async function init() {
-    $('brandName').textContent = CFG.brandName || 'STAPELIAD COLLECTOR';
-    $('brandTag').textContent = CFG.brandTag || 'MY STAPELIAD COLLECTION';
-    $('footerName').textContent = CFG.footerName || 'Stapeliad Collector v1.6.9';
+    $('brandName').textContent = CFG.brandName || 'SUCCULENT & CACTUS COLLECTOR';
+    $('brandTag').textContent = CFG.brandTag || 'MY SUCCULENT & CACTUS COLLECTION';
+    $('footerName').textContent = CFG.footerName || 'Succulent & Cactus Collector v1.1';
     $('footerNote').textContent = CFG.footerNote || 'Offline-first IndexedDB';
 
     updateConnectionStatus();
@@ -4523,7 +4826,7 @@
       state.memoryOnly = true;
     }
 
-    const [plants, treatments, savedView, heroCollapsed, guideOpen, products, codeSeq, migrateDismissed, ownerName, advanced, welcomeDone] = await Promise.all([
+    const [plants, treatments, savedView, heroCollapsed, guideOpen, products, codeSeq, migrateDismissed, ownerName, advanced, welcomeDone, savedLicence] = await Promise.all([
       dbGetAll('plants'),
       dbGetAll('treatments'),
       loadMeta('view', 'cards'),
@@ -4534,8 +4837,12 @@
       loadMeta('migrateDismissed', false),
       loadMeta('ownerName', ''),
       loadMeta('advanced', false),
-      loadMeta('welcomeDone', false)
+      loadMeta('welcomeDone', false),
+      loadMeta('licence', null)
     ]);
+    await loadLicence(savedLicence);
+    const savedSort = await loadMeta('sortBy', 'name');
+    if ($('sortBy') && ['name', 'newest', 'flowered'].includes(savedSort)) $('sortBy').value = savedSort;
 
     state.plants = plants.map(normalizePlant);
     state.treatments = treatments.map(normalizeTreatment);
@@ -4565,16 +4872,17 @@
     }
 
     wireEvents();
-    document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-open-terms]')) openTerms(); });
-    ['closeTerms', 'closeTerms2'].forEach((id) => $(id).addEventListener('click', () => $('termsDialog').close()));
-    if (CFG.demoCopy) {
-      const saved = await loadMeta('license', null);
-      const savedCode = typeof saved === 'string' ? saved : saved && saved.code;
-      if (savedCode) {
-        const lic = await verifyUnlockCode(savedCode);
-        if (lic) state.license = { name: lic.name, code: lic.code, at: (saved && saved.at) || '' };
-      }
-      wireLicence();
+    wireLicence();
+    checkInAppBrowser();
+    renderLicence();
+    // Terms & conditions
+    const terms = $('termsDialog');
+    document.querySelectorAll('[data-open-terms]').forEach((b) => b.addEventListener('click', () => terms.showModal()));
+    ['closeTerms', 'closeTerms2'].forEach((id) => $(id).addEventListener('click', () => terms.close()));
+    if (CFG.contactEmail) {
+      const c = $('termsContact');
+      c.textContent = `Questions about these terms? Contact ${CFG.contactEmail}`;
+      c.classList.remove('hidden');
     }
     if (CFG.demo) {
       $('demoBar').classList.remove('hidden');
@@ -4582,25 +4890,17 @@
         await loadDemo();
         showToast('Demo collection reset to the original sample data.');
       });
-      if (!state.plants.length) {
-        await loadDemo();
-      } else if (typeof window.buildDemoData === 'function') {
-        // Remove sample plants that were taken out of newer demo versions (e.g. Huernia guttata).
-        const current = new Set(window.buildDemoData().plants.map((p) => p.id));
-        const outdated = state.plants.filter((p) => String(p.id).startsWith('demo-') && !current.has(p.id));
-        for (const p of outdated) await dbDelete('plants', p.id);
-        if (outdated.length) state.plants = state.plants.filter((p) => !outdated.includes(p));
-      }
+      if (!state.plants.length) await loadDemo();
     }
     await requestPersistentStorage();
     refreshAll();
     renderLastBackup();
-    if (CFG.demoCopy) await unlockFromLink();
     if (state.memoryOnly) showNotice('This browser is not allowing the app to store data, so changes last only until the page is closed.', true);
     await checkBackupReminder();
     if (!state.plants.length && !migrateDismissed && await legacyDbAvailable()) {
       $('migrateBar').classList.remove('hidden');
     }
+    await unlockFromLink();
     registerSW();
   }
 

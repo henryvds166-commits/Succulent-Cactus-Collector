@@ -1,4 +1,4 @@
-// Stapeliad Collector - runs photo enhancement off the main screen so the camera stays smooth.
+// Succulent & Cactus Collector - runs photo enhancement off the main screen so the camera stays smooth.
 importScripts('enhance-engine.js');
 self.onmessage = (e) => {
   const m = e.data;
